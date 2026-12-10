@@ -6,6 +6,19 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 15: project health audit + Git backups)
+### Added
+- **Project health audit** (no changes made): no critical issues. The top finding, I1 (no backup of the vault or Blender files), is now fixed. Other findings (I2–I5, M1–M6) are waiting for the user's decision.
+- **Git + private GitHub backup** (approved by the user):
+  - The project folder is now a git repository, connected to the private repo `raventamayo1/Frontier`. Nothing was moved.
+  - A `.gitignore` leaves out Obsidian's window layout, Blender `.blend1` backups, temporary files and sensitive file types.
+  - Commits use the GitHub noreply email.
+  - The first snapshot (55 files, commit `b920d9b`) was checked for secrets, then pushed and verified against GitHub.
+- [[00 Start Here]] Rule 3: a new end-of-session step to review changes (sensitive information, unexpected files, large assets; ask before committing anything suspicious), then commit, push and verify.
+- [[Tools & Setup]]: a new **Backups** section with what's backed up and how to restore.
+
+---
+
 ## 2026-12-10 (session 14: architecture review rule + L1–L2 review)
 ### Changed
 - [[Development Rules]]: added the **architecture review** as a required part of workflow steps 2–5 before any new system or major component (7 questions plus a simplest-reliable recommendation). Set by the user. The existing workflow is unchanged.

@@ -33,6 +33,7 @@
 - [x] Separate locked-save message built and tested (2026-12-10, [[Decisions]] TD11). Place version 11.
 - [x] Review fixes L1–L2 built and tested (2026-12-10, [[Decisions]] TD15): lock released after a failed final save; save-upgrade crash caught. Place version 12. [[Tests - L1 L2 Review Fixes]].
 - [x] Architecture review checklist added to [[Development Rules]] (2026-12-10).
+- [x] Project backups set up (2026-12-11): Git + private GitHub repo `raventamayo1/Frontier`, committed and pushed at the end of every session. See [[Tools & Setup#Backups]].
 - [x] Blender MCP connected, and first test model made and saved (2026-12-10): [[Iron Sword]] in `Assets/Weapons/IronSword.blend`, listed in [[Assets Index]].
 
 ## What's next
@@ -68,6 +69,12 @@ Update:
 - **00 Start Here** — What's done, What's next, Current focus.
 - [[Changelog]] — a dated entry of what changed.
 - [[Bugs]] — new bugs found, bugs fixed.
+
+Then **back up to GitHub** ✅ *(set by the user 2026-12-11; see [[Tools & Setup#Backups]])*:
+1. **Review before committing:** run `git status` and look at every changed or new file. Check for **sensitive information** (passwords, API keys, tokens, cookies, personal details), **unexpected files** (anything that should be in `.gitignore`), and **unnecessarily large assets** (big images, videos or models).
+2. **If anything looks suspicious, stop and ask the user before committing.**
+3. **Commit** everything with a short summary, e.g. "Session 15: L1–L2 fixes".
+4. **Push** to the private repo `raventamayo1/Frontier`, then confirm GitHub has the same commit as the local copy.
 
 ### 4. Keeping the vault tidy
 - New system → note in `Systems/` from [[System Note Template]], listed in [[Systems Index]].

@@ -10,6 +10,29 @@ What's connected to Claude for FRONTIER work, and what each tool is for. **Updat
 | **Ponytail** (Claude Code plugin) | Keeps changes small and complete; `/ponytail-review` reviews code. | ✅ Installed (v5.3.3), level "full" | Review findings are tracked in [[Bugs]] → Known limitations. |
 | **roblox-dev** (community plugin) | Roblox coding guidance. | ❌ Not installed (decided 2026-12-10) | [[Decisions]] TD7. Its security checklist may be *read* as a reference from Phase 2 on. |
 | **Blender MCP** (community, GitHub `ahujasid/blender-mcp`) | Lets Claude work inside Blender: create and edit 3D models by running Python in Blender. | ✅ **Working** (2026-12-10): connected in chat, first model made ([[Iron Sword]]) | See setup and cautions below. |
+| **Git + private GitHub repo** | Version history and an off-PC backup of the vault and `Assets/`. | ✅ Set up 2026-12-11 | See [[#Backups]] below. |
+
+## Backups
+**Set up 2026-12-11, approved by the user.**
+- **Where:** the private GitHub repository **`raventamayo1/Frontier`** (github.com/raventamayo1/Frontier). It's only visible when signed in to that account.
+- **What's backed up:**
+  - the whole project folder: every note in `Frontier/`, `CLAUDE.md`, `Inbox.md` and the `.obsidian/` settings;
+  - `Assets/`, the Blender models.
+- **What isn't backed up:**
+  - **Left out on purpose by `.gitignore`:** `.obsidian/workspace.json` (window layout), Blender's `.blend1` backup copies, temporary files, and sensitive file types (`.env`, keys, credentials).
+  - **The game code:** it lives in Roblox Studio, which keeps its own place version history.
+- **Commit email:** this project commits as `raventamayo1` with the GitHub **noreply** address, so the personal email never reaches GitHub.
+- **When:** at the end of every session (Rule 3 in [[00 Start Here]]). Every commit is reviewed first for sensitive information, unexpected files and large assets, and anything suspicious is asked about before committing.
+
+**Restoring something:**
+- **One file, as it was earlier:** on github.com, open the file → **History**, pick a version, and view or copy it. Or ask Claude to restore it; the restore is itself a new commit, so it can be undone too.
+- **Undo the last session's changes to a file:** ask Claude. Git can put any file back to any earlier commit.
+- **Whole project on a new PC:** install Git, then `git clone https://github.com/raventamayo1/Frontier.git`, and open the folder in Obsidian.
+- **Recent note edits only:** Obsidian's **File Recovery** (on by default) also keeps local snapshots of notes for 7 days.
+
+**Watch out for:**
+- **Large files:** GitHub refuses files over 100 MB. Big videos in `References/Media/` would need Git LFS or another home. Ask before adding any.
+- **Edits between sessions:** changes you make by hand between sessions are only backed up at the next commit.
 
 ## Blender MCP
 **Status (2026-12-10):** ✅ `uv` installed · ✅ Python 3.12 installed for it · ✅ added to Claude Code for this project (local scope) as `uvx --python 3.12 blender-mcp` · ✅ the server starts · ✅ add-on installed in Blender 5.3 · ✅ **Blender side verified 2026-12-10:** Blender's server answers on port 9876 (read-only scene query returned Cube, Light, Camera) · ✅ **Blender tools work inside a Claude chat (2026-12-10)**: the `mcp__blender__*` tools read the scene and built [[Iron Sword]].
