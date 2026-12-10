@@ -1,0 +1,100 @@
+# 🗺️ Roadmap
+
+Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Questions]] · [[Races & Character Creation]]
+
+> **✅ Approved 2026-12-10.** Foundation first, one phase at a time. Each phase builds on the ones before it.
+> **Workflow ✅:** we build inside **Roblox Studio** through Claude Code's Studio connection. No VS Code or Rojo. Studio's version history is the backup, and Obsidian holds the plans, decisions and notes.
+> **UI** is built alongside each system, not as a separate phase.
+
+| Phase | Name | Status |
+|---|---|---|
+| 0 | Project setup | ✅ Done |
+| 1 | Player Data & Saving | 🔨 Building |
+| 2 | Main Menu, Character Creation & Race Rolls | |
+| 3 | Stats & Levelling | |
+| 4 | Items, Inventory & Equipment | |
+| 5 | Combat, Abilities & Racial Kits | |
+| 6 | Monsters & Loot → 🎯 first playable test zone | |
+| 7 | Expanding the world | |
+| 8 | Monetisation & Launch Prep | |
+
+---
+
+## Phase 0: Project setup ✅
+- **Purpose:** give every script a home and a set of rules, so the project stays tidy as it grows.
+- **Systems:** folder layout, one Main script per side, [[Loader]], [[Net]], [[Config]], Server Authority on.
+- **Depends on:** nothing.
+- **Done when:** ✅ Play prints "Server ready" and "Client ready" with no errors from our code.
+- **Obsidian:** [[Project Structure]], the script notes.
+
+## Phase 1: Player Data & Saving
+- **Purpose:** everything about a player survives when they leave and come back.
+- **Systems:** DataService (load on join, save on leave, auto-save), the save template, session locking, save versions, `User_<UserId>` keys.
+- **Depends on:** Phase 0 ✅ · character save structure ✅ ([[Decisions]] D11).
+- **Plan:** [[Player Data]] (✅ approved 2026-12-10, 🔨 building: Components 1–4 done, Component 5 next). Tests: [[Test Records]].
+- **Done when:** a value survives leaving and rejoining · a simulated failed save wipes nothing · session locking holds across two servers.
+  - ✅ ~~**You need to:** turn on *Game Settings → Security → Enable Studio Access to API Services*.~~ Done 2026-12-10.
+- **Obsidian:** [[Player Data]], script notes, test records in `Testing/`, [[Architecture]], [[Changelog]], [[Bugs]].
+
+## Phase 2: Main Menu, Character Creation & Race Rolls
+- **Purpose:** the first thing every player sees: create a character, roll a race, reroll, and have it saved. *(Current priority.)*
+- **Systems:** main menu · the 12 races as data · a server-side roll using weights + pity, where the new race replaces the old · the free reroll and reroll counter · an odds table for every race · the race reveal with rarity colours · the Hero server announcement · basic placeholder racial looks.
+  - *Not in this phase:* paid rerolls (Phase 8), and rerolls earned from levels or quests (Phases 3 and 7).
+- **Depends on:** Phase 1 · rarity colours ([[Design Questions]] Q10) · Q22 · pity numbers N and M (placeholders are fine at first).
+- **Done when:** roll, reroll, leave and rejoin, and everything persists · a 100,000-roll test matches the odds · pity triggers at N and M · a client can't fake a roll.
+- **Obsidian:** [[Races & Character Creation]] (build notes), new `Systems/Main Menu`, script notes.
+
+## Phase 3: Stats & Levelling
+- **Purpose:** characters grow, with XP, levels and fixed stat growth.
+- **Systems:** XP curve, levels, base stats · race stat tilts · non-combat race passives (e.g. Quick Learner) · rerolls earned at level milestones.
+- **Depends on:** Phases 1 and 2.
+- **Done when:** a test command gives XP, levels rise, stats with race bonuses are correct, and everything saves.
+- **Obsidian:** new `Systems/Stats & Levelling`, Races note.
+
+## Phase 4: Items, Inventory & Equipment
+- **Purpose:** gear, the heart of progression.
+- **Systems:** Item Database (as data) · Inventory (you can own items above your level) · 6 equipment slots with level checks · Pack Mule (Orc) and Ironclad (Dwarf) hooks.
+- **Depends on:** Phases 1 and 3 · [[Design Questions]] Q10–Q14.
+- **Done when:** you can't equip an item above your level, you can once you've levelled, stats change correctly, and everything saves.
+- **Obsidian:** Items, Inventory and Equipment notes.
+
+## Phase 5: Combat, Abilities & Racial Kits
+- **Purpose:** fighting, and the races come fully alive.
+- **Systems:** combat core under Server Authority · weapon abilities (building blocks, unlock offsets, padlocks, Signatures) · evasion · all racial skills, passives, drawbacks and milestones.
+- **Depends on:** Phases 3 and 4 · #6–9 · R12 (racial skill key).
+- **Done when:** on a training dummy, every ability and racial skill works with correct cooldowns, and a cheating client can't fake damage.
+- **Obsidian:** Combat, Abilities and Evasion notes, Races (build notes).
+
+## Phase 6: Monsters & Loot → 🎯 first playable test zone
+- **Purpose:** the full loop: fight → drop → equip → level → saved.
+- **Systems:** Monster AI · loot tables (personal loot, rule R14) · one small test zone.
+- **Depends on:** Phases 4 and 5.
+- **Done when:** the test zone is playable end to end · a mass test matches drop rates · the race 🧪 playtest checks are run.
+- **Obsidian:** Monsters and Loot notes, Races (playtest results), [[Bugs]].
+
+## Phase 7: Expanding the world
+- **Purpose:** grow from a test zone into FRONTIER.
+- **Systems:** bosses + contribution · parties · dungeon instances · quests (earned rerolls, Heroic Quests, Mesmerise) · NPCs, shops and crafting (Silver Tongue, Shadow Broker, Home Cook, Forager, Prospector) · world zones · day/night ([[Design Questions]] Q20) · HUD and compass ([[Design Questions]] Q19).
+- **Depends on:** Phase 6.
+- **Done when:** each system's own checklist passes (written when we plan it).
+- **Obsidian:** one note per system.
+
+## Phase 8: Monetisation & Launch Prep
+- **Purpose:** get ready for real players.
+- **Systems:** paid rerolls (singles and bundles, country check, odds and pity shown before buying, hidden in restricted countries) · login and weekly reroll rewards · final prices · data-deletion registration · maturity questionnaire.
+- **Depends on:** Phase 2, plus a game worth paying for.
+- **Done when:** Studio test purchases work, and the Player Emulator confirms the country rules.
+- **Obsidian:** a Monetisation note.
+
+---
+
+## Where the race system lands
+| Race piece | Phase |
+|---|---|
+| Race, rerolls and pity counter **saved** | 1 |
+| Rolling, rerolling, odds, pity, reveal, basic looks | 2 |
+| Stat tilts, Quick Learner, rerolls earned from levels | 3 |
+| Pack Mule, Ironclad | 4 |
+| Racial skills, passives, drawbacks, milestones | 5 |
+| Gathering, merchant, quest and night perks | 7 |
+| Paid rerolls | 8 |

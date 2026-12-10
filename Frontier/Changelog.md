@@ -1,0 +1,195 @@
+# 📜 Changelog
+
+Back to: [[00 Start Here]] · Related: [[Bugs]]
+
+Newest entries at the top. One entry per work session.
+
+---
+
+## 2026-12-10 (session 14: architecture review rule + L1–L2 review)
+### Changed
+- [[Development Rules]]: added the **architecture review** as a required part of workflow steps 2–5 before any new system or major component (7 questions plus a simplest-reliable recommendation). Set by the user. The existing workflow is unchanged.
+### Fixed
+- [[Bugs]] L1–L2, approved by the user ([[Decisions]] TD15), in [[DataService]] only:
+  - **L1:** after a final save that isn't `Ok` or `LockLost`, the server releases its own lock, so the player can rejoin straight away.
+  - **L2:** `SaveMigrations.upgrade` runs in `pcall`; a crash is handled like an unusable save (lock released, load-failed message, save untouched).
+  - **Test switch:** a Studio-only `simulateUpgradeCrash`, guarded three ways.
+- Tested on `PlayerData_Studio` only: L1a–L1d, L2a–L2b and a full regression, all passed ([[Tests - L1 L2 Review Fixes]]). Test save deleted afterwards. Saved as **place version 12**.
+- Updated [[DataService]], [[SaveMigrations]], [[Player Data]], [[Bugs]], [[Decisions]], [[Test Records]] and [[00 Start Here]].
+- [[Development Rules]]: added the **completion review** as a required part of steps 7–8 (7 checks, a 5-part report, never start the next component automatically). Set by the user.
+- Completion review of the L1–L2 fixes: all 7 checks passed. Extra test E1 (shutdown while storage fails) showed Studio ends the server before the release is reached. Logged as [[Bugs]] L11. The leftover Studio test save was deleted afterwards, in a playtest the user started by hand; `PlayerData_Studio` is clean.
+
+---
+
+## 2026-12-10 (session 13: Blender connection fixed + first test asset)
+### Changed
+- Blender MCP now connected: the project `blender` server talks to Blender 5.3 on localhost:9876. Found a conflict: the Claude desktop **Blender Lab** extension (`mcp__Blender__*` tools) also uses port 9876 but a different protocol, so its calls hang (300 s timeout). Use the project `mcp__blender__*` tools; disable the extension or move it to another port to stop the conflict.
+### Added
+- First Blender test asset: low-poly iron sword (45 faces) in the Blender scene, collection `IronSword` (blade, crossguard, grip, pommel under an `IronSword` empty), materials `DarkIron` (lightened to grey 0.24, roughness 0.38 so it reads as iron) and `BrownLeather`. Not exported yet.
+- **Saved** the sword as `Assets/Weapons/IronSword.blend` (new project folder outside the notes, chosen by the user). Geometry and materials checked unchanged after saving.
+- New notes: [[Assets Index]] (where asset files and notes go) and [[Iron Sword]]. Linked from [[00 Start Here]].
+
+---
+
+## 2026-12-10 (session 12: Blender MCP setup)
+### Changed
+- Added the Blender MCP server to Claude Code for this project (`uvx --python 3.12 blender-mcp`). Installed Python 3.12 for uv from the user's terminal. The server starts, but Blender's add-on server isn't running yet, so it isn't connected. Details and findings (package rename, telemetry) in [[Tools & Setup]].
+
+---
+
+## 2026-12-10 (session 11: tools note)
+### Added
+- [[Tools & Setup]]: what is connected to Claude (Roblox Studio MCP, Ponytail), what was declined (roblox-dev), and **Blender MCP**: setup steps and cautions, marked ⏳ not installed yet. Linked from [[00 Start Here]].
+
+---
+
+## 2026-12-10 (session 10: TD11 built)
+### Changed
+- **Built [[Decisions]] TD11 in Studio.** [[DataSettings]] has a new `LOCKED_MESSAGE` ("Your save is still open on another server. Please wait a minute and try rejoining."), and [[DataService]] uses it only when the initial load result is `Locked`. The load-failed and lock-lost messages, the 30 s lock wait and every other setting are unchanged.
+- Tested all three failure scenarios plus a regression run, on `PlayerData_Studio` only: [[Tests - TD11 Locked Message]]. Test save deleted afterwards. Saved as place version 11.
+- Updated [[Player Data]], [[DataSettings]], [[DataService]], [[Architecture]], [[Decisions]], [[Test Records]] and [[00 Start Here]].
+### Fixed
+- [[Bugs]] L10 (the game showed the load-failed message for a locked save): resolved.
+
+---
+
+## 2026-12-10 (session 9: locked-save message)
+### Changed
+- **New decision ([[Decisions]] TD11):** a save locked by another server during initial loading now has its **own message**: "Your save is still open on another server. Please wait a minute and try rejoining." Before this, the plan used the load-failed message for this case. The load-failure and lock-loss messages are unchanged.
+- Updated [[Player Data]] (Failure scenarios table and case 2), [[DataSettings]], [[DataService]], [[Architecture]] and [[Test Records]].
+- **Documentation only.** The game still shows the load-failed message in this case, logged as [[Bugs]] L10 until the code change is approved.
+
+---
+
+## 2026-12-10 (session 8: vault reorganisation)
+### Added
+- [[Decisions]]: every approved decision in one place. Design decisions D1–D11 moved word for word from [[Design Questions]]. Technical and process decisions TD1–TD14 collected from [[Project Structure]], [[Roadmap]], [[Player Data]], this Changelog and chat. Race decisions stay in [[Races & Character Creation]].
+- [[Architecture]]: how the scripts connect, how the server and players talk, and which parts are Studio-only. Checked read-only against Studio.
+- `Testing/`: [[Test Records]] plus one record per component (Phase 0, Phase 1 Components 1–4), built from the recorded test outputs. Missing details are marked unrecorded.
+- [[Bugs]] → **Known limitations** L1–L9 (including review fixes L1–L2).
+- `Archive/` with an [[Archive Index]]; [[Inbox]] (it was linked but missing); [[Test Record Template]].
+### Changed
+- Renamed **Game Idea → [[Game Design Document]]** and updated every link.
+- Open questions are now **Q** numbers and decisions **D** / **TD** numbers (same numbers as before).
+- [[Player Data]]: the plan is marked approved, and a new **Failure scenarios** section keeps the three cases separate: initial load failure, save locked at join, and lock lost during play. Each has its own approved behaviour and exact message. Stale lines were annotated, not deleted.
+- Updated the Script and System templates, all script notes (depends on / used by, tests, limitations), [[Development Rules]] (step 8 component record), [[00 Start Here]], [[Roadmap]], [[Project Structure]], [[Net]], [[Scripts Index]] and [[Systems Index]].
+- Moved [[ReadyCheck]] to the Archive.
+### Fixed
+- The broken `[[Inbox]]` link, a duplicate phase table in Systems Index, and race odds repeated in several notes.
+- Nothing in Roblox Studio, the scripts or any DataStore was changed.
+
+---
+
+## 2026-12-10 (session 7: Phase 1 build)
+### Added
+- **Phase 1 approved and started.** Component 1 built in Studio: [[TableUtil]], [[DataSettings]], [[SaveTemplate]] and [[SaveMigrations]] (new folder `ServerScriptService.Server.Data`). 14/14 checks passed. Saved as place version 5.
+- **Component 2: [[SaveStore]]** built. It loads, saves and releases with a session lock, retries, a per-player queue, a storability check, and Studio-only test tools. Tests: 19/19 SaveStore, 18/18 bad-data, 15/15 Component 1. Studio only ever used `PlayerData_Studio`. Saved as place version 7.
+- **Component 3: [[DataService]] + [[SpawnService]]** built. Join/leave/autosave (180 s, staggered)/shutdown saving, kept-out handling, lock-loss handling, character creation with the 1-slot limit, and a spawn gate (avatars appear only once data is ready). Includes a Studio-only test bridge. 33/33 checks over 5 playtest sessions, plus 14/14 Component 1 regression. Saved as place version 8.
+- Component 3 **approved**. Lock-loss message wording approved: "Your save was opened somewhere else, so this session was closed to protect your progress. Please try rejoining." Cleared the leftover test save from `PlayerData_Studio` only.
+- Checked the community **roblox-dev** plugin and decided **not to install it**: it assumes Rojo and files on disk, pushes multi-file output that conflicts with Ponytail and our one-component-at-a-time workflow, and its save advice differs from our tested design. We keep using Roblox's official Studio skills.
+- **Component 4:** DataService now sets a `DataStatus` player attribute (Loading → Ready), and the new [[DataController]] shows "Loading your save..." until Ready. Removed the Phase 0 ReadyCheck test and its `ClientReady` remote. Tests U1–U5 and regression R0–R8 passed. The Studio test save was cleared afterwards. Saved as place version 10.
+- Added [[Development Rules]] (set by the user): Obsidian as the source of truth, the 8-step build-and-approve workflow, Roblox standards, testing, communication and long-term quality. Linked from 00 Start Here (Rule 5) and CLAUDE.md so every chat reads it.
+### Fixed
+- A save containing a broken character crashed the upgrade instead of being refused. It is now checked before anything is filled in. Found by the component tests, before any real save existed.
+- **Bug #2:** SaveStore retried unstorable data (e.g. a Part) 5 times instead of refusing it. Added a full storability check, so bad data is now refused instantly and the existing save is untouched. See [[Bugs]].
+
+---
+
+## 2026-12-10 (session 6: roadmap review)
+### Added
+- [[Roadmap]] note: phases 0–8, each with its purpose, systems, dependencies, testing and Obsidian notes, plus where each part of the race system lands.
+### Changed
+- **Approved a new phase order:** a new **Phase 2: Main Menu, Character Creation & Race Rolls** (the current priority), Stats & Levelling moved to Phase 3, and a new **Phase 8: Monetisation & Launch Prep**. The other phases shifted down one number. Updated [[Systems Index]] and [[00 Start Here]].
+- Removed keep-or-swap from rerolls: the new race always replaces the old one.
+- **Decided the character save structure** ([[Decisions]] D11): one save per account, split into account-wide info and a list of characters. Each character has its own race, rerolls, pity, level, XP, inventory and equipment. Rerolls and pity are per character, every new character gets its own free reroll, and players start with 1 slot. Slot counts, unlocks and shared rewards are still open ([[Design Questions]] Q22).
+- Added [[Player Data]] with the confirmed save architecture and the **Phase 1 plan** (📝 awaiting approval).
+- Decided: **if a save can't load, the player is kept out of the game** with the message "We couldn't load your save. Your progress is safe. Please try rejoining." No temporary data, no character creation, nothing saved.
+
+---
+
+## 2026-12-10 (session 5: races & rarity design)
+### Added
+- [[Races & Character Creation]] note: confirmed character creation (random race, rerolls: free, earned, Robux), rarity tiers, the 12-race lineup, Roblox paid-random-item rules, Claude's race benefit ideas, and a race-by-race tracker.
+### Changed
+- Recorded decisions 6–8 in [[Design Questions]] (rarity tiers, character creation, race lineup), and updated [[Game Design Document]] and [[Systems Index]].
+- Decided **Human**: an even stat bonus, Quick Learner (XP), the Rally skill, milestones (longer Rally, then Resilient, then Rally heals), Silver Tongue (merchant prices), and the most appearance customisation.
+- Decided **Elf**: an Agile stat bonus (movement and attack speed), Fleet-footed (faster dodge), the Wind Step dash, milestones (longer Wind Step, then Counterstep, then 2 charges), Forager, and a graceful nature-toned look.
+- Decided **Orc**: a Sturdy stat bonus (HP and defence), Bloodrage, War Cry, milestones (longer War Cry, then Unstoppable, then Last Stand), Pack Mule, and a big tusked look. All three Commons are now done.
+- Decided the **Uncommon tier rule**: a 2nd passive trait from Lv 1.
+- Decided **Beastkin**: Predator crit stats, Scent of Blood plus Battle Hunger, Pounce, milestones (longer Pounce, then Rend bleed, then Pounce resets on kill), and a choice of animal look. The Tracker perk is the leading option, waiting on the HUD decision (new [[Design Questions]] Q19: minimap vs compass).
+- Decided **Halfling**: Lucky (a chance to avoid hits), Small Target plus Hearty, Dust in the Eyes, milestones (wider Dust, then Lucky Streak, then blinded enemies take extra damage), Home Cook, and a small, cosy look with a normal hitbox. Added two possible general rules to discuss: R13 (race size is cosmetic only) and R14 (no race affects loot).
+- Decided **Dwarf**: Ironclad (more from armour), Deep Delver plus Stout, Stoneform, milestones (longer Stoneform, then Grudge, then Shatter), Prospector, and a stocky, braided, runic look. All three Uncommons are now done.
+- Decided the **Rare tier rule**: a signature mechanic plus one clear drawback.
+- Decided **Dark Elf**: Arcane (faster weapon cooldowns), Ambush plus Darkvision, Shadowmeld stealth (≤3s hard cap, breaks on attacking or taking damage, no interacting while hidden), the Frail drawback, Arcane Assassin milestones, Shadow Broker, and a dusky look with shadow wisps.
+- Decided **Vampire**: Predatory (damage), Bloodthirst lifesteal (signature) plus Creature of the Night, Blood Drain, the Blood-bound drawback (weaker outside healing), Overcome the Curse milestones (stronger Blood Drain, then Mist Step, then the drawback halved), Mesmerise, and a pale gothic look with crimson mist. Both Rares are now done. Added [[Design Questions]] Q20 (day/night cycle).
+- Decided the **Epic tier rule**: the racial skill is a transformation.
+- Decided **Dragonkin**: Dragonblood (damage and HP), Dragon Scales plus Fire-blooded, the Draconic Ascension transformation, the Heavy drawback, Ascendant milestones (longer Ascension, then Dragon's Breath in form, then no Heavy while transformed), Glide, and a scaled, horned look with folded wings.
+- Reviewed **Vampire** (no changes) and logged two playtest checks: area-of-effect lifesteal, and its strength compared with Dark Elf.
+- Decided the **Legendary tier rule** (an aura plus a heavier drawback), and that Celestial and Demonkin are a **mirrored pair**.
+- Decided **Celestial**: Divine (HP and healing done), the Halo aura (damage reduction only, no healing, to protect Vampire's identity) plus Holy Light, Sanctuary, Gentle Hand (~−5% damage, softened from −10%), Guardian milestones, Lightbringer, and a radiant look with a halo and wings of light. Logged a playtest check on damage-reduction stacking.
+- Decided **Demonkin** as Celestial's mirror: Infernal (damage and damage over time), the Dread aura (enemies take more damage) plus Soul Harvest, Hellgate, Reckless (~+5% damage taken), Tormentor milestones, Intimidating, and a horned, ember-cracked look with smoke wings. Logged a playtest check on vulnerability stacking. Both Legendaries are now done.
+- Decided the **Mythical tier rule** (a one-of-a-kind mechanic plus a drawback, power at the top of the cap) and **Hero**: Champion stats, Rise to the Challenge plus Undaunted, Heroic Stand, Burden of Destiny, Unbreakable milestones plus a boss boost at Lv 50, Heroic Quests, an ordinary look with a golden glint, a server announcement and NPC recognition (name colour maybe). Added [[Design Questions]] Q21 (names, titles, leaderboards).
+- 🎉 **All 12 races are designed.** Updated [[Game Design Document]].
+- Decided the general race rules **R13** (every race has the same hitbox, so size is cosmetic only) and **R14** (no race ever affects monster loot or gold; gathering perks are allowed).
+- Decided the **race roll odds** (R6): Common 88.2134% · Uncommon 10% · Rare 1.3333% · Epic 0.3333% · Legendary 0.1% · Mythical 0.02%, equal within a tier. Hero was lowered from your proposed 0.04% to 0.02% so it stands apart from each Legendary race. Recorded as [[Decisions]] D9.
+- Decided the **reroll economy** (R7–R9, [[Decisions]] D10): 1 free reroll, keep-or-swap (later changed: the new race always replaces the old), reroll anytime and keep progress, tiered pity capped at Epic (Legendary and Mythical stay pure luck), earned from level milestones, quests and achievements, and login/weekly rewards, account-bound, singles + bundles, paid rerolls hidden in restricted countries. The numbers are still parked. Added Design Questions #22 (multiple characters).
+- Decided the race benefit framework: a small capped power edge; stat tilts + passives + a racial skill for every race + non-combat perks and looks; no weapon affinity; drawbacks mainly from Rare up; perks unlock at milestone levels.
+
+---
+
+## 2026-12-10 (session 4: Phase 0 build)
+### Added
+- **Phase 0 built in Studio** ([[Project Structure]]):
+  - Folders: `ReplicatedStorage.Shared` (Data, Simulation, Inputs, Util), `ServerScriptService.Server.Services`, `StarterPlayerScripts.Client.Controllers`, and `ServerStorage` (Monsters, LootTables, BossArenas).
+  - Scripts: [[Server Main]], [[Client Main]], [[Loader]], [[Net]], [[Config]], [[ReadyCheck]] (test).
+- Script notes for all of the above, listed in [[Scripts Index]].
+### Changed
+- Checked that Server Authority is on (AuthorityMode = Server, StreamingEnabled = true).
+- Saved the place to Roblox (version 4).
+### Fixed
+- Nothing. Logged one low-priority Output warning that isn't from our code ([[Bugs]] #1).
+
+---
+
+## 2026-12-10 (session 3: foundation decisions)
+### Changed
+- Made foundation decisions 1–5 and recorded them in [[Design Questions]] (Decided table) and [[Game Design Document]].
+- Decided the ability unlock rule: unlock levels are offset from the item's level requirement and can be overridden per item, and locked abilities are shown with a padlock. The default offsets (+0 / +5 / +10) are only a suggestion.
+- Planned and approved **Phase 0** in [[Project Structure]]: Server Authority ON from day one, code lives inside Studio, Services/Controllers layout, naming rules, code style.
+- Confirmed the **build order** (foundation first, in phases 0–5) in [[Systems Index]].
+- Added the **Signature (4th) ability** for boss-exclusive and top-rarity weapons: a long cooldown, unlocks at the item's level +15.
+
+---
+
+## 2026-12-10 (session 2: vision)
+### Added
+- Filled in [[Game Design Document]] with the full FRONTIER vision, labelled ✅ confirmed / 💡 suggestion / ❓ open.
+- Created [[Design Questions]]: 18 open decisions, each with a suggestion.
+- Added a suggested system build order to [[Systems Index]].
+- Checked that Claude can read the Studio place (it's still the default Baseplate template). Nothing was changed in Studio.
+
+---
+
+## 2026-12-10
+### Added
+- Set up the Frontier Obsidian vault: [[00 Start Here]], [[Game Design Document]], [[Bugs]], [[Changelog]], [[Systems Index|Systems]], [[Scripts Index|Scripts]], [[References Index|References]], [[Inbox]] and templates.
+- Connected the Roblox Studio MCP server (`Roblox_Studio`) to Claude Code for this project, so Claude can work with Studio directly.
+
+### Changed
+- 
+
+### Fixed
+- 
+
+---
+
+## Template (copy this for new entries)
+```
+## YYYY-MM-DD
+### Added
+- 
+### Changed
+- 
+### Fixed
+- 
+```

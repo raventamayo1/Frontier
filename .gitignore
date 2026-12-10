@@ -1,0 +1,29 @@
+# FRONTIER .gitignore: files git should never save or upload.
+
+# --- Obsidian: per-device window/layout state (changes every time you click around) ---
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# --- Blender automatic backup copies (e.g. IronSword.blend1, .blend2) ---
+*.blend[0-9]
+*.blend[0-9][0-9]
+
+# --- Temporary and operating-system files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.bak
+
+# --- Sensitive files: never commit these ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+.claude/settings.local.json

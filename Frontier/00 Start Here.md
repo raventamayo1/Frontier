@@ -1,0 +1,82 @@
+# 🚀 00 Start Here — Frontier
+
+> **Claude: read this whole note before doing anything else in every chat.**
+
+**Quick links:** [[Roadmap]] · [[Game Design Document]] · [[Decisions]] · [[Design Questions]] · [[Architecture]] · [[Test Records]] · [[Bugs]] · [[Changelog]] · [[Development Rules]] · [[Tools & Setup]]
+**Folders:** [[Systems Index|Systems]] · [[Scripts Index|Scripts]] · [[Test Records|Testing]] · [[References Index|References]] · [[Assets Index|Assets]] · [[Archive Index|Archive]] · [[Inbox]]
+
+---
+
+## What the game is
+*Short summary of Frontier. Full details in [[Game Design Document]].*
+
+- **Name:** Frontier
+- **Platform:** Roblox
+- **Genre:** Traditional fantasy MMORPG (SAO-inspired atmosphere, original world)
+- **One-line pitch:** Explore a huge living fantasy world, hunt specific monsters for their unique drops, level up into stronger gear, and team up for bosses.
+- **Core loop:** Explore → Hunt → Gear up → Level up → Push into harder zones/dungeons/bosses
+- **Studio place:** Frontier (placeId 118778212853006). Claude can edit it through the Roblox Studio MCP.
+
+## What's done
+*Finished features and systems. Link each to its note in [[Systems Index|Systems]].*
+
+- [x] Obsidian vault set up (2026-12-10)
+- [x] Roblox Studio connected to Claude (2026-12-10)
+- [x] Vision written into [[Game Design Document]] (2026-12-10)
+- [x] Build order confirmed and Phase 0 plan approved (2026-12-10): Server Authority ON, code lives in Studio
+- [x] Foundation decisions D1–D5 made ([[Decisions]]) (2026-12-10): streamed overworld plus instanced dungeons, no classes, per-item abilities unlocked by level, fixed stat growth, personal loot, boss contribution by % of max HP (support actions can count later)
+- [x] **Phase 0 built and tested** (2026-12-10): [[Project Structure]]. Folders, Loader, Net, Config, both Main scripts and the ReadyCheck test. Saved as place version 4.
+- [x] **All 12 races designed** (2026-12-10). Races & rarity decided: 6 rarity tiers shared with gear, 12-race lineup, random race with rerolls, race benefit framework ([[Races & Character Creation]])
+- [x] Phase 1 plan approved (2026-12-10) and Studio Access to API Services turned on (2026-12-10)
+- [x] **Phase 1 Components 1–4 built and tested** (2026-12-10): save system, loading screen. Place version 10. See [[Player Data]] and [[Test Records]].
+- [x] Vault reorganised (2026-12-10): [[Decisions]], [[Architecture]], [[Test Records]], Known limitations in [[Bugs]], [[Archive Index|Archive]].
+- [x] Separate locked-save message built and tested (2026-12-10, [[Decisions]] TD11). Place version 11.
+- [x] Review fixes L1–L2 built and tested (2026-12-10, [[Decisions]] TD15): lock released after a failed final save; save-upgrade crash caught. Place version 12. [[Tests - L1 L2 Review Fixes]].
+- [x] Architecture review checklist added to [[Development Rules]] (2026-12-10).
+- [x] Blender MCP connected, and first test model made and saved (2026-12-10): [[Iron Sword]] in `Assets/Weapons/IronSword.blend`, listed in [[Assets Index]].
+
+## What's next
+*The next few things to work on, most important first.*
+
+- [ ] Phase 1: build Player Data & Saving (components 1–4 of 5 done; next: Component 5, once the user approves)
+- [ ] Phase 2: Main Menu, Character Creation & Race Rolls (current priority after saving)
+
+## Current focus
+*What are we working on right now?*
+
+- Building Phase 1 ([[Player Data]]) one component at a time. Components 1–4 are done and tested (save system + loading text). Review fixes L1–L2 are done and tested (place version 12). Waiting for the user's approval before Component 5 (debug tools + saved test suite), which needs an architecture review first ([[Development Rules]]). Don't start Phase 2 until Phase 1 passes its tests and the user approves.
+
+---
+
+## 📏 Rules (Claude follows these in every chat)
+
+### 1. Always read this note first
+Read **00 Start Here** before doing anything else, so you know the current state of Frontier.
+
+### 2. References — whenever I send an image, video or link
+1. **Save it** into `Frontier/References/` — image/video files go in `Frontier/References/Media/`.
+2. **Create a note for it** in `Frontier/References/`, using [[Reference Note Template]], and add it to the list in [[References Index]].
+3. In that note:
+   - **Describe** what's in it.
+   - **Study** it and **break down how it would work in Roblox**: mechanics, UI, layout, style and scripting ideas.
+   - **Research** anything you don't recognise — the game it's from, how a feature is usually built — and add what you find **with sources** (links).
+   - Add a short **"Takeaways for Frontier"** section.
+   - **Link** the note to any related notes in [[Systems Index|Systems]] (and link back from those system notes).
+
+### 3. After every session
+Update:
+- **00 Start Here** — What's done, What's next, Current focus.
+- [[Changelog]] — a dated entry of what changed.
+- [[Bugs]] — new bugs found, bugs fixed.
+
+### 4. Keeping the vault tidy
+- New system → note in `Systems/` from [[System Note Template]], listed in [[Systems Index]].
+- New script → note in `Scripts/` from [[Script Note Template]], listed in [[Scripts Index]].
+- Quick ideas go in [[Inbox]] first; sort them when there's time.
+- Use `[[links]]` between related notes.
+- Approved decision → a row in [[Decisions]] (only once the user approves; suggestions stay 💡 where they are).
+- Finished component → a test record in `Testing/` and a Known limitations check in [[Bugs]] ([[Development Rules]] step 8).
+- Deleted scripts or systems → move their note to `Archive/` instead of deleting it.
+
+### 5. Development rules
+Read and follow **[[Development Rules]]** in every chat. Obsidian is the source of truth. Every new component goes: explain → dependencies → proposal → risks → **wait for approval** → build in steps → test → report and update the docs.

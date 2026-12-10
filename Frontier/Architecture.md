@@ -1,0 +1,65 @@
+# 🧩 Technical Architecture
+
+Back to: [[00 Start Here]] · Related: [[Project Structure]] (folders, naming, code style) · [[Scripts Index|Scripts]] · [[Systems Index|Systems]] · [[Decisions]]
+
+**How FRONTIER's code fits together right now.** Folder rules, naming and code style live in [[Project Structure]] and aren't repeated here. Each script's details are in its own note.
+*Last checked against Studio: 2026-12-10, place version 11, read-only.*
+
+## Big rules ✅
+- **Server Authority is ON** ([[Decisions]] TD1). The server runs the real game.
+- **Code lives in Studio only** ([[Decisions]] TD2).
+- **The server is the boss.** Clients can ask, and the server checks. Nothing a client sends is trusted.
+- **One Main script per side** starts everything through [[Loader]]: `Init` runs for every module first, then each module's `Start` runs in its own thread.
+
+## What runs today
+```
+SERVER  (ServerScriptService.Server)
+Main ── Loader ──► Services/
+                    ├─ DataService ──► Data/SaveStore ──► Roblox DataStore
+                    │      │              ├─ DataSettings
+                    │      │              └─ SaveTemplate
+                    │      ├─ Data/SaveMigrations ──► SaveTemplate, Shared/Util/TableUtil
+                    │      ├─ Data/DataSettings, Data/SaveTemplate
+                    │      └─ Shared/Config
+                    └─ SpawnService ──► DataService
+
+CLIENT  (StarterPlayerScripts.Client)
+Main ── Loader ──► Controllers/
+                    └─ DataController   (watches the player's DataStatus attribute)
+
+SHARED  (ReplicatedStorage.Shared)
+Config · Net (no remotes yet) · Util/Loader · Util/TableUtil
+```
+*Arrows mean "requires" (uses). Checked with a Studio script search on 2026-12-10.*
+
+| Rule | Why |
+|---|---|
+| **Only DataService uses SaveStore**, and only SaveStore touches DataStores. | One door into player data (test D12). |
+| **Other systems get player data only from DataService** (`getSave`, `getActiveCharacter`…). | Saving stays safe and in one place. |
+| **Only DataSettings contains the real store name `PlayerData`.** | Studio can't reach real saves by accident (test C15). |
+
+## How the server and players talk
+| Channel | Direction | Used for | Trust |
+|---|---|---|---|
+| `Net` RemoteEvents | none yet | Phase 2 adds the first ones (e.g. race rolls). The Phase 0 `ClientReady` remote was removed 2026-12-10. | Every future remote must be checked by the server ([[Decisions]] TD7: the roblox-dev security checklist may be used as a reference). |
+| Player attribute `DataStatus` | server → client | `"Loading"` → `"Ready"` | The server never reads it back, so a client changing it changes nothing (test U4). |
+| Kick message | server → client | Three separate messages: load failed, save locked at join, lock lost during play ([[Player Data]] → Failure scenarios). | — |
+
+## Player data flow (summary)
+Full details in [[Player Data]].
+1. **Join:** DataService sets `DataStatus = "Loading"`. SaveStore loads the save and places the session lock in one step, then SaveMigrations upgrades it. The player is marked `Ready`, and SpawnService spawns the avatar.
+2. **Playing:** changes stay in memory. Autosave runs every 180 s, staggered.
+3. **Leave:** a final save releases the lock.
+4. **Shutdown:** `BindToClose` saves everyone.
+5. **Failures:** three separate cases, see [[Player Data#Failure scenarios]].
+
+## Studio-only parts (never in the live game)
+- `ServerStorage.DataTestBridge`, created by DataService `Init` in Studio only, so test code can reach the live DataService.
+- SaveStore test tools: `simulateFailures`, `peek`, `fakeOtherServerLock`, `deleteTestSave`.
+- The `PlayerData_Studio` store ([[Decisions]] TD9).
+
+## Empty folders waiting for later phases
+`Shared/Data`, `Shared/Simulation`, `Shared/Inputs`, `ServerStorage/Monsters`, `LootTables`, `BossArenas` (from [[Project Structure]]).
+
+## Keeping this note accurate
+Update it whenever a component adds, removes or connects scripts, remotes or attributes (Development Rules step 8).
