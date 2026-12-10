@@ -3,7 +3,7 @@
 Back to: [[00 Start Here]] · Related: [[Project Structure]] (folders, naming, code style) · [[Scripts Index|Scripts]] · [[Systems Index|Systems]] · [[Decisions]]
 
 **How FRONTIER's code fits together right now.** Folder rules, naming and code style live in [[Project Structure]] and aren't repeated here. Each script's details are in its own note.
-*Last checked against Studio: 2026-12-10, place version 11, read-only.*
+*Last checked against Studio: 2026-12-11, place version 17 (version 16 plus the Completion Review fixes: test code and comments only), read-only.*
 
 ## Big rules ✅
 - **Server Authority is ON** ([[Decisions]] TD1). The server runs the real game.
@@ -34,7 +34,7 @@ Config · Net (no remotes yet) · Util/Loader · Util/TableUtil
 
 | Rule | Why |
 |---|---|
-| **Only DataService uses SaveStore**, and only SaveStore touches DataStores. | One door into player data (test D12). |
+| **In the game, only DataService uses SaveStore**, and only SaveStore touches DataStores. Studio-only test and debug tools in `ServerStorage` may also use SaveStore, for checks ([[Decisions]] TD16, the D12 exception). | One door into player data (tests D12, C15/S15). |
 | **Other systems get player data only from DataService** (`getSave`, `getActiveCharacter`…). | Saving stays safe and in one place. |
 | **Only DataSettings contains the real store name `PlayerData`.** | Studio can't reach real saves by accident (test C15). |
 
@@ -54,9 +54,26 @@ Full details in [[Player Data]].
 5. **Failures:** three separate cases, see [[Player Data#Failure scenarios]].
 
 ## Studio-only parts (never in the live game)
-- `ServerStorage.DataTestBridge`, created by DataService `Init` in Studio only, so test code can reach the live DataService.
+- `ServerStorage.DataTestBridge`, created by DataService `Init` in Studio only, so test code can reach the live DataService. Its test switches: `simulateUpgradeCrash` (since v12), `captureKicks` and `setLockWaitTime` (since v16), each guarded three ways. All start off.
 - SaveStore test tools: `simulateFailures`, `peek`, `fakeOtherServerLock`, `deleteTestSave`.
 - The `PlayerData_Studio` store ([[Decisions]] TD9).
+- **The saved test suite and debug helper** (Component 5, details in [[Test Suite]]):
+```
+ServerStorage
+  UnitTest
+    RunUnitTest ──► SaveStore (safety check only)
+    Cases/          unit tests ──► the Data modules, TableUtil
+    Integration/
+      SaveStore_Integration    ──► SaveStore
+      SaveSnapshot_Integration ──► Helpers/SaveSnapshot ──► SaveStore
+      DataService_Integration  ──► DataTestBridge (live DataService), SaveStore, Helpers/SaveSnapshot
+    Helpers/SaveSnapshot ──► SaveStore, DataSettings   (backs up / restores the Studio save, F1)
+  DevTools
+    PlayerDataDebug ──► DataTestBridge, SaveStore
+ServerScriptService
+  UnitTestRunner (disabled) ──► RunUnitTest
+```
+- None of these are required by game code, and nothing in ServerStorage runs by itself.
 
 ## Empty folders waiting for later phases
 `Shared/Data`, `Shared/Simulation`, `Shared/Inputs`, `ServerStorage/Monsters`, `LootTables`, `BossArenas` (from [[Project Structure]]).

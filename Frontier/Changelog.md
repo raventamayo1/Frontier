@@ -6,6 +6,34 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 16: Phase 1 Component 5, test suite + two-server L5)
+### Added
+- **Saved Studio-only test suite** ([[Test Suite]], [[Decisions]] TD16), in FRONTIER place version 16:
+  - a runner (`RunUnitTest`) with safety checks: Studio, Play mode and `PlayerData_Studio` only;
+  - 24 unit tests and 28 integration tests;
+  - a disabled `UnitTestRunner` switch;
+  - `PlayerDataDebug` command-bar helpers.
+  - Final run 52/52. The first run's 4 failures were a test-timing bug in the test code, now fixed.
+- **DataService test hooks** (Studio-only, guarded three ways): `captureKicks` and `setLockWaitTime`, plus `getTestSwitches`.
+- **Manual checklist** passed (C15/S15, R8, D13, D15, E1, U1–U4), each step approved by the user. Two notes: D13 needed a repeat because an autosave interfered, and U2 has automated evidence only. [[Tests - Phase 1 Component 5]].
+- **Two-server L5 test:**
+  - Built a separate private experience, "Frontier L5 Test" (its own universe and storage), with test-only scripts.
+  - **L5b** (one account, two devices) had no overlap, so it wasn't counted.
+  - **L5c** (two accounts) overlapped for 166 s. The second server got `Locked` every time, the first kept saving `Ok`, and after the handoff the second loaded exactly level 143.
+  - The evidence and test data are kept in the test experience.
+### Changed
+- [[Decisions]] TD16: the planned `DataDebugService` is replaced by the hooks and ServerStorage tools, and the **D12 exception** is recorded (Studio-only test/debug tools may use SaveStore).
+- [[Player Data]], [[Roadmap]] (all three Phase 1 "done when" checks met), [[Test Records]], [[DataService]] note, [[Scripts Index]].
+### Fixed
+- [[Bugs]] L5 (two-server locking) and L6 (tests not saved) resolved. L8 updated: `activeJobs` is now used. L11 rechecked by E1.
+### Completion Review (read-only), then approved fixes ([[Decisions]] TD17)
+- **Verdict: PASS WITH CONDITIONS.** Findings F1–F8. The user chose: fix F1 and F3–F6, accept F2 and F8, defer F7.
+- **F1, Studio save protection** (test code only): new `Helpers/SaveSnapshot` and `SaveSnapshot_Integration`; the DataService tests now back up and restore your Studio save instead of deleting it. SNAP1–SNAP7 passed 7/7 in Run mode on fake IDs only. The first full-suite attempt was cut off after X5 (it was run in the background); the backup held and was restored and verified. The re-run passed **21/21**, and the save was restored exactly with no lock. [[Tests - Phase 1 Component 5]] §4.
+- **F3:** [[Architecture]] updated for Component 5. **F4:** three comment-only fixes (DataSettings, SaveStore, SaveStore_Integration), checked so no other line changed. **F5:** [[Test Suite]] corrected. **F6:** missing gaps added to the test record. **F2:** documented.
+- **Place version 17:** the user approved saving. FRONTIER is a Team Create place, so Studio had already saved the changes; Save reported nothing unsaved and Studio shows version 17. Checked in Studio: the F1 scripts (189/183/390 lines) and the three comment fixes are present. Not committed.
+
+---
+
 ## 2026-12-11 (session 15: project health audit + Git backups)
 ### Added
 - **Project health audit** (no changes made): no critical issues. The top finding, I1 (no backup of the vault or Blender files), is now fixed. Other findings (I2–I5, M1–M6) are waiting for the user's decision.

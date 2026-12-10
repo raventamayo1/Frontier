@@ -13,7 +13,7 @@ Back to: [[Scripts Index|Scripts]] · [[00 Start Here]]
 - **System:** [[Player Data]]
 
 ## What it does
-Manages every player's save while they're in the game. It is the **only** script that uses [[SaveStore]]. Every other system gets player data from here.
+Manages every player's save while they're in the game. It is the **only** script in the game that uses [[SaveStore]]. Every other system gets player data from here. *(D12 exception, [[Decisions]] TD16: Studio-only test and debug tools in ServerStorage may also use SaveStore, for checks.)*
 
 - **Join:** load via SaveStore, upgrade via [[SaveMigrations]], then mark the player **Ready**.
   - Load failed, still locked, corrupt, or made by a newer version: the player is **kept out** with the agreed message, and nothing is ever saved for them. A save still locked at join uses its own message instead (`LOCKED_MESSAGE`, [[Decisions]] TD11, since place version 11).
@@ -39,6 +39,7 @@ Manages every player's save while they're in the game. It is the **only** script
 
 ## Studio-only test bridge
 Test scripts run in their own sandbox and can't see the live DataService. So **in Studio only**, `Init` creates a `DataTestBridge` BindableFunction in ServerStorage. It's never created in the real game. Commands: `join` · `leave` · `setAutosaveInterval` · `simulateFailures` · `getStatus` · `getFirstAutosaveDelay` · `isReady` · `getSave` · `getActiveCharacter` · `createCharacter` · `saveNow` · `setLevel` · `activeJobs` · `simulateUpgradeCrash` (since place version 12; makes the next upgrade crash on purpose. Guarded three ways: only reachable through the Studio-only bridge, the command asserts Studio, and the crash line checks Studio again).
+- **Since place version 16 (Component 5, [[Decisions]] TD16):** `captureKicks(on)` / `getCapturedKicks()` record kick messages instead of kicking, so one playtest can run every failure test · `setLockWaitTime(seconds)` gives a shorter wait for a locked save at join (nil = normal 30 s) · `getTestSwitches()`. The two switches are guarded the same three ways and start off (test X5). Used by the saved [[Test Suite]].
 
 
 ## Depends on / used by
@@ -46,10 +47,10 @@ Test scripts run in their own sandbox and can't see the live DataService. So **i
 - **Used by:** [[SpawnService]]; later every system that needs player data. Started by [[Server Main]] through [[Loader]].
 
 ## Tested
-33/33 checks D1–D15 over 5 playtest sessions, 2026-12-10 ([[Tests - Phase 1 Component 3]]) and U1–U5, R0–R8 ([[Tests - Phase 1 Component 4]]), and the three failure scenarios ([[Tests - TD11 Locked Message]]). L1/L2 fixes: L1a–L1d, L2a–L2b plus a full regression ([[Tests - L1 L2 Review Fixes]]).
+33/33 checks D1–D15 over 5 playtest sessions, 2026-12-10 ([[Tests - Phase 1 Component 3]]) and U1–U5, R0–R8 ([[Tests - Phase 1 Component 4]]), and the three failure scenarios ([[Tests - TD11 Locked Message]]). L1/L2 fixes: L1a–L1d, L2a–L2b plus a full regression ([[Tests - L1 L2 Review Fixes]]). Component 5: 21 saved integration tests, the manual checklist and the two-server L5c test ([[Tests - Phase 1 Component 5]]).
 
 ## Limitations
-- [[Bugs]] L8 (unused `activeJobs` command). *(L1 and L2 resolved 2026-12-10, place version 12.)*
+- ~~[[Bugs]] L8 (unused `activeJobs` command)~~: now used by the test suite (2026-12-11). *(L1 and L2 resolved 2026-12-10, place version 12.)*
 - If storage is down during a failed final save, the lock release fails too and the lock expires after 10 minutes as before.
 
 ## Code

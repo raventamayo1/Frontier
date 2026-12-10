@@ -25,6 +25,7 @@ One note per important script or module. New script note → use [[Script Note T
 | [[DataService]] | ModuleScript | ServerScriptService.Server.Services | [[Player Data]] | Join/leave/autosave/shutdown; the ONLY way other systems get player data |
 | [[SpawnService]] | ModuleScript | ServerScriptService.Server.Services | [[Player Data]] | Spawns avatars only once data is ready |
 | [[DataController]] | ModuleScript | StarterPlayerScripts.Client.Controllers | [[Player Data]] | "Loading your save..." until DataStatus = Ready |
+| [[Test Suite]] (`RunUnitTest`, test cases, `Helpers/SaveSnapshot`, `UnitTestRunner`, `PlayerDataDebug`) | ModuleScripts + disabled Script | ServerStorage.UnitTest · ServerStorage.DevTools · ServerScriptService | [[Player Data]] | Studio-only saved tests and debug helpers |
 
 ## Archived scripts
 Scripts deleted from the game. Their notes are kept in [[Archive Index|Archive]].

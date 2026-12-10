@@ -9,7 +9,7 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
 | Phase | Name | Status |
 |---|---|---|
 | 0 | Project setup | ✅ Done |
-| 1 | Player Data & Saving | 🔨 Building |
+| 1 | Player Data & Saving | 🔨 All 5 components built and tested; Completion Review done ([[Decisions]] TD17); waiting for the user's approval to close |
 | 2 | Main Menu, Character Creation & Race Rolls | |
 | 3 | Stats & Levelling | |
 | 4 | Items, Inventory & Equipment | |
@@ -31,8 +31,11 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
 - **Purpose:** everything about a player survives when they leave and come back.
 - **Systems:** DataService (load on join, save on leave, auto-save), the save template, session locking, save versions, `User_<UserId>` keys.
 - **Depends on:** Phase 0 ✅ · character save structure ✅ ([[Decisions]] D11).
-- **Plan:** [[Player Data]] (✅ approved 2026-12-10, 🔨 building: Components 1–4 done, Component 5 next). Tests: [[Test Records]].
+- **Plan:** [[Player Data]] (✅ approved 2026-12-10, 🔨 Components 1–5 done 2026-12-11; Completion Review done ([[Decisions]] TD17), place version 17; Phase 1 closes only after the user's approval). Tests: [[Test Records]] · [[Test Suite]].
 - **Done when:** a value survives leaving and rejoining · a simulated failed save wipes nothing · session locking holds across two servers.
+  - ✅ A value survives leaving and rejoining: T2/D7 and R8 ([[Tests - Phase 1 Component 5]]).
+  - ✅ A simulated failed save wipes nothing: T6/D10, L1a–c, E1.
+  - ✅ Session locking holds across two servers: L5c, two live servers overlapping for 166 s (2026-12-11).
   - ✅ ~~**You need to:** turn on *Game Settings → Security → Enable Studio Access to API Services*.~~ Done 2026-12-10.
 - **Obsidian:** [[Player Data]], script notes, test records in `Testing/`, [[Architecture]], [[Changelog]], [[Bugs]].
 

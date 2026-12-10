@@ -97,7 +97,7 @@ User_<UserId>
 | | `SaveMigrations` | The list of upgrade steps for old saves |
 | | `SaveStore` | The only script that talks to Roblox's DataStores: loading, saving, retries, session lock |
 | ServerScriptService › Server › Services | `DataService` | The manager: load on join, save on leave, autosave, shutdown save. Gives other systems "this player's save" and "their current character" |
-| | `DataDebugService` | Test tools that **only work in Studio**. ✏️ *Not built yet: Component 5.* |
+| | `DataDebugService` | Test tools that **only work in Studio**. ✏️ *Replaced in Component 5 ([[Decisions]] TD16): instead of a service that runs on every server, the tools are Studio-only DataService test hooks plus `PlayerDataDebug` and the saved suite in ServerStorage. See [[Test Suite]].* |
 | Player attribute | `DataStatus` | Set by DataService: "Loading" → "Ready". *(Changed 2026-12-10: an attribute instead of a Net RemoteEvent, same job with less code.)* |
 | StarterPlayerScripts › Client › Controllers | `DataController` | Receives `DataStatus`. Prints it in Phase 1; Phase 2 turns it into the loading screen. ✏️ *As built (Component 4): it already shows a plain "Loading your save..." screen until Ready, and the Phase 2 main menu replaces it.* |
 
@@ -137,7 +137,7 @@ User_<UserId>
 
 ### 5. Testing in Studio
 In Studio, saves go to a **separate test save store** (`PlayerData_Studio`), so tests can never touch real players' saves.
-✏️ *These T1–T12 are the planned **saved test suite** (Component 5, not built yet). Equivalent checks have already been run by hand for Components 1–4: see [[Test Records]]. (Not the same as the decision labels TD1–TD14.)*
+✏️ *Built in Component 5 (2026-12-11): the saved suite plus a written manual checklist, see [[Test Suite]] and [[Tests - Phase 1 Component 5]]. Coverage: T1–T8, T10 and T12 ✅ · T9 partly (no real upgrade step exists yet; filling missing fields and refusing a missing step are tested) · T11 partly (the 2nd-character refusal is tested, a 2nd test character isn't). T2 also by R8, T4 by D13, T12 by U4. (Not the same as the decision labels TD1–TD16.)*
 
 | # | Test | Passes when |
 |---|---|---|
@@ -171,13 +171,13 @@ In Studio, saves go to a **separate test save store** (`PlayerData_Studio`), so 
 | ✅ 4 (2026-12-10) | `DataStatus` player attribute + [[DataController]] loading text. ReadyCheck and `ClientReady` removed. | U1–U5 + regression R0–R8 → [[Tests - Phase 1 Component 4]] | 10 |
 | ✅ TD11 change (2026-12-10) | `LOCKED_MESSAGE` in [[DataSettings]], used by [[DataService]] for the `Locked` result only | X0–X4 + regression → [[Tests - TD11 Locked Message]] | 11 |
 | ✅ L1–L2 fixes (2026-12-10, [[Decisions]] TD15) | [[DataService]]: lock released after a failed final save; upgrade crash caught; Studio-only `simulateUpgradeCrash` | L1a–d, L2a–b + regression → [[Tests - L1 L2 Review Fixes]] | 12 |
-| ⏳ 5 | DataDebugService + saved test suite T1–T12 | not started | — |
+| ✅ 5 (2026-12-11, [[Decisions]] TD16) | Saved test suite ([[Test Suite]]): runner, 24 unit + 28 integration tests, `PlayerDataDebug`; DataService test hooks `captureKicks` and `setLockWaitTime` | Suite 52/52 · manual checklist C15/S15, R8, D13, D15, E1, U1–U4 · two-server L5c → [[Tests - Phase 1 Component 5]] | 16 |
 
 - ✅ **Approved 2026-12-10:** the wording of `LOCK_LOST_MESSAGE` (shown if another server takes over a save mid-game): "Your save was opened somewhere else, so this session was closed to protect your progress. Please try rejoining."
 - How the scripts connect: [[Architecture]].
 
 ## Limitations and future dependencies
-- **Limitations:** [[Bugs]] → Known limitations L3–L9 (L1 and L2 resolved 2026-12-10).
+- **Limitations:** [[Bugs]] → Known limitations L3, L4, L7–L9, L11 (L1, L2 and L10 resolved 2026-12-10; L5 and L6 resolved 2026-12-11).
 - **Later phases will need:**
   - Phase 2: character creation calls `DataService.createCharacter`; race rolls must call `saveNow` after rare results. The main menu replaces the placeholder loading screen and SpawnService's "spawn straight away".
   - Any new save field: add it to [[SaveTemplate]]. Renames need a version bump plus a [[SaveMigrations]] step.
@@ -188,8 +188,11 @@ In Studio, saves go to a **separate test save store** (`PlayerData_Studio`), so 
 - [x] Approve the Phase 1 plan (2026-12-10)
 - [x] Decide what happens when loading fails (2026-12-10)
 - [x] Turn on Studio Access to API Services (2026-12-10)
-- [ ] Build Phase 1 (Components 1–4 done; Component 5 waiting for approval)
-- [ ] Pass tests T1–T12 (the saved suite, Component 5)
+- [x] Build Phase 1 Components 1–5 (Component 5 done 2026-12-11, place version 16)
+- [x] Pass tests T1–T12 (the saved suite + manual checklist, 2026-12-11; T9 and T11 partly, see §5)
+- [x] Session locking across two real servers (L5c, 2026-12-11)
+- [x] Component 5 Completion Review (2026-12-11, PASS WITH CONDITIONS; approved fixes applied and tested, [[Decisions]] TD17, place version 17)
+- [ ] The user's approval to close Phase 1
 - [x] Decide on, build and test review fixes L1–L2 (2026-12-10, place version 12)
 - [x] Build and test the separate locked-save message (L10) (2026-12-10, place version 11)
 
