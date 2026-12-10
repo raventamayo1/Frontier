@@ -36,20 +36,22 @@
 - [x] Project backups set up (2026-12-11): Git + private GitHub repo `raventamayo1/Frontier`, committed and pushed at the end of every session. See [[Tools & Setup#Backups]].
 - [x] Blender MCP connected, and first test model made and saved (2026-12-10): [[Iron Sword]] in `Assets/Weapons/IronSword.blend`, listed in [[Assets Index]].
 - [x] **Phase 1 Component 5 built and tested** (2026-12-11, [[Decisions]] TD16): saved Studio-only [[Test Suite]] (52/52), manual checklist passed, and **two-server session locking proven** on live servers (L5c). Place version 16. [[Tests - Phase 1 Component 5]].
+- [x] **Phase 1 (Player Data & Saving) complete** (closed by the user 2026-12-11, [[Decisions]] TD18): Completion Review passed with its fixes applied (TD17), place version 17, docs committed and pushed (`e32f08b`).
 
 ## What's next
 *The next few things to work on, most important first.*
 
 - [x] Phase 1: Component 5 **Completion Review** done (2026-12-11): PASS WITH CONDITIONS; fixes F1 and F3–F6 applied and tested ([[Decisions]] TD17)
 - [x] Place version 17 (test code + comment fixes; approved, already saved by Team Create, checked 2026-12-11)
-- [ ] The user's approval to close Phase 1
+- [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [ ] Decide on the clean-up of the separate test experience "Frontier L5 Test" (alt account's Play access, Playtesters setting, test scripts and data). Keep everything until the user approves.
-- [ ] Phase 2: Main Menu, Character Creation & Race Rolls (only after Phase 1 is approved)
+- [ ] Phase 2: Main Menu, Character Creation & Race Rolls. Starts with an **architecture review**, which must decide **I3** (how systems may change a player's save) and **I4** (movement system) before any implementation ([[Roadmap]], TD18). Not started; needs the user's approval.
+- Deferred (TD18): F7 (Studio test tools) · M1 `Config.DEBUG` (before launch) · M3 duplicate Inbox (left as is) · I5/[[Bugs]] L7 · L11 live-server check (before broader release).
 
 ## Current focus
 *What are we working on right now?*
 
-- All 5 Phase 1 components ([[Player Data]]) are built and tested, and all three Roadmap "done when" checks are met. The Component 5 Completion Review is done and its approved fixes are tested (your Studio save is now backed up and restored by the DataService tests, see [[Test Suite]]). The place is at version 17. Next: the user decides whether Phase 1 is complete. Don't start Phase 2 until the user approves.
+- **Phase 1 is complete** (closed 2026-12-11, [[Decisions]] TD18): all 5 components ([[Player Data]]) built and tested, all three Roadmap "done when" checks met, Completion Review fixes tested. The place is at version 17. Next: Phase 2, starting with its architecture review (including I3 and I4). Don't start Phase 2 implementation until the user approves that review ([[Development Rules]]).
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. It still has the alt account's Play access, Playtesters switched on, and the L5 evidence. Never confuse it with FRONTIER (place 118778212853006).
 
 ---

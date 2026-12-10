@@ -1,6 +1,6 @@
 ---
 type: system
-status: building
+status: done
 tags: [system, phase-1]
 ---
 # 💾 Player Data & Saving
@@ -177,7 +177,7 @@ In Studio, saves go to a **separate test save store** (`PlayerData_Studio`), so 
 - How the scripts connect: [[Architecture]].
 
 ## Limitations and future dependencies
-- **Limitations:** [[Bugs]] → Known limitations L3, L4, L7–L9, L11 (L1, L2 and L10 resolved 2026-12-10; L5 and L6 resolved 2026-12-11).
+- **Limitations:** [[Bugs]] → Known limitations L3, L4, L7–L9, L11 (L1, L2 and L10 resolved 2026-12-10; L5 and L6 resolved 2026-12-11). At closure ([[Decisions]] TD18): L11 accepted, with a live-server check planned before broader release; L7 deferred.
 - **Later phases will need:**
   - Phase 2: character creation calls `DataService.createCharacter`; race rolls must call `saveNow` after rare results. The main menu replaces the placeholder loading screen and SpawnService's "spawn straight away".
   - Any new save field: add it to [[SaveTemplate]]. Renames need a version bump plus a [[SaveMigrations]] step.
@@ -192,7 +192,7 @@ In Studio, saves go to a **separate test save store** (`PlayerData_Studio`), so 
 - [x] Pass tests T1–T12 (the saved suite + manual checklist, 2026-12-11; T9 and T11 partly, see §5)
 - [x] Session locking across two real servers (L5c, 2026-12-11)
 - [x] Component 5 Completion Review (2026-12-11, PASS WITH CONDITIONS; approved fixes applied and tested, [[Decisions]] TD17, place version 17)
-- [ ] The user's approval to close Phase 1
+- [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18). **Phase 1 is complete.**
 - [x] Decide on, build and test review fixes L1–L2 (2026-12-10, place version 12)
 - [x] Build and test the separate locked-save message (L10) (2026-12-10, place version 11)
 

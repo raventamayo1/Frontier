@@ -9,7 +9,7 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
 | Phase | Name | Status |
 |---|---|---|
 | 0 | Project setup | ✅ Done |
-| 1 | Player Data & Saving | 🔨 All 5 components built and tested; Completion Review done ([[Decisions]] TD17); waiting for the user's approval to close |
+| 1 | Player Data & Saving | ✅ Done (closed 2026-12-11, place version 17, [[Decisions]] TD18) |
 | 2 | Main Menu, Character Creation & Race Rolls | |
 | 3 | Stats & Levelling | |
 | 4 | Items, Inventory & Equipment | |
@@ -27,11 +27,11 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
 - **Done when:** ✅ Play prints "Server ready" and "Client ready" with no errors from our code.
 - **Obsidian:** [[Project Structure]], the script notes.
 
-## Phase 1: Player Data & Saving
+## Phase 1: Player Data & Saving ✅
 - **Purpose:** everything about a player survives when they leave and come back.
 - **Systems:** DataService (load on join, save on leave, auto-save), the save template, session locking, save versions, `User_<UserId>` keys.
 - **Depends on:** Phase 0 ✅ · character save structure ✅ ([[Decisions]] D11).
-- **Plan:** [[Player Data]] (✅ approved 2026-12-10, 🔨 Components 1–5 done 2026-12-11; Completion Review done ([[Decisions]] TD17), place version 17; Phase 1 closes only after the user's approval). Tests: [[Test Records]] · [[Test Suite]].
+- **Plan:** [[Player Data]] (✅ approved 2026-12-10, Components 1–5 done 2026-12-11; Completion Review done ([[Decisions]] TD17), place version 17; ✅ **Phase 1 closed by the user 2026-12-11**, [[Decisions]] TD18). Tests: [[Test Records]] · [[Test Suite]].
 - **Done when:** a value survives leaving and rejoining · a simulated failed save wipes nothing · session locking holds across two servers.
   - ✅ A value survives leaving and rejoining: T2/D7 and R8 ([[Tests - Phase 1 Component 5]]).
   - ✅ A simulated failed save wipes nothing: T6/D10, L1a–c, E1.
@@ -45,6 +45,7 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
   - *Not in this phase:* paid rerolls (Phase 8), and rerolls earned from levels or quests (Phases 3 and 7).
 - **Depends on:** Phase 1 · rarity colours ([[Design Questions]] Q10) · Q22 · pity numbers N and M (placeholders are fine at first).
 - **Done when:** roll, reroll, leave and rejoin, and everything persists · a 100,000-roll test matches the odds · pity triggers at N and M · a client can't fake a roll.
+- **Before implementation ([[Decisions]] TD18):** Phase 2's architecture review must decide **I3** (how systems may change a player's save, and extending `isValid` for new fields) and **I4** (movement system: Roblox's Character Controller Library or the default Humanoid).
 - **Obsidian:** [[Races & Character Creation]] (build notes), new `Systems/Main Menu`, script notes.
 
 ## Phase 3: Stats & Levelling
@@ -87,6 +88,7 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
 - **Systems:** paid rerolls (singles and bundles, country check, odds and pity shown before buying, hidden in restricted countries) · login and weekly reroll rewards · final prices · data-deletion registration · maturity questionnaire.
 - **Depends on:** Phase 2, plus a game worth paying for.
 - **Done when:** Studio test purchases work, and the Player Emulator confirms the country rules.
+- **Before launch (deferred from Phase 1, [[Decisions]] TD18):** turn off `Config.DEBUG` or make it Studio-only (M1) · decide on [[Bugs]] L7 / I5 (permanent storage errors retried) · check L11 on a live server before broader release.
 - **Obsidian:** a Monetisation note.
 
 ---

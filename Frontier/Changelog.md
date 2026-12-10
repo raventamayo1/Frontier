@@ -30,7 +30,14 @@ Newest entries at the top. One entry per work session.
 - **Verdict: PASS WITH CONDITIONS.** Findings F1–F8. The user chose: fix F1 and F3–F6, accept F2 and F8, defer F7.
 - **F1, Studio save protection** (test code only): new `Helpers/SaveSnapshot` and `SaveSnapshot_Integration`; the DataService tests now back up and restore your Studio save instead of deleting it. SNAP1–SNAP7 passed 7/7 in Run mode on fake IDs only. The first full-suite attempt was cut off after X5 (it was run in the background); the backup held and was restored and verified. The re-run passed **21/21**, and the save was restored exactly with no lock. [[Tests - Phase 1 Component 5]] §4.
 - **F3:** [[Architecture]] updated for Component 5. **F4:** three comment-only fixes (DataSettings, SaveStore, SaveStore_Integration), checked so no other line changed. **F5:** [[Test Suite]] corrected. **F6:** missing gaps added to the test record. **F2:** documented.
-- **Place version 17:** the user approved saving. FRONTIER is a Team Create place, so Studio had already saved the changes; Save reported nothing unsaved and Studio shows version 17. Checked in Studio: the F1 scripts (189/183/390 lines) and the three comment fixes are present. Not committed.
+- **Place version 17:** the user approved saving. FRONTIER is a Team Create place, so Studio had already saved the changes; Save reported nothing unsaved and Studio shows version 17. Checked in Studio: the F1 scripts (189/183/390 lines) and the three comment fixes are present.
+- Final Git review: three outdated lines fixed (Roadmap, Player Data) and the two Roblox account names in the test record replaced with "main account" / "alt account". Committed and pushed as `e32f08b`.
+### Phase 1 closed ([[Decisions]] TD18)
+- **Phase 1, Player Data & Saving, is complete**, approved by the user after a closure review (no genuine blockers).
+- [[Bugs]] L11 accepted as a known limitation (live-server check still planned before broader release); L7 / I5 deferred.
+- Deferred: F7, M1 (`Config.DEBUG`, before launch). M3 (duplicate Inbox) left unchanged.
+- I3 and I4 must be decided in Phase 2's architecture review, before implementation ([[Roadmap]]).
+- Updated [[Roadmap]], [[Player Data]], [[00 Start Here]], [[Bugs]], [[Decisions]]. Phase 2 not started. Not committed.
 
 ---
 

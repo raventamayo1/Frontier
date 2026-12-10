@@ -9,7 +9,7 @@ New system note → use [[System Note Template]].
 | System | Status | Note |
 |--------|--------|------|
 | Project Structure & Conventions (Phase 0) | ✅ Done (2026-12-10) | [[Project Structure]] |
-| Player Data & Saving (Phase 1) | 🔨 Building (approved 2026-12-10; Components 1–4 of 5 done) | [[Player Data]] |
+| Player Data & Saving (Phase 1) | ✅ Done (2026-12-11; all 5 components built and tested, place version 17, [[Decisions]] TD18) | [[Player Data]] |
 | Races & Character Creation | ✅ Designed, to be built from Phase 2 | [[Races & Character Creation]] |
 
 ## Build order ✅ (approved 2026-12-10, [[Decisions]] TD4)
