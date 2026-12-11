@@ -6,6 +6,17 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 17: L5 test-copy access cleanup)
+### Changed
+- **Frontier L5 Test** (universe 10783826229) only. FRONTIER (place 118778212853006) was not touched.
+  - **Before:** the alt account was a collaborator with "Playtest this experience" access. Manage access was in Playtest mode with Early testers (locked on) and **Playtesters on**.
+  - Claude switched **Playtesters off** on the Creator Dashboard (Manage audience → Manage access) and saved. Checked after a page reload: still off, nothing else changed.
+  - The user removed the alt account in Studio (Game Settings → Permissions), because the dashboard can't edit creator permissions. Checked: the Collaborators page shows **No Collaborators**.
+- Kept as evidence: `L5TestDriver`, `L5Contender`, the `L5TestLog` store and the test saves.
+- Updated [[00 Start Here]] and [[Tests - Phase 1 Component 5]]. No bug changes. Phase 2 not started.
+
+---
+
 ## 2026-12-11 (session 16: Phase 1 Component 5, test suite + two-server L5)
 ### Added
 - **Saved Studio-only test suite** ([[Test Suite]], [[Decisions]] TD16), in FRONTIER place version 16:

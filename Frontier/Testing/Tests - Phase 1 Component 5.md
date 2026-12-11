@@ -76,7 +76,7 @@ Max players 1. Main account on server A `fb3c555e` with `L5TestDriver` (+1 level
 - **No level went backwards** in any L5 run: 1 → 17 → 26 → 84 → 143.
 - **Meets the user's condition:** a genuine two-server test showed simultaneous sessions can't overwrite each other's data.
 
-**Kept as evidence (not deleted):** in Frontier L5 Test: `L5TestDriver`, `L5Contender`, the `L5TestLog` store, the main account's level-143 save and the alt's own save. The alt still has Play access and Playtesters is still on. Cleanup waits for the user's approval.
+**Kept as evidence (not deleted):** in Frontier L5 Test: `L5TestDriver`, `L5Contender`, the `L5TestLog` store, the main account's level-143 save and the alt's own save. **Access cleanup (2026-12-11, requested by the user):** Playtesters switched off and the alt account removed. The dashboard shows no collaborators. The evidence above is still kept.
 
 ## 4. Completion Review fix F1: Studio save protection (2026-12-11)
 **Why:** the Completion Review found the DataService tests deleted the user's Studio save (no snapshot), unlike the approved proposal. The user chose to fix it ([[Decisions]] TD17). Design and safety: [[Test Suite#Your Studio save is protected (F1)]].
