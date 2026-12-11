@@ -31,7 +31,9 @@ Back to: [[Systems Index|Systems]] · [[00 Start Here]] · Related: [[Game Desig
 | **Selling** | **Singles + bundles** (e.g. 5 or 10 at a small discount). Before every purchase, the game shows each race's odds and your pity progress. |
 | **Restricted countries** | Where Roblox restricts paid random items, **paid rerolls are hidden and blocked by the server**. Those players can still earn rerolls by playing. |
 
-⏸️ **Numbers still to decide (closer to launch, not assumed):** pity thresholds N and M · which levels give rerolls · which quests and achievements give them · how often login rewards give them · Robux prices and bundle sizes.
+✅ **Pity rules (2026-12-11, [[Decisions]] D13):** placeholders **N = 75** and **M = 300** (not launch values). The guarantee gives **exactly** Rare or Epic, never Legendary or Mythical, with each race in that tier equally likely. Rare-or-better resets the Rare counter; Epic-or-better resets both.
+
+⏸️ **Numbers still to decide (closer to launch, not assumed):** final pity thresholds N and M · which levels give rerolls · which quests and achievements give them · how often login rewards give them · Robux prices and bundle sizes.
 
 ✅ **Multiple characters (decided 2026-12-10):** rerolls and the pity counter belong to **each character**, not the account. Every new character gets its own free reroll. Players start with 1 character slot. ([[Player Data]], [[Decisions]] D11.) Slot counts and unlocks are still open ([[Design Questions]] Q22).
 
@@ -117,7 +119,7 @@ Source: Roblox paid random items: https://create.roblox.com/docs/production/mone
 - ~~R7. How many free rerolls, and how you earn more.~~ ✅ decided 2026-12-10
 - ~~R8. Robux reroll pricing, and any pity or guarantee system.~~ ✅ structure decided 2026-12-10 (prices and pity numbers later)
 - ~~R9. Can you reroll later in the game? What happens to your progress?~~ ✅ decided 2026-12-10
-- R10. Rarity colours (also used for gear).
+- ~~R10. Rarity colours (also used for gear).~~ ✅ decided 2026-12-11 ([[Decisions]] D12)
 - R11. Which rarity tier(s) count as "top rarity" for weapon Signature abilities ([[Decisions]] D2e).
 
 ---
@@ -397,7 +399,7 @@ We'll decide each race **one at a time**. Under the framework, each one gets: **
 | **Look** | Looks like an ordinary person (wide customisation like Human), optional golden eyes, and a **brief golden glint** only when Rise to the Challenge kicks in | Understated "chosen one" |
 
 **Prestige extras (no power):**
-- ✅ **Server-wide announcement** when someone rolls Hero ("A Hero has been born!").
+- ✅ **Server-wide announcement** when someone rolls Hero ("A Hero has been born!"). On the roller's server only at first ([[Decisions]] D14).
 - ✅ **NPC recognition**: some NPCs greet and react to you as "the Hero".
 - 🟡 **Unique name colour**: *maybe*. It depends on how names, titles and any leaderboards are shown ([[Design Questions]] Q21).
 - ❌ No constant signature visual effect (the golden glint only shows the mechanic working).
@@ -411,5 +413,6 @@ We'll decide each race **one at a time**. Under the framework, each one gets: **
 - [ ] Tune all 💡 numbers in playtesting, and run the 🧪 playtest checks
 - [x] Reroll odds (R6) (2026-12-10)
 - [x] Reroll economy structure (R7–R9) (2026-12-10)
-- [ ] Later: reroll numbers (pity N/M, reroll levels, login frequency, Robux prices, bundles)
-- [ ] Later: rarity colours (R10) and Signature tiers (R11)
+- [ ] Later: reroll numbers (final pity N/M, reroll levels, login frequency, Robux prices, bundles). Placeholder N/M set 2026-12-11 (D13).
+- [x] Rarity colours (R10) (2026-12-11, D12)
+- [ ] Later: Signature tiers (R11)

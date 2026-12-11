@@ -6,6 +6,18 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 18: Phase 2 architecture review, decisions, Component 1 plan)
+### Added
+- **Decisions approved by the user:** TD19 (I3: `RaceService` owns race, rerolls and pity; changes only through `DataService.updateCharacter` with copy, check and keep; the change never yields; only owners write; code-search test deferred; unknown races rejected under the strict load rule; display values as player attributes) · TD20 (I4: CCL preferred if it passes a separate test before Phase 3, Humanoid fallback, no custom movement in Phase 2) · D12 (rarity colours, tier names always shown) · D13 (pity placeholders N = 75, M = 300; guarantees give exactly Rare or Epic, each race in the tier equally likely; reset rules) · D14 (Hero announcement on that server only at first).
+- [[Phase 2 Plan]] with a 💡 draft of Component 1, waiting for approval.
+### Checked (read-only, nothing changed)
+- FRONTIER Studio settings: `StarterPlayer.LuaCharacterController = Default` (Roblox chooses; today the legacy Humanoid) · `Players.CharacterAutoLoads = false` · `Workspace.AuthorityMode = Server` · walk speed 16 · `StarterCharacterScripts` empty.
+- FRONTIER dashboard: game access **Public**, 1 visit in total. Data Stores Manager: `PlayerData` **2 keys, 267 B**; `PlayerData_Studio` 1 key. Only counts were read: no entry opened, no key name listed.
+### Changed
+- [[Decisions]], [[Roadmap]] (Phase 2 dependencies met, CCL test before Phase 3), [[Architecture]] (approved-not-built section), [[Design Questions]] (Q10 colours), [[Races & Character Creation]] (pity rules, R10, Hero scope), [[Systems Index]], [[00 Start Here]]. No scripts or Studio changes. [[Bugs]] unchanged.
+
+---
+
 ## 2026-12-11 (session 17: L5 test-copy access cleanup)
 ### Changed
 - **Frontier L5 Test** (universe 10783826229) only. FRONTIER (place 118778212853006) was not touched.

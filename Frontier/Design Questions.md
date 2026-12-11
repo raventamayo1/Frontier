@@ -24,7 +24,7 @@ Decisions we still need to make **together**. Each one has Claude's 💡 suggest
 - **Q22.** ~~**Multiple characters**~~ ✅ the save structure is decided ([[Decisions]] D11). **Still open:** how many slots players can eventually have · how extra slots are unlocked (levelling, quests, purchase) · whether any rewards are shared account-wide (e.g. titles, cosmetics).
 
 ## Needed before building items
-- **Q10.** ~~Rarity tiers~~ ✅ decided (see [[Decisions]] D6). Still open: **rarity colours**, and **which tier(s) count as "top rarity"** for the Signature ability (D2e).
+- **Q10.** ~~Rarity tiers~~ ✅ decided (see [[Decisions]] D6). ~~Rarity colours~~ ✅ decided 2026-12-11 ([[Decisions]] D12). Still open: **which tier(s) count as "top rarity"** for the Signature ability (D2e).
 - **Q11.** **Fixed stats or random stats?** Does every "Wolf Fang Sword" have the same stats, or are stats rolled?
 - **Q12.** **Upgrading:** can gear be enhanced with materials?
 - **Q13.** **Crafting:** blacksmith recipes from monster materials?

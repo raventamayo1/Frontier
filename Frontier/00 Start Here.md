@@ -45,13 +45,17 @@
 - [x] Place version 17 (test code + comment fixes; approved, already saved by Team Create, checked 2026-12-11)
 - [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
-- [ ] Phase 2: Main Menu, Character Creation & Race Rolls. Starts with an **architecture review**, which must decide **I3** (how systems may change a player's save) and **I4** (movement system) before any implementation ([[Roadmap]], TD18). Not started; needs the user's approval.
+- [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
+- [ ] **Phase 2 Component 1** (race data, roll engine, safe save changes): plan drafted in [[Phase 2 Plan]], **waiting for the user's approval**, plus two questions there (does the first roll count toward pity; set FRONTIER to private while building).
+- [ ] Before Phase 3: the CCL test in a separate throwaway place (TD20). Not started; needs its own plan and approval.
 - Deferred (TD18): F7 (Studio test tools) · M1 `Config.DEBUG` (before launch) · M3 duplicate Inbox (left as is) · I5/[[Bugs]] L7 · L11 live-server check (before broader release).
 
 ## Current focus
 *What are we working on right now?*
 
-- **Phase 1 is complete** (closed 2026-12-11, [[Decisions]] TD18): all 5 components ([[Player Data]]) built and tested, all three Roadmap "done when" checks met, Completion Review fixes tested. The place is at version 17. Next: Phase 2, starting with its architecture review (including I3 and I4). Don't start Phase 2 implementation until the user approves that review ([[Development Rules]]).
+- **Phase 1 is complete** (closed 2026-12-11, [[Decisions]] TD18): all 5 components ([[Player Data]]) built and tested, all three Roadmap "done when" checks met, Completion Review fixes tested. The place is at version 17.
+- **Phase 2 has started with planning only** (2026-12-11): the architecture review is approved (TD19, TD20) and Component 1 is waiting for approval in [[Phase 2 Plan]]. No Phase 2 code exists yet.
+- **FRONTIER's game access is Public** (seen on the dashboard 2026-12-11; 1 visit in total). Production `PlayerData` holds 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so don't publish unfinished Phase 2 work.
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 
 ---

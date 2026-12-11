@@ -75,6 +75,13 @@ ServerScriptService
 ```
 - None of these are required by game code, and nothing in ServerStorage runs by itself.
 
+## Approved for Phase 2, not built yet ([[Decisions]] TD19, TD20)
+- **Owners write, others ask.** `RaceService` (a new Service) owns each character's `race`, `rerolls` and `pity`. Later phases add one owner per part of the save. Other systems still *read* through `getSave` / `getActiveCharacter`, but never write to fields they don't own, and never keep a save table for later.
+- **One safe way to change a character:** `DataService.updateCharacter(player, change)` copies the active character, runs `change` on the copy (it must never yield), checks the copy with SaveTemplate's character rules, and keeps it only if it passes. Otherwise nothing changes and the reason is returned. *Why:* a single bad value would make every later save "Invalid" and silently lose the session.
+- **Display values reach the client as player attributes** (race, rerolls, pity counts), set by the owner after a successful change and never read back by the server.
+- **Movement:** no custom movement in Phase 2. CCL is preferred if it passes a separate test before Phase 3; the standard Humanoid is the fallback. Today `StarterPlayer.LuaCharacterController` is `Default` (checked read-only 2026-12-11).
+- Component plans: [[Phase 2 Plan]].
+
 ## Empty folders waiting for later phases
 `Shared/Data`, `Shared/Simulation`, `Shared/Inputs`, `ServerStorage/Monsters`, `LootTables`, `BossArenas` (from [[Project Structure]]).
 
