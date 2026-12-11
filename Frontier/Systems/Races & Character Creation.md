@@ -31,7 +31,7 @@ Back to: [[Systems Index|Systems]] · [[00 Start Here]] · Related: [[Game Desig
 | **Selling** | **Singles + bundles** (e.g. 5 or 10 at a small discount). Before every purchase, the game shows each race's odds and your pity progress. |
 | **Restricted countries** | Where Roblox restricts paid random items, **paid rerolls are hidden and blocked by the server**. Those players can still earn rerolls by playing. |
 
-✅ **Pity rules (2026-12-11, [[Decisions]] D13):** placeholders **N = 75** and **M = 300** (not launch values). The guarantee gives **exactly** Rare or Epic, never Legendary or Mythical, with each race in that tier equally likely. Rare-or-better resets the Rare counter; Epic-or-better resets both.
+✅ **Pity rules (2026-12-11, [[Decisions]] D13):** development placeholders **N = 125** and **M = 500** (not launch values; changed from 75 / 300 on 2026-12-11). The guarantee gives **exactly** Rare or Epic, never Legendary or Mythical, with each race in that tier equally likely (a guaranteed Epic: Dragonkin or Wraith, 50% each). Rare-or-better resets the Rare counter; Epic-or-better resets both.
 
 ⏸️ **Numbers still to decide (closer to launch, not assumed):** final pity thresholds N and M · which levels give rerolls · which quests and achievements give them · how often login rewards give them · Robux prices and bundle sizes.
 
@@ -47,13 +47,14 @@ Every roll, whether the first one, an earned reroll or a paid reroll, uses these
 | Common | **88.2134%** | 1.1 | Human, Elf, Orc | 29.4045% each | 3.4 |
 | Uncommon | **10%** | 10 | Beastkin, Halfling, Dwarf | 3.3333% each | 30 |
 | Rare | **1.3333%** | 75 | Dark Elf, Vampire | 0.6667% each | 150 |
-| Epic | **0.3333%** | 300 | Dragonkin | 0.3333% | 300 |
+| Epic | **0.3333%** | 300 | Dragonkin, Wraith | 0.1667% each | 600 |
 | Legendary | **0.1%** | 1,000 | Celestial, Demonkin | 0.05% each | 2,000 |
 | Mythical | **0.02%** | 5,000 | Hero | 0.02% | 5,000 |
 | **Total** | **100%** | | | | |
 
 - These are **your proposed odds**, with one change you approved: **Hero was lowered from 0.04% to 0.02%** so it stands clearly apart from each Legendary race (1 in 2,000). The 0.02% difference went to Common (88.1934% → 88.2134%).
 - Rare or better: about **1.8% (1 in 55)** per roll.
+- ✏️ *2026-12-11: Wraith joined the Epic tier ([[Decisions]] D8). The tier chances didn't change; Epic's 0.3333% is now shared by two races, so each Epic race is 1 in 600 (Dragonkin was 1 in 300). Each Epic race is still rarer than each Rare race (1 in 150) and more common than each Legendary race (1 in 2,000).*
 - **Roblox rule:** the per-race chances above must be shown before every paid reroll (section 2).
 - 💡 **Tech note for building:** store the odds as whole-number "weights" (e.g. out of 1,000,000) rather than decimals. That keeps the total exactly 100% with no rounding drift. Displayed per-race numbers will be rounded, so we'll make sure the shown odds still add up to 100%.
 
@@ -65,11 +66,12 @@ Every roll, whether the first one, an earned reroll or a paid reroll, uses these
 | **Common** | Human, Elf, Orc |
 | **Uncommon** | Beastkin, Halfling, Dwarf |
 | **Rare** | Dark Elf, Vampire |
-| **Epic** | Dragonkin |
+| **Epic** | Dragonkin, Wraith |
 | **Legendary** | Celestial, Demonkin |
 | **Mythical** | Hero |
 
-- This is the **initial lineup**: 12 races. **No races are added or removed without discussing it first.**
+- This is the **initial lineup**: 13 races. **No races are added or removed without discussing it first.**
+- ✏️ *2026-12-11: **Wraith** added as the second Epic race ([[Decisions]] D8). **Dryad** (a nature race: regeneration, roots, vines) was considered and kept as a **reserved candidate** for a later update. Not added. If it's revisited, it needs conditional regeneration (Vampire stays the race that heals constantly) and a non-combat perk that isn't about gathering (Elf's Forager).*
 
 ### Race benefit framework (decided 2026-12-10)
 | # | Decision ✅ |
@@ -173,6 +175,7 @@ We'll decide each race **one at a time**. Under the framework, each one gets: **
 | [[#Dark Elf]] | Rare | ✅ Decided 2026-12-10 | Arcane glass-cannon assassin who picks the fight |
 | [[#Vampire]] | Rare | ✅ Decided 2026-12-10 | Aggressive lifestealer who survives by attacking |
 | [[#Dragonkin]] | Epic | ✅ Decided 2026-12-10 | Mighty, slow, scaled powerhouse who transforms |
+| [[#Wraith]] | Epic | ✅ Decided 2026-12-11 | Spirit-touched soul-binder who gathers souls and spends them to turn spectral |
 | [[#Celestial]] | Legendary | ✅ Decided 2026-12-10 | Radiant protector: the aura shields allies |
 | [[#Demonkin]] | Legendary | ✅ Decided 2026-12-10 | Infernal tormentor: the aura weakens enemies |
 | [[#Hero]] | Mythical | ✅ Decided 2026-12-10 | Boss-slaying champion who rises to great challenges |
@@ -343,6 +346,28 @@ We'll decide each race **one at a time**. Under the framework, each one gets: **
 | **Non-combat perk** | **Glide**: glide down from heights on your wings, and take no fall damage | Not flying, so you can't skip terrain upward |
 | **Look** | Scale patches, horns, a tail, **small folded wings** (they open for Glide and Ascension), slit eyes. Colour themes: ember red, gold, obsidian, jade, frost. A faint heat shimmer. **Wings and scales flare dramatically during Ascension.** | ✅ Wings and tail cosmetic only, with a normal hitbox (R13). |
 
+### Wraith
+**Epic · ✅ Decided 2026-12-11**
+*A living people born with one foot in the spirit world. Wraiths bind the souls of their enemies, grip them with a deathly chill, and spend that stolen soul-strength to become fully spectral. A spirit can't be held for long, but it's easily pushed around. Signature mechanic: **gathering and spending soul charges**.*
+
+| Part | ✅ Decision | Notes |
+|---|---|---|
+| **Origin** | **Living and spirit-touched, not undead** | They eat, heal and use potions normally. Celestial's Holy Light doesn't treat them as undead |
+| **Stat tilt** | **Unbound**: stuns, slows, roots and knockdowns on you wear off faster | No race has this as a passive (Elf's Wind Step only clears slows when used) |
+| **Core passive (signature)** | **Soulbind** *(working name)*: your hits mark **one enemy at a time** (a new target moves the mark). Damage you deal to it fills **soul charges**, and killing it gives one bonus charge. Charges have **no power while held**; they're spent by Wraith Form. | 💡 e.g. a cap of about 5 charges (number not final). Works against bosses (contribution is by damage, [[Decisions]] D5). Unlike Demonkin's Soul Harvest (a passive buff from kills) |
+| **2nd trait** | **Grave Chill**: your marked enemy attacks and moves slightly slower | Bosses are affected less. Single-target only, unlike Demonkin's area effects. 💡 numbers not final |
+| **Racial skill (transformation)** | **Wraith Form**: become fully spectral. Spends **all** soul charges when it starts, and each charge adds time. In form: **immune to slows, roots and stuns**, and **part of your damage ignores enemy defence**. Usable with 0 charges (shorter). Long cooldown. | 💡 e.g. about 4 s plus about 1 s per charge (numbers not final). Staggers and knockdowns still apply (Unbound shortens them), so being unstoppable stays Hero's (Heroic Stand). No other race ignores defence |
+| **Drawback** | **Unanchored**: knockbacks and pushes move you further | Mirrors Unbound: you can't be held, but you're easily moved. 💡 numbers not final |
+| **Milestone Lv 10** 💡 | **Deeper Well**: you can hold more soul charges | Longer Wraith Forms |
+| **Milestone Lv 25** 💡 | **Grave Tide** *(working name)*: entering Wraith Form chills enemies near your marked target too (a small area) | |
+| **Milestone Lv 50** 💡 | **Last Breath**: once every few minutes, a fatal hit leaves you at 1 HP and starts a short Wraith Form for free | No healing, just survival. 💡 cooldown not final |
+| **Non-combat perk** | **Speaker for the Dead**: see and talk to wandering spirits, for hidden lore, ghost side-quests, titles and cosmetics. **Never power gear.** | Depends on the quest system. Vampire's Mesmerise works on the living; this works on the dead |
+| **Look** | Ashen or pale-blue skin palettes, **soft teal-glowing eyes**, hair that drifts as if underwater, and edges that fray into pale mist when moving. **Soul charges show as small orbiting motes** (one per charge), with a faint thread to your marked enemy. **Wraith Form:** translucent and glowing teal, but **always clearly outlined**. | Teal is a colour no other race uses. Never harder to see than other races (that would be partial stealth). Normal hitbox (R13) |
+
+*All exact numbers are subject to playtesting. Not used and still free: **Soul Leap** (the mark jumping to the nearest enemy on a kill; dropped) and **"Mist Form"**. "Soul Harvest" belongs to Demonkin.*
+
+*🧪 **Playtest checks:** ① defence-ignore against heavily armoured bosses may need a cap · ② crowd-control stacking: Grave Chill and Grave Tide combined with Halfling's Dust in the Eyes in groups · ③ Last Breath plus healers could make Wraiths very hard to kill, so check its cooldown · ④ Unanchored near ledges: make sure maps don't punish it unfairly.*
+
 ### Celestial
 **Legendary · ✅ Decided 2026-12-10** · mirrored with [[#Demonkin]]
 *Radiant beings of holy light who protect rather than destroy. Their Halo aura shields everyone near them, and their Sanctuary is a moment of holy healing. They deal slightly less damage, except against undead and demons, where Holy Light makes up for it.*
@@ -408,11 +433,11 @@ We'll decide each race **one at a time**. Under the framework, each one gets: **
 
 ## To do
 - [x] Decide the race benefit framework (R1–R4) (2026-12-10)
-- [x] Decide each race's identity (R5): all 12 done 2026-12-10
+- [x] Decide each race's identity (R5): all 12 done 2026-12-10; Wraith (13th) done 2026-12-11
 - [x] Decide the general rules R13 (same hitbox) and R14 (no race affects loot) (2026-12-10)
 - [ ] Tune all 💡 numbers in playtesting, and run the 🧪 playtest checks
 - [x] Reroll odds (R6) (2026-12-10)
 - [x] Reroll economy structure (R7–R9) (2026-12-10)
-- [ ] Later: reroll numbers (final pity N/M, reroll levels, login frequency, Robux prices, bundles). Placeholder N/M set 2026-12-11 (D13).
+- [ ] Later: reroll numbers (final pity N/M, reroll levels, login frequency, Robux prices, bundles). Development placeholders N = 125, M = 500 set 2026-12-11 (D13).
 - [x] Rarity colours (R10) (2026-12-11, D12)
 - [ ] Later: Signature tiers (R11)

@@ -17,7 +17,7 @@ Each component gets its own approval, tests and completion review ([[Development
 
 | # | Component | What it adds | Reachable by players? |
 |---|---|---|---|
-| **1** | **Race data, roll engine and safe save changes** | The 12 races as data, the weighted roll with pity, `DataService.updateCharacter`, stricter character checks | **No.** Server-only code, no remotes, no UI |
+| **1** | **Race data, roll engine and safe save changes** | The 13 races as data, the weighted roll with pity, `DataService.updateCharacter`, stricter character checks | **No.** Server-only code, no remotes, no UI |
 | 2 | Character creation and rolling, server side | `RaceService.roll` / reroll for a player, display attributes, `saveNow` after Rare+, the first RemoteEvent with rate limiting, SpawnService waits until the character has a race | Yes, through one checked remote |
 | 3 | Main menu and race reveal (client) | Menu, create button, roll and reroll buttons, reveal with rarity colours (D12) and tier names, odds table, pity progress | Yes |
 | 4 | Hero announcement and placeholder looks | "A Hero has been born!" on that server (D14), basic per-race looks | Yes |
@@ -28,7 +28,7 @@ Each component gets its own approval, tests and completion review ([[Development
 
 ### 1. Purpose
 Build the parts every later component relies on, and prove they're correct, **before** anything is reachable by players:
-- the 12 races and their odds as data (D8, D9) and the rarity colours (D12);
+- the 13 races and their odds as data (D8, D9) and the rarity colours (D12);
 - a roll that matches the approved odds exactly, with the pity rules (D13);
 - the one safe way to change a character's save (TD19).
 
@@ -45,7 +45,7 @@ Build the parts every later component relies on, and prove they're correct, **be
 **a) `Shared/Data/Races` (new ModuleScript, shared so the menu can show odds and colours later)**
 - The 6 tiers in order, each with its **weight out of 1,000,000** and colour (D12):
   Common 882,134 · Uncommon 100,000 · Rare 13,333 · Epic 3,333 · Legendary 1,000 · Mythical 200 (total exactly 1,000,000 = D9).
-- The 12 races (D8), each with its tier.
+- The 13 races (D8), each with its tier.
 - A lookup "is this a known race name?" and "which tier is this race?".
 - **Why tiers carry the weights, not races:** D9 splits a tier's chance equally between its races, and Common's 882,134 doesn't divide by 3. Rolling the tier first, then picking a race in it evenly, matches D9 exactly with no rounding.
 
@@ -54,8 +54,8 @@ In this component it holds only the pure roll function. The player-facing roll c
 - `RaceService.rollRace(pity, rng) -> race, newPity`
   1. Pick a tier by weight, then a race in that tier evenly.
   2. Add 1 to both pity counters.
-  3. If the tier is below Rare and `rollsSinceRare + 1 >= N` (75): the result becomes a random **Rare** race.
-     If the tier is below Epic and `rollsSinceEpic + 1 >= M` (300): the result becomes a random **Epic** race (Dragonkin). The Epic guarantee wins if both apply.
+  3. If the tier is below Rare and `rollsSinceRare + 1 >= N` (125): the result becomes a random **Rare** race.
+     If the tier is below Epic and `rollsSinceEpic + 1 >= M` (500): the result becomes a random **Epic** race (Dragonkin or Wraith, 50% each). The Epic guarantee wins if both apply.
   4. Rare or better resets `rollsSinceRare`; Epic or better resets both (D13).
   - `rng` is a Roblox `Random` object passed in, so tests can use a fixed seed and give the same results every run.
   - It never touches a save. It only returns the result.
@@ -81,10 +81,10 @@ The test runner can't see the live DataService (a Phase 1 known limitation), and
 ### 4. Tests (added to the saved [[Test Suite]])
 | # | Test | Passes when |
 |---|---|---|
-| RD1 | Race data | 12 races, names and tiers exactly as D8; weights total 1,000,000; every tier has a colour (D12) |
+| RD1 | Race data | 13 races, names and tiers exactly as D8 (Epic: Dragonkin and Wraith); weights total 1,000,000; every tier has a colour (D12) |
 | RR1 | **100,000-roll odds** (pity never reached: fresh counters each roll, fixed seed) | Every tier lands within statistical limits of D9 (about 4 standard deviations, so a correct roll can't fail by bad luck) and races within a tier come out even |
-| RR2 | Rare guarantee | With `rollsSinceRare = 74` and a forced Common roll, the result is Dark Elf or Vampire, and `rollsSinceRare` resets |
-| RR3 | Epic guarantee | With `rollsSinceEpic = 299`, the result is Dragonkin and both counters reset |
+| RR2 | Rare guarantee | With `rollsSinceRare = 124` and a forced Common roll, the result is Dark Elf or Vampire, and `rollsSinceRare` resets |
+| RR3 | Epic guarantee | With `rollsSinceEpic = 499`, the result is Dragonkin or Wraith (both appear over repeated guarantees, roughly evenly) and both counters reset |
 | RR4 | Never Legendary or Mythical from pity | Over many guaranteed rolls, no guarantee produces Legendary or Mythical |
 | RR5 | Resets | Natural Rare resets only the Rare counter; natural Epic, Legendary or Mythical resets both; Common and Uncommon reset neither |
 | VC1 | Character checks | Accepts a new character and every race; refuses an unknown race, negative or fractional rerolls, and bad pity counts |

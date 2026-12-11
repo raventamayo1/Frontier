@@ -41,9 +41,9 @@ Back to: [[00 Start Here]] · Related: [[Systems Index|Systems]] · [[Design Que
 
 ## Phase 2: Main Menu, Character Creation & Race Rolls
 - **Purpose:** the first thing every player sees: create a character, roll a race, reroll, and have it saved. *(Current priority.)*
-- **Systems:** main menu · the 12 races as data · a server-side roll using weights + pity, where the new race replaces the old · the free reroll and reroll counter · an odds table for every race · the race reveal with rarity colours · the Hero server announcement · basic placeholder racial looks.
+- **Systems:** main menu · the 13 races as data · a server-side roll using weights + pity, where the new race replaces the old · the free reroll and reroll counter · an odds table for every race · the race reveal with rarity colours · the Hero server announcement · basic placeholder racial looks.
   - *Not in this phase:* paid rerolls (Phase 8), and rerolls earned from levels or quests (Phases 3 and 7).
-- **Depends on:** Phase 1 · rarity colours ✅ ([[Decisions]] D12) · Q22 (only the 1-slot start is needed) · pity placeholders ✅ N = 75, M = 300 (D13) · Hero announcement scope ✅ (D14).
+- **Depends on:** Phase 1 · rarity colours ✅ ([[Decisions]] D12) · Q22 (only the 1-slot start is needed) · pity placeholders ✅ N = 125, M = 500 (D13) · Hero announcement scope ✅ (D14).
 - **Done when:** roll, reroll, leave and rejoin, and everything persists · a 100,000-roll test matches the odds · pity triggers at N and M · a client can't fake a roll.
 - **Architecture review ✅ (2026-12-11):** **I3** decided as [[Decisions]] TD19 (`RaceService` owns race, rerolls and pity; changes go through `DataService.updateCharacter`) and **I4** as TD20 (CCL preferred if it passes a separate test, Humanoid fallback, no custom movement in Phase 2).
 - **Plan:** [[Phase 2 Plan]] (💡 Component 1 drafted 2026-12-11, waiting for the user's approval).

@@ -27,6 +27,7 @@
 - [x] Foundation decisions D1–D5 made ([[Decisions]]) (2026-12-10): streamed overworld plus instanced dungeons, no classes, per-item abilities unlocked by level, fixed stat growth, personal loot, boss contribution by % of max HP (support actions can count later)
 - [x] **Phase 0 built and tested** (2026-12-10): [[Project Structure]]. Folders, Loader, Net, Config, both Main scripts and the ReadyCheck test. Saved as place version 4.
 - [x] **All 12 races designed** (2026-12-10). Races & rarity decided: 6 rarity tiers shared with gear, 12-race lineup, random race with rerolls, race benefit framework ([[Races & Character Creation]])
+- [x] **Wraith designed and added as the 13th race**, the second Epic (2026-12-11, [[Decisions]] D8). Pity placeholders changed to N = 125, M = 500 (D13).
 - [x] Phase 1 plan approved (2026-12-10) and Studio Access to API Services turned on (2026-12-10)
 - [x] **Phase 1 Components 1–4 built and tested** (2026-12-10): save system, loading screen. Place version 10. See [[Player Data]] and [[Test Records]].
 - [x] Vault reorganised (2026-12-10): [[Decisions]], [[Architecture]], [[Test Records]], Known limitations in [[Bugs]], [[Archive Index|Archive]].
@@ -46,7 +47,7 @@
 - [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
 - [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
-- [ ] **Phase 2 Component 1** (race data, roll engine, safe save changes): plan drafted in [[Phase 2 Plan]], **waiting for the user's approval**, plus two questions there (does the first roll count toward pity; set FRONTIER to private while building).
+- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): plan drafted in [[Phase 2 Plan]] (updated for Wraith and 125/500 on 2026-12-11), **waiting for the user's approval**, plus two questions there (does the first roll count toward pity; set FRONTIER to private while building).
 - [ ] Before Phase 3: the CCL test in a separate throwaway place (TD20). Not started; needs its own plan and approval.
 - Deferred (TD18): F7 (Studio test tools) · M1 `Config.DEBUG` (before launch) · M3 duplicate Inbox (left as is) · I5/[[Bugs]] L7 · L11 live-server check (before broader release).
 

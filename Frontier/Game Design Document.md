@@ -43,8 +43,8 @@ Full details: [[Races & Character Creation]]
 - **Roll odds ✅:** [[Decisions]] D9 (full table in [[Races & Character Creation]]). ✏️ *The numbers used to be repeated here; now they live in one place.*
 - **Reroll economy ✅:** 1 free reroll at creation, the new race always replaces the old one, reroll anytime and keep progress, pity up to Epic only, earned from levels, quests and logins, account-bound, sold as singles + bundles. Exact numbers and prices ❓ later. ([[Decisions]] D10)
 - **Characters ✅:** one save per account, holding a list of characters. Each character has its own race, rerolls, pity, level, inventory and gear. Players start with **1 slot**. More slots may come later (how many, and how they unlock, is ❓ open). ([[Decisions]] D11)
-- **12 races** in the initial lineup, sorted into rarity tiers (no additions or removals without discussion).
-- **All 12 races are designed ✅ (2026-12-10).** Each has a stat tilt, passive(s), a racial skill, milestone perks, a non-combat perk and a look. Higher tiers add: a 2nd trait (Uncommon+), a signature mechanic and a drawback (Rare+), a transformation (Epic), an aura (Legendary), and a one-of-a-kind mechanic (Mythical). Higher-rarity races get only a **small, capped** power edge.
+- **13 races** in the initial lineup, sorted into rarity tiers (no additions or removals without discussion). ✏️ *Wraith added as the second Epic race on 2026-12-11 ([[Decisions]] D8).*
+- **All 13 races are designed ✅ (the original 12 on 2026-12-10, Wraith on 2026-12-11).** Each has a stat tilt, passive(s), a racial skill, milestone perks, a non-combat perk and a look. Higher tiers add: a 2nd trait (Uncommon+), a signature mechanic and a drawback (Rare+), a transformation (Epic), an aura (Legendary), and a one-of-a-kind mechanic (Mythical). Higher-rarity races get only a **small, capped** power edge.
 
 ### Rarity ✅ (2026-12-10)
 - **One rarity system for both races and equipment:** Common → Uncommon → Rare → Epic → Legendary → Mythical.

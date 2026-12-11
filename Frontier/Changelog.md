@@ -6,6 +6,17 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 19: Wraith designed, pity placeholders raised)
+### Added
+- **Wraith**, the 13th race and second Epic, designed step by step with the user (10 decisions) and approved: living and spirit-touched (not undead) · **Unbound** stat tilt · **Soulbind** *(working name)* signature: one mark at a time, soul charges from damage (+1 on kill), spent by the transformation · **Grave Chill** 2nd trait · **Wraith Form** transformation (immune to slows, roots and stuns; part of damage ignores defence) · **Unanchored** drawback · milestones Deeper Well, **Grave Tide** *(working name)*, Last Breath · **Speaker for the Dead** · a pale, teal-glowing look with soul motes. All numbers subject to playtesting. Full entry in [[Races & Character Creation#Wraith]].
+- **Dryad** considered and kept as a reserved candidate for later (not added).
+### Changed
+- [[Decisions]] **D8**: lineup 12 → 13 (Epic: Dragonkin, Wraith), with a history note · **D13**: development placeholders N = 75 → **125**, M = 300 → **500**; a guaranteed Epic is Dragonkin or Wraith, 50% each, with a history note · TD19 now says "a race listed in D8" instead of "one of the 12".
+- D9 unchanged: each Epic race is now 0.1667% (1 in 600).
+- [[Races & Character Creation]] (pity line, odds table, lineup, tracker, Wraith entry, Dryad note, to-do) · [[Game Design Document]] · [[Roadmap]] · [[Phase 2 Plan]] (13 races, pity tests at 124 / 499, Epic guarantee gives either race) · [[00 Start Here]]. [[Bugs]] unchanged. No scripts or Studio changes. Not committed yet: waiting for the user's review.
+
+---
+
 ## 2026-12-11 (session 18: Phase 2 architecture review, decisions, Component 1 plan)
 ### Added
 - **Decisions approved by the user:** TD19 (I3: `RaceService` owns race, rerolls and pity; changes only through `DataService.updateCharacter` with copy, check and keep; the change never yields; only owners write; code-search test deferred; unknown races rejected under the strict load rule; display values as player attributes) · TD20 (I4: CCL preferred if it passes a separate test before Phase 3, Humanoid fallback, no custom movement in Phase 2) · D12 (rarity colours, tier names always shown) · D13 (pity placeholders N = 75, M = 300; guarantees give exactly Rare or Epic, each race in the tier equally likely; reset rules) · D14 (Hero announcement on that server only at first).
