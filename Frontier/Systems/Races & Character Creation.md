@@ -31,7 +31,7 @@ Back to: [[Systems Index|Systems]] · [[00 Start Here]] · Related: [[Game Desig
 | **Selling** | **Singles + bundles** (e.g. 5 or 10 at a small discount). Before every purchase, the game shows each race's odds and your pity progress. |
 | **Restricted countries** | Where Roblox restricts paid random items, **paid rerolls are hidden and blocked by the server**. Those players can still earn rerolls by playing. |
 
-✅ **Pity rules (2026-12-11, [[Decisions]] D13):** development placeholders **N = 125** and **M = 500** (not launch values; changed from 75 / 300 on 2026-12-11). The guarantee gives **exactly** Rare or Epic, never Legendary or Mythical, with each race in that tier equally likely (a guaranteed Epic: Dragonkin or Wraith, 50% each). Rare-or-better resets the Rare counter; Epic-or-better resets both.
+✅ **Pity rules (2026-12-11, [[Decisions]] D13):** development placeholders **N = 125** and **M = 500** (not launch values; changed from 75 / 300 on 2026-12-11). The guarantee gives **exactly** Rare or Epic, never Legendary or Mythical, with each race in that tier equally likely (a guaranteed Epic: Dragonkin or Wraith, 50% each). Rare-or-better resets the Rare counter; Epic-or-better resets both. Every roll counts toward pity, including a new character's very first roll.
 
 ⏸️ **Numbers still to decide (closer to launch, not assumed):** final pity thresholds N and M · which levels give rerolls · which quests and achievements give them · how often login rewards give them · Robux prices and bundle sizes.
 

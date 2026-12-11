@@ -6,6 +6,14 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 20: Component 1 questions answered, FRONTIER made private)
+### Changed
+- **FRONTIER set to private** ([[Decisions]] TD21, the user's answer to [[Phase 2 Plan]] question 2). Before: game access **Public**, no limit. Claude switched Manage access to **Playtest** (Early testers only, Playtesters off) on the Creator Dashboard. Checked after a reload: **Game access: Private**, Audience reach: Private, **no collaborators**. The visit counter read 2 (it was 1 earlier the same day; who made the visit can't be seen and wasn't looked into).
+- [[Decisions]] **D13**: every roll counts toward pity, including a new character's first roll (the user's answer to question 1).
+- [[Phase 2 Plan]] (questions 1–2 marked answered, RR5 also checks the first roll, the public-access risk updated) · [[Races & Character Creation]] (pity line) · [[00 Start Here]]. Component 1 is still waiting for approval. No scripts or Studio changes; [[Bugs]] unchanged.
+
+---
+
 ## 2026-12-11 (session 19: Wraith designed, pity placeholders raised)
 ### Added
 - **Wraith**, the 13th race and second Epic, designed step by step with the user (10 decisions) and approved: living and spirit-touched (not undead) · **Unbound** stat tilt · **Soulbind** *(working name)* signature: one mark at a time, soul charges from damage (+1 on kill), spent by the transformation · **Grave Chill** 2nd trait · **Wraith Form** transformation (immune to slows, roots and stuns; part of damage ignores defence) · **Unanchored** drawback · milestones Deeper Well, **Grave Tide** *(working name)*, Last Breath · **Speaker for the Dead** · a pale, teal-glowing look with soul motes. All numbers subject to playtesting. Full entry in [[Races & Character Creation#Wraith]].

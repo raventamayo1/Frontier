@@ -8,7 +8,7 @@ tags: [system, phase-2, plan]
 Back to: [[Systems Index|Systems]] · [[00 Start Here]] · Related: [[Roadmap]] · [[Races & Character Creation]] · [[Player Data]] · [[Architecture]] · [[Decisions]]
 
 > **Status: 💡 DRAFT, waiting for the user's approval (written 2026-12-11).** Nothing here is built. No code is written until the user approves Component 1.
-> Built on the approved architecture: [[Decisions]] TD19 (I3), TD20 (I4), D12–D14.
+> Built on the approved architecture: [[Decisions]] TD19 (I3), TD20 (I4), D12–D14, TD21. Questions 1 and 2 answered 2026-12-11; only the approval itself is left.
 
 ---
 
@@ -86,7 +86,7 @@ The test runner can't see the live DataService (a Phase 1 known limitation), and
 | RR2 | Rare guarantee | With `rollsSinceRare = 124` and a forced Common roll, the result is Dark Elf or Vampire, and `rollsSinceRare` resets |
 | RR3 | Epic guarantee | With `rollsSinceEpic = 499`, the result is Dragonkin or Wraith (both appear over repeated guarantees, roughly evenly) and both counters reset |
 | RR4 | Never Legendary or Mythical from pity | Over many guaranteed rolls, no guarantee produces Legendary or Mythical |
-| RR5 | Resets | Natural Rare resets only the Rare counter; natural Epic, Legendary or Mythical resets both; Common and Uncommon reset neither |
+| RR5 | Resets and counting | Natural Rare resets only the Rare counter; natural Epic, Legendary or Mythical resets both; Common and Uncommon reset neither; a first roll from 0/0 that lands Common leaves the counters at 1/1 (the first roll counts, D13) |
 | VC1 | Character checks | Accepts a new character and every race; refuses an unknown race, negative or fractional rerolls, and bad pity counts |
 | UC1–UC5 | `updateCharacter` (via the bridge) | A valid change is kept; an invalid one leaves the save exactly as it was; an error or a yield leaves it untouched; refused when not Ready or with no character |
 | REG | Regression | The full existing suite (52 tests) still passes |
@@ -98,12 +98,12 @@ The test runner can't see the live DataService (a Phase 1 known limitation), and
 | A wrong roll ships unnoticed | RR1–RR5 with a fixed seed, plus D9 maths in the test itself |
 | Changing Phase 1 scripts | Only additions to `DataService` and `SaveTemplate`; full regression (REG) |
 | Leaving a never-finished coroutine after a yield | It's simply abandoned and its copy discarded; nothing references the save |
-| FRONTIER's game access is **Public** (checked 2026-12-11) | Studio edits only go live when the place is **published**. Don't publish Phase 2 work until it's complete and reviewed (see open questions) |
+| Unfinished code reaching players | ✅ FRONTIER was set to **private** on 2026-12-11 ([[Decisions]] TD21), so only the owner can play. Still: Studio edits only go live when the place is **published**, so don't publish Phase 2 work until it's complete and reviewed |
 
 ### 6. Questions for the user before building
-1. **Does the very first roll of a new character count toward pity?** 💡 Yes: every roll counts, which is simplest and matches "the pity counter carries over".
-2. **FRONTIER is set to Public**, with 1 total visit. 💡 Set it to private (or Playtest) while it's being built, so no one can create real saves from unfinished code. This is a dashboard change only you should approve.
-3. Approve Component 1 as written (or with changes)?
+1. ~~Does the very first roll of a new character count toward pity?~~ ✅ **Yes** (2026-12-11, added to [[Decisions]] D13). `rollRace` adds 1 to both counters on every roll, the first included; RR5 also checks a first roll from 0/0.
+2. ~~Should FRONTIER be private while it's being built?~~ ✅ **Yes**, done 2026-12-11 ([[Decisions]] TD21): Game access is Private.
+3. ⏳ **Approve Component 1 as written (or with changes)?** Still waiting.
 
 ### 7. After building
 Script notes for `Races` and `RaceService`, updated `DataService` and `SaveTemplate` notes, [[Architecture]], a test record in `Testing/`, [[Bugs]] known limitations, [[Changelog]] and [[00 Start Here]]. Then the completion review.

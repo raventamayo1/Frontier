@@ -47,7 +47,7 @@
 - [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
 - [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
-- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): plan drafted in [[Phase 2 Plan]] (updated for Wraith and 125/500 on 2026-12-11), **waiting for the user's approval**, plus two questions there (does the first roll count toward pity; set FRONTIER to private while building).
+- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): plan drafted in [[Phase 2 Plan]] (updated for Wraith and 125/500 on 2026-12-11), **waiting for the user's approval**. Its two questions are answered (2026-12-11): the first roll counts toward pity (D13), and FRONTIER is now private (TD21).
 - [ ] Before Phase 3: the CCL test in a separate throwaway place (TD20). Not started; needs its own plan and approval.
 - Deferred (TD18): F7 (Studio test tools) · M1 `Config.DEBUG` (before launch) · M3 duplicate Inbox (left as is) · I5/[[Bugs]] L7 · L11 live-server check (before broader release).
 
@@ -56,7 +56,7 @@
 
 - **Phase 1 is complete** (closed 2026-12-11, [[Decisions]] TD18): all 5 components ([[Player Data]]) built and tested, all three Roadmap "done when" checks met, Completion Review fixes tested. The place is at version 17.
 - **Phase 2 has started with planning only** (2026-12-11): the architecture review is approved (TD19, TD20) and Component 1 is waiting for approval in [[Phase 2 Plan]]. No Phase 2 code exists yet.
-- **FRONTIER's game access is Public** (seen on the dashboard 2026-12-11; 1 visit in total). Production `PlayerData` holds 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so don't publish unfinished Phase 2 work.
+- **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so still don't publish unfinished Phase 2 work.
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 
 ---
