@@ -38,6 +38,10 @@
 - [x] Blender MCP connected, and first test model made and saved (2026-12-10): [[Iron Sword]] in `Assets/Weapons/IronSword.blend`, listed in [[Assets Index]].
 - [x] **Phase 1 Component 5 built and tested** (2026-12-11, [[Decisions]] TD16): saved Studio-only [[Test Suite]] (52/52), manual checklist passed, and **two-server session locking proven** on live servers (L5c). Place version 16. [[Tests - Phase 1 Component 5]].
 - [x] **Phase 1 (Player Data & Saving) complete** (closed by the user 2026-12-11, [[Decisions]] TD18): Completion Review passed with its fixes applied (TD17), place version 17, docs committed and pushed (`e32f08b`).
+- [x] **Player experience brief recorded** (2026-12-11): [[Player Experience]] (journeys, character slots, creation, automatic race assignment, showcase, in-game menu), plus the [[UI Reference Library]] and 7 Main Menu and Loading Screen reference notes.
+- [x] **Main Menu core design decided** (2026-12-11): MM-D1 to MM-D9 in [[Main Menu]]. Open questions remain; it's paused while the Loading Screen comes first.
+- [x] **Loading Screen fully designed and reviewed** (2026-12-11): LS-D1 to LS-D34, the approved architecture review (R-D1 to R-D4), and the approved implementation plan with P-Q1 = B, no server changes ([[Loading Screen]], [[Loading Screen Plan]]).
+- [x] **Loading Screen Stage A built, tested and formally accepted on 11 December 2026:** `ReplicatedFirst.LoadingScreen` with drawn stand-ins; DataController's placeholder removed; **no server script changed**. Regression 72/72. Live slow, failed and locked loads tested with the existing test tools. The user's manual checks passed: the TD10 kick box, Reduced Motion and the visual inspection. [[Tests - Loading Screen Stage A]]. Studio only; not published.
 
 ## What's next
 *The next few things to work on, most important first.*
@@ -47,7 +51,33 @@
 - [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
 - [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
-- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): plan drafted in [[Phase 2 Plan]] (updated for Wraith and 125/500 on 2026-12-11), **waiting for the user's approval**. Its two questions are answered (2026-12-11): the first roll counts toward pity (D13), and FRONTIER is now private (TD21).
+- [ ] **Loading Screen Stage B (artwork): awaiting the user's authorisation.** Not started; nothing generated or uploaded. The steps (from [[Loading Screen Plan]] §7):
+  1. a master image, which the user approves;
+  2. a test image for sharpness, uploaded only with permission;
+  3. the 7 layers;
+  4. the logo and the rune;
+  5. the final upload, with permission.
+
+  Then Stage C (tests with the real art) and Stage D (closure docs: TD22, the LoadingScreen script note, DataController archived, Architecture, Player Data, Player Experience journeys, Systems Index).
+- [ ] **Open Loading Screen follow-ups** (listed in [[Loading Screen Plan]]):
+  - **Stage B items:**
+    - LT2 slow connection;
+    - the logo readable at desktop and phone sizes;
+    - image sharpness;
+    - halos around cut-outs;
+    - cloud and mist loops;
+    - keeping art in the middle three-quarters of the width;
+    - tuning the rune and timings;
+  - **real-device:** LT10 performance;
+  - **[[Bugs]] L4:** the kick box on a phone-sized screen, and the longer TD11 and lock-lost messages;
+  - **L12:** the temporary development hand-off, to replace with LS-D23 when the Main Menu is built;
+  - **L13:** stand-in visuals, replaced in Stage B;
+  - **L14:** the stale DataService comment, to fix when a server change is allowed.
+- [ ] **Then the [[Main Menu]]**: MM-Q1 to MM-Q12 (some already answered by the Loading Screen), then its architecture review and plan.
+- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): ⚠️ **built and tested in Studio** (72/72 in the regression), but **not accepted, not documented and not committed**. Still a **separate pending decision** for the user. Also pending:
+  - the proposed doc corrections for **automatic race assignment** (players never choose a race; not applied yet);
+  - the possible Phase 2 restructure ([[Player Experience]] §10);
+  - the ⚠️ free-reroll / delete-and-recreate exploit ([[Player Experience]] §8), which must be decided before planning the Creation screen's server side.
 - [ ] Before Phase 3: the CCL test in a separate throwaway place (TD20). Not started; needs its own plan and approval.
 - Deferred (TD18): F7 (Studio test tools) · M1 `Config.DEBUG` (before launch) · M3 duplicate Inbox (left as is) · I5/[[Bugs]] L7 · L11 live-server check (before broader release).
 
@@ -55,7 +85,11 @@
 *What are we working on right now?*
 
 - **Phase 1 is complete** (closed 2026-12-11, [[Decisions]] TD18): all 5 components ([[Player Data]]) built and tested, all three Roadmap "done when" checks met, Completion Review fixes tested. The place is at version 17.
-- **Phase 2 has started with planning only** (2026-12-11): the architecture review is approved (TD19, TD20) and Component 1 is waiting for approval in [[Phase 2 Plan]]. No Phase 2 code exists yet.
+- **Phase 2:**
+  - the architecture review is approved (TD19, TD20);
+  - Component 1's code **exists in Studio but is not accepted** (see What's next);
+  - the screens are being designed one at a time ([[Player Experience]] §9).
+- **Current focus: the [[Loading Screen]].** Stage A was accepted on 11 December 2026. **Next step: Stage B (artwork), waiting for the user's authorisation.** Until the Main Menu exists, the game uses the temporary development hand-off ([[Bugs]] L12): the scenery fades away to reveal the game.
 - **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so still don't publish unfinished Phase 2 work.
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 

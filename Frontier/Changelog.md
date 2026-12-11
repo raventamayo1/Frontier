@@ -6,6 +6,52 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-11 (session 21: player experience, Main Menu and Loading Screen design, Loading Screen Stage A accepted)
+### Added
+- [[Player Experience]]: the user's brief, with each point labelled ✅ DECIDED, 🧭 DIRECTION or ❓ OPEN. It records the ⚠️ free-reroll / delete-and-recreate exploit as a high-priority open issue.
+- [[UI Reference Library]] with 6 category folders. 7 reference notes in `References/Main Menu & Character Slots/` (6 menu screenshots and the FRONTIER loading screen concept), listed in [[References Index]]. The user's image files were left untouched.
+- [[Main Menu]] spec: MM-D1 to MM-D9 decided, MM-Q1 to MM-Q12 open (MM-Q3, MM-Q4, MM-Q7, MM-Q8 and MM-Q9 answered or linked by Loading Screen decisions).
+- [[Loading Screen]] spec:
+  - LS-D1 to LS-D34, covering:
+    - the bright layered remake of the concept, and the logo and rune based on it;
+    - what "loading complete" means (images, game, save Ready, minimum time);
+    - Roblox's kick box for failures;
+    - the same scenery carrying on into the Main Menu;
+    - silent for now;
+    - replacing Roblox's default screen;
+    - hiding Roblox's UI;
+    - the same look on every device, and respecting Reduced Motion;
+    - joining only;
+    - AI-made art with a placeholder fallback, and the 7-layer plan.
+  - The approved **architecture review**, with R-D1 to R-D4: a ReplicatedFirst exception, removing the DataController placeholder UI, a test image before upload (with permission), and the temporary development hand-off.
+- [[Loading Screen Plan]]: approved with **P-Q1 = B, no server changes at all**, including how the screen reads `DataStatus`.
+- **Loading Screen Stage A built in Studio** (not published):
+  - **new** `ReplicatedFirst.LoadingScreen` (drawn stand-ins, motion, Reduced Motion, the four completion conditions, the `LoadingComplete` hand-over attribute, the temporary hand-off);
+  - **removed** `Client.Controllers.DataController`;
+  - **comment only** in `Client.Main`;
+  - **no server script changed.**
+- [[Tests - Loading Screen Stage A]]:
+  - regression **72/72**;
+  - live slow save, failed load (TD10) and locked save (TD11), using only the existing test bridge;
+  - missing image, phone, tablet and wide desktop, respawn;
+  - the user's manual checks: the TD10 kick box shows the exact message, Reduced Motion, and the visual inspection.
+  - The Studio save was backed up and restored and verified; all test switches and temporary changes were reverted.
+- **Stage A formally accepted by the user on 11 December 2026.** Stage B (artwork) is awaiting the user's authorisation.
+### Changed
+- The design order: the Loading Screen comes before the Main Menu (the user).
+- [[Bugs]]:
+  - L3 resolved (placeholder replaced, Stage A accepted);
+  - L4 partly checked (desktop OK; phone size and the longer messages still open);
+  - new L12 (temporary development hand-off, open until the Main Menu);
+  - new L13 (stand-in visuals, Stage B);
+  - new L14 (stale DataService comment, open until a server change is allowed).
+- [[00 Start Here]].
+### Not changed / still pending
+- **Phase 2 Component 1** is built and tested in Studio, but **not accepted, documented or committed**: a separate decision. The proposed automatic-race doc corrections are not applied.
+- No artwork generated, no Roblox uploads, nothing published. Not committed yet: waiting for the user.
+
+---
+
 ## 2026-12-11 (session 20: Component 1 questions answered, FRONTIER made private)
 ### Changed
 - **FRONTIER set to private** ([[Decisions]] TD21, the user's answer to [[Phase 2 Plan]] question 2). Before: game access **Public**, no limit. Claude switched Manage access to **Playtest** (Early testers only, Playtesters off) on the Creator Dashboard. Checked after a reload: **Game access: Private**, Audience reach: Private, **no collaborators**. The visit counter read 2 (it was 1 earlier the same day; who made the visit can't be seen and wasn't looked into).

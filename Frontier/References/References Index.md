@@ -4,8 +4,15 @@ Back to: [[00 Start Here]] · Related: [[Game Design Document]] · [[Systems Ind
 
 Every reference (image, video, link) gets its own note here, made from [[Reference Note Template]].
 Image and video files go in `References/Media/`.
+UI screenshots and inspiration: [[UI Reference Library]].
 
 ## References list
 | Reference | Type | About | Related systems |
 |-----------|------|-------|-----------------|
-|           | Image / Video / Link |  |  |
+| [[Ref - The Bound Ones Play Button and Layout]] | Image | Main Menu layout and PLAY button style (primary reference) | [[Main Menu]] |
+| [[Ref - Nimian Legends Start Button Positioning]] | Image | Main Menu PLAY button position | [[Main Menu]] |
+| [[Ref - Misty Castle Landscape Menu]] | Image | Full-screen landscape menu, atmosphere | [[Main Menu]] |
+| [[Ref - Titan Quest II Main Menu]] | Image | Landscape menu with outlined buttons | [[Main Menu]] |
+| [[Ref - Celestoria Sunlit Valley Title Screen]] | Image | Peaceful, adventurous landscape title screen | [[Main Menu]] |
+| [[Ref - Neva Minimal Centred Title Screen]] | Image | Centred logo, minimal menu | [[Main Menu]] |
+| [[Ref - FRONTIER Loading Screen Concept]] | Image (generated concept) | Loading Screen look and runic indicator (inspiration, not a final asset) | [[Loading Screen]] |
