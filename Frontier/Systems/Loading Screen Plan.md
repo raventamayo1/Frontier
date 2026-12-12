@@ -385,6 +385,31 @@ The game is visible and playable for testing.
 > - **Not tested:** Reduced Motion with the new layers (the code path is unchanged: still scenery, gentle rune); a slow connection (LT2); a real phone (LT10).
 > - Screenshots 4–9 in `Assets/LoadingScreen/Stage B screenshots/`.
 
+**P-B12, the rune: drawn locally, "Celestial Radiant"** (2026-12-12, [[Loading Screen]] LS-D50)
+> - **Method changed by the user:** drawn locally from exact geometry instead of an AI image (LS-D34). No credits; perfectly symmetrical.
+> - **How it was chosen:** Studio can't show an image before it's uploaded (EditableImage is switched off in FRONTIER's settings and stays off), so each design was placed on a **live Studio capture** of the loading screen (rune hidden) at the planned size and position, glow at full strength. Round 1: Minimal, Ornate, Ancient, Celestial → Celestial. Round 2: Slender, Radiant, Bold → **Radiant**. Comparison sheets in `Assets/LoadingScreen/Rune/Variations/`.
+> - **Files for upload:** `Assets/LoadingScreen/Rune/FRONTIER LS Rune Lines.png` (1024 × 614, gold) and `FRONTIER LS Rune Glow.png` (512 × 307, white). Made by `rune_variations.py final`; restyling = change the settings and run it again.
+> - **Code (Studio, `ReplicatedFirst.LoadingScreen`), ready before upload:**
+>   - a `RUNE` settings table: 5:3 frame, 16.5% of the screen height (diamond about 11%), bottom edge 90% down (LS-D48), glow tint `#E59A2E` (LS-D46), pulse values (LS-D49);
+>   - `ASSETS.Rune` (lines) and `ASSETS.RuneGlow` (glow); nil = the drawn stand-in, which now sits in the new frame;
+>   - the pulse runs on its own: normal 1.5 s each way, glow 100–40%, lines 100–88%; Reduced Motion 2.5 s, glow 100–70%, lines steady;
+>   - the rune images fade in with the logo and only then start pulsing; the hand-off stops the pulse.
+> - ✅ **Checked:** compiles; the stand-in still works in the new frame (16.5% of the height, bottom at 90%); the stand-in's lines dim 0–0.12 while its glow carries the pulse.
+> - **Uploaded by the user** (Restricted, FRONTIER granted). The IDs sent were Decal IDs; names and pictures agree (checked on screen):
+>   - **Lines:** Decal `122008845972303` → **Image `73190711464370`**;
+>   - **Glow:** Decal `140559169593941` → **Image `136011529938217`**.
+> - ✅ **Built in:** both Image IDs in `ASSETS.Rune` and `ASSETS.RuneGlow`. No other change; the Radiant design is unchanged.
+> - ✅ **Live tests** (steady screenshots from an unsaved Play-only copy of the real script, held for 120 s):
+>   - **16:9 (HD 1080):** 296 × 178 frame; diamond **11.0%** of the height, whole rune 15.5% of the width, bottom edge at **90.0%**, centred. The live rune matches the chosen preview (same thickness and glow, checked side by side at 3×);
+>   - **21:9 (2560 × 1080):** the same pixel size (it follows the height); it sits over the valley trees and stays readable thanks to the glow;
+>   - **4:3 (iPad 9th gen):** diamond 11.0% of the height, 19.8% of the width, bottom at 90%;
+>   - **Phone (iPhone 14, 843 × 388 points):** the diamond is **42 points** tall (LS-D48 expects 40–45), clear of the home-indicator bar. ⚠️ The main lines are **1.5 points** thick, slightly under LS-D48's "about 2" (about 4.5 real pixels on this 3× screen, and they read clearly). **Not changed** (the user: don't change Radiant); revisit with the logo's line thickness;
+>   - **Pulse:** glow strength **40–100%**, lines **88–100%**, turning every **1.5 s** (a 3 s breath), LS-D49;
+>   - **Reduced Motion** (forced on in a Play-only copy, because the real setting is read-only): glow **70–100%**, lines **completely steady**, turning every **2.5 s**; the scenery stays still;
+>   - the rune fades in with the logo (visible after about 1 s) and then pulses; the real screen completes after 2.5 s with no image warnings; **regression 72/72**.
+> - **Not tested:** Reduced Motion switched by hand in Roblox's settings (as in LT7/LT8), a slow connection (LT2), a real phone (LT10).
+> - Screenshots 10–15 in `Assets/LoadingScreen/Stage B screenshots/`.
+
 **1. Scenery**
 - **Step 1, master image** (gate 2: generation authorised):
   - **Reference:** the concept's second panel, with the logo, rune and caption bar removed.

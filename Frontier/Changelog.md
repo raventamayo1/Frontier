@@ -6,6 +6,21 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 27: the rune designed, built in and tested)
+### Added
+- [[Loading Screen]] **LS-D50**: the rune is drawn locally (changes LS-D34's AI method), design "Celestial Radiant", chosen by the user from 4 styles and then 3 refinements, each shown on a live Studio capture at the planned size and position.
+- `Assets/LoadingScreen/Rune/`: `rune_variations.py` (all shapes are settings), the two upload files, comparison sheets.
+- **`ReplicatedFirst.LoadingScreen` (Studio):** a `RUNE` settings table (size, position, glow colour, pulse values from LS-D46 to LS-D49), `ASSETS.Rune` and `ASSETS.RuneGlow`, and a separate rune pulse that starts after the fade-in.
+- The user uploaded both rune images (Decal IDs, labels correct): Lines `73190711464370`, Glow `136011529938217`; both in `ASSETS`.
+### Tested
+- Live at 16:9, 21:9, 4:3 and phone: diamond 11% of the height, bottom at 90%, matches the chosen preview. Pulse: glow 40–100%, lines 88–100%, 1.5 s each way. Reduced Motion (forced in a Play-only copy): glow 70–100%, lines steady, 2.5 s. Regression **72/72**. Screenshots 10–15.
+- Noted: on a phone the main lines are 1.5 points thick, slightly under LS-D48's "about 2"; left as is (design unchanged), to revisit with the logo.
+### Changed
+- [[Loading Screen Plan]] P-B12, [[Assets Index]], [[00 Start Here]].
+- [[Bugs]] L13: only the logo is still a stand-in.
+### Not changed
+- No server script. Nothing published.
+
 ## 2026-12-12 (session 26: loading-screen zoom investigated)
 ### Investigated
 - The zoom the user saw just before gameplay. A temporary per-frame probe (LocalScript in ReplicatedFirst, removed afterwards) showed Studio's game window widening from 1222 to 1506 px about 2.7 s after Play. The screen re-covers the wider window, so the picture grows by 23%.
