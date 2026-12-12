@@ -59,7 +59,7 @@ The first screen every player sees, new or returning. It sets FRONTIER's mood an
 |---|---|---|
 | MM-Q1 | **Exact PLAY position.** The Bound Ones (layout reference) centres its button under the title; Nimian Legends (position reference) puts it on the left, below its title. With FRONTIER's logo centred, does PLAY sit left of centre (as in Nimian Legends), or somewhere else? | The two references differ here, so this needs the user's call. |
 | MM-Q2 | **Button details:** angled corners or straight? see-through fill or outline only? colours? font? hover and press effects? | The Bound Ones' button has angled corners and a gold fill; only "thin, elegant, outlined, rectangular, clear text" is decided. |
-| MM-Q3 | **Background type:** ✅ *mostly answered 2026-12-11:* the Main Menu keeps the **Loading Screen's scenery** (the same layered, gently moving remake of the concept), because the loading screen turns straight into the menu ([[Loading Screen]] LS-D17, LS-D18, LS-D23). ❓ *Still open:* any Main Menu-specific change to the scene (for example, whether anything moves differently once the menu appears). | |
+| MM-Q3 | **Background type:** ✏️ *2026-12-12: motion tweaks A and B planned for when the menu is built (see To do).* ✅ *mostly answered 2026-12-11:* the Main Menu keeps the **Loading Screen's scenery** (the same layered, gently moving remake of the concept), because the loading screen turns straight into the menu ([[Loading Screen]] LS-D17, LS-D18, LS-D23). ❓ *Still open:* any Main Menu-specific change to the scene (for example, whether anything moves differently once the menu appears). | |
 | ~~MM-Q4~~ | ~~The FRONTIER logo~~ ✅ **The same logo as the Loading Screen, based on the concept's logo** (silver serif lettering with a compass-star emblem; [[Loading Screen]] LS-D19, 2026-12-11). How it's produced and its exact colours and outline stay open there. | |
 | MM-Q5 | **Settings icon:** which corner, and what Settings contains. | Roblox's own top-bar buttons take some corner space (see architecture). |
 | MM-Q6 | **The secondary menu:** how is it opened, where is it, and what else is in it besides Credits? | |
@@ -98,4 +98,9 @@ The first screen every player sees, new or returning. It sets FRONTIER's mood an
 - [ ] Architecture review (step 3).
 - [ ] Implementation plan for approval (step 4).
 - [ ] When the Main Menu is implemented: **replace the Loading Screen's temporary development hand-off** (scenery fades away to reveal the game) with the approved final transition: scenery and logo stay and keep moving, the rune fades out, and the menu fades in ([[Loading Screen]] R-D4, LS-D23).
-- [ ] Later: link this note from [[Systems Index]] when changes to existing notes are allowed.
+- [x] Linked from [[Systems Index]] (2026-12-12).
+- [ ] **Scenery motion for a long stay on the menu** (assessed 2026-12-12; the user: **deferred until the Main Menu is built**, Loading Screen code unchanged until then). Players may stay 10–30 s or longer, so the scenery should feel gently alive throughout. Today: cloud wisps loop every 90 s, mist every 140 s (both seamless, checked with the seam at screen centre), mist breathes every 18 s all at once, the foreground is still (the tree is painted into the background), and the rune fades out on the menu (LS-D23).
+  - **A. Mist breathing at two slightly different speeds** (for example about 11 s and 17 s), so the rhythm rarely repeats.
+  - **B. Slightly stronger cloud wisps** (a little more visible, perhaps a slightly faster loop), **tested against the original**.
+  - **How:** show **several visual variations side by side, compare them on screen, and refine gradually** from what the user likes; nothing is accepted automatically (the same process as the rune and logo).
+  - **Optional future ideas, not planned:** C. a soft, slow sunlight glow on the left (not sun rays, LS-D32); D. gentle foreground movement (a grass or leaf cut-out, which needs new art).

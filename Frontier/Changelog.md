@@ -18,6 +18,8 @@ Newest entries at the top. One entry per work session.
 - Saved Studio as **place version 33** (restore point), then **the user published a private test build**. FRONTIER stays private (TD21). The build includes Phase 2 Component 1's code, still not accepted.
 ### Closed
 - **The Loading Screen phase is closed** (P-B14). LS Stage D docs: [[Decisions]] TD22, new [[LoadingScreen]] script note, [[DataController]] moved to the Archive, [[Architecture]], [[Player Data]], [[Player Experience]] journeys, [[Systems Index]], [[Scripts Index]], [[Test Records]] and [[Tests - Loading Screen Stage B and Validation]].
+### Planned (not built)
+- Scenery motion for a long stay on the menu assessed: fine as it is; two tweaks (mist breathing at two speeds, slightly stronger cloud wisps) **deferred to Main Menu development**, to be compared as visual variations ([[Main Menu]] To do). Loading Screen code unchanged.
 ### Not started
 - The Main Menu and the Component 1 decision wait for the user.
 
