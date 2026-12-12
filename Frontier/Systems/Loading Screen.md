@@ -280,6 +280,7 @@ Covers the screen while FRONTIER gets ready (the game loading on the player's de
 | **LS Stage B, part 2** (2026-12-12): motion layers | Cloud wisps and mist images in `ASSETS`; they drift (wisps left, mist right) and the mist breathes. | Isolated test, then live at 16:9, 21:9, 4:3; 171 fps; regression 72/72 (P-B11) | Not published (Studio only) |
 | **LS Stage B, part 3** (2026-12-12): the rune | "Celestial Radiant" lines and glow images; a `RUNE` settings table (size, position, glow colour, pulse); a separate pulse that starts after the fade-in | Live at 16:9, 21:9, 4:3 and phone; pulse and Reduced Motion measured; regression 72/72 (P-B12) | Not published (Studio only) |
 | **LS Stage B, part 4** (2026-12-12): the logo | "Crest A3 Fine detail" image; a `LOGO` settings table (box, top edge, shape) | Live at 16:9, 21:9, 4:3 and phone; regression 72/72 (P-B13) | Not published (Studio only) |
+| **LS final validation** (2026-12-12) | Font licence checked; slow-connection tests; fix for late artwork ([[Bugs]] #3, `ARTWORK_HOLD_SECONDS`) | Late, missing and normal loads, Reduced Motion, four aspect ratios; regression 72/72 (P-B14). Real phone and L16 in the normal client **unverified** (need publishing) | Not published (Studio only) |
 
 ## To do
 - [x] All design questions LS-Q1 to LS-Q13 answered (2026-12-11). Production details still open: see the next line.

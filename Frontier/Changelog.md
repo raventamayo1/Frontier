@@ -6,6 +6,19 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 29: Loading Screen final validation)
+### Fixed
+- [[Bugs]] #3 (approved minimal fix): `ReplicatedFirst.LoadingScreen` waits until late artwork has faded in and stayed fully visible for 1 s (`ARTWORK_HOLD_SECONDS`); the 2.5 s minimum is unchanged. Normal Studio joins now end at about 3.4–3.5 s, because the images take about 1.5 s to arrive. Retested: late, missing and normal loads, Reduced Motion, four aspect ratios; regression **72/72**.
+### Tested
+- **Font licence ✅:** Accanthis ADF Std is GPL v2+ with font exception (the font file's name table and CTAN's NOTICE.txt agree). Using a picture of its letters in FRONTIER's logo is permitted, commercial use included; no attribution or sharing required ([[Loading Screen Plan]] P-B14).
+- **Slow connection:** Bad Connection (3G) via Studio's Network Simulator: completes after 3.1 s, no warnings. Missing images: warnings, screen still completes. Late images: the artwork only flashed before gameplay ([[Bugs]] #3, fixed below).
+- **Real phone and L16 in the normal client: unverified**; both need the place published (TD21).
+### Changed
+- [[Loading Screen Plan]] P-B13 (licence checked) and new P-B14; [[Bugs]] #3 added; [[00 Start Here]].
+### Not changed
+- Only the hand-off timing in `ReplicatedFirst.LoadingScreen`. Nothing published. Studio left as it was (network simulator off, default device, no test copies).
+- **The Loading Screen phase is not closed:** a real phone and L16 in the normal client are still unverified (they need the place published, the user's decision).
+
 ## 2026-12-12 (session 28: the logo designed, built in and tested)
 ### Added
 - [[Loading Screen]] **LS-D51**: the logo is drawn locally (changes P-B1's AI method), design "Crest A3 Fine detail", chosen by the user in three rounds: 5 concepts → Crest; 5 Crest variations → Classic; 3 refinements → Fine detail. Each round shown on a live Studio capture (Radiant visible) at actual size, 2× close-up and phone size.

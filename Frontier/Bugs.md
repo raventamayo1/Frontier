@@ -19,6 +19,7 @@ When a bug is fixed, move it to **Fixed** and mention it in the [[Changelog]].
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 3 | Loading Screen: when its images arrived late (after everything else was ready), the artwork only flashed before gameplay: logo up to about 80%, rune never shown, under 2 s on screen | `ReplicatedFirst.LoadingScreen`: the minimum-time step now also waits until the logo and rune have **finished fading in and stayed fully visible for 1 s** (`ARTWORK_HOLD_SECONDS = 1`); the 2.5 s minimum is unchanged. Tested: late images (8 s), missing images, normal loads, Reduced Motion, four aspect ratios; regression 72/72 ([[Loading Screen Plan]] P-B14). Side effect: in Studio the images take about 1.4–1.5 s to arrive on join, so a normal join now completes at about 3.4–3.5 s instead of 2.5 s (before, the hand-off started just as the artwork finished fading in). | 2026-12-12 |
 | 2 | [[SaveStore]] didn't catch unstorable data (e.g. a Part): it retried 5× (~16 s) and reported "Failed" instead of refusing | Added a full storability check before any request is sent: Instances and other Roblox types, functions, NaN, ±infinity, invalid UTF-8, bad keys, lists with gaps or mixed keys, circular references and metatables are all refused instantly with "Invalid". 18 checks passed. | 2026-12-10 |
 
 ## Known limitations
