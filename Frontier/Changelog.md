@@ -6,6 +6,15 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 26: loading-screen zoom investigated)
+### Investigated
+- The zoom the user saw just before gameplay. A temporary per-frame probe (LocalScript in ReplicatedFirst, removed afterwards) showed Studio's game window widening from 1222 to 1506 px about 2.7 s after Play. The screen re-covers the wider window, so the picture grows by 23%.
+- A test with loading held to 5 s (reverted at once) still showed the widening at 2.7 s, so it comes from Studio, not the hand-off.
+- Ruled out: camera, FOV, `GuiInset`, UIScale, the fade and the removal. Recorded as [[Bugs]] L16.
+- Decision (the user): no easing workaround; recheck L16 in a normal Roblox client during final validation.
+### Not changed
+- `ReplicatedFirst.LoadingScreen` is exactly as it was. No other system touched. Nothing published.
+
 ## 2026-12-12 (session 25: cloud wisps and mist added)
 ### Added
 - [[Loading Screen Plan]] **P-B11**: the user uploaded both motion layers. The IDs sent were Decal IDs with the labels swapped; the Image IDs are Cloud wisps `88528086897544` and Mist `111902112227557`.
