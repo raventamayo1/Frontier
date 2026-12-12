@@ -371,6 +371,20 @@ The game is visible and playable for testing.
 >   - Screenshots: `Assets/LoadingScreen/Stage B screenshots/`. The Device Simulator was reset to no device and the temporary 21:9 device removed.
 > - **Not yet tested:** slow, failed and locked loads with the new art (the loading logic didn't change); a real phone (LT10).
 
+**P-B11, cloud wisps and mist added** (2026-12-12)
+> - **Uploaded by the user** (Restricted, FRONTIER granted). ⚠️ The IDs sent were **Decal IDs, with the two labels swapped**; the asset names and the pictures (checked on screen) agree:
+>   - **Cloud wisps:** Decal `130051105484752` → **Image `88528086897544`**;
+>   - **Mist:** Decal `108363918690363` → **Image `111902112227557`**.
+> - ✅ **Isolated test first** (Play only, a throwaway copy of the scene): both load in under 1 s; they blend naturally (white, soft, no halos); in 15 s on a 1506-px screen the wisps drifted 251 px left and the mist 162 px right; 87 fps.
+> - ✅ **Then built in:** the two Image IDs in `ASSETS.Clouds` and `ASSETS.Mist`. No other code changed.
+> - ✅ **Live tests** (for steady screenshots, an unsaved Play-only copy of the real script with a 60 s minimum time):
+>   - 16:9, 21:9 and 4:3: wisps in the sky, mist over the valley and lake, nothing covering the castle; no visible loop seam;
+>   - both layers move (wisps left, mist right) and the mist breathes (transparency 0.11 → 0.01 over 5 s); all 8 images loaded;
+>   - **171 fps**, worst frame 23.7 ms (Studio PC); `GraphicsTexture` 75.7 MB (supporting only; it can't isolate the screen). 📐 Calculated: about 11 MB decoded (4 tiles + 2 motion layers);
+>   - the real screen completes after 2.5 s with no image warnings; **regression 72/72**.
+> - **Not tested:** Reduced Motion with the new layers (the code path is unchanged: still scenery, gentle rune); a slow connection (LT2); a real phone (LT10).
+> - Screenshots 4–9 in `Assets/LoadingScreen/Stage B screenshots/`.
+
 **1. Scenery**
 - **Step 1, master image** (gate 2: generation authorised):
   - **Reference:** the concept's second panel, with the logo, rune and caption bar removed.

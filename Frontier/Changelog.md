@@ -6,6 +6,17 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 25: cloud wisps and mist added)
+### Added
+- [[Loading Screen Plan]] **P-B11**: the user uploaded both motion layers. The IDs sent were Decal IDs with the labels swapped; the Image IDs are Cloud wisps `88528086897544` and Mist `111902112227557`.
+- **`ReplicatedFirst.LoadingScreen` (Studio):** both Image IDs in `ASSETS`; no other code change.
+### Tested
+- Isolated Play-only test first, then the live screen at 16:9, 21:9 and 4:3: blending, drift directions, mist breathing, 171 fps, all images loaded; regression **72/72**. Screenshots 4–9 in `Assets/LoadingScreen/Stage B screenshots/`.
+### Changed
+- [[Loading Screen]], [[Assets Index]], [[00 Start Here]].
+### Not changed
+- No server script. Nothing published.
+
 ## 2026-12-12 (session 24: master approved, real background built into the loading screen)
 ### Added
 - ✅ **Gate 3 passed:** the 2× candidate is the approved master (the user), compromises accepted.
