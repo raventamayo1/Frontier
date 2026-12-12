@@ -6,6 +6,18 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 23: 2×2 tiled background prototype)
+### Added
+- [[Loading Screen Plan]] **P-B9**: the 2×2 tile test. Four 1344 × 756 tiles (uploaded by the user, Restricted, FRONTIER granted) are each stored at **1024 × 576**, so the tiled background holds 2048 × 1152. It's **clearly sharper on desktop, seamless, and frames the same** as the single image at 16:9, 21:9 and 4:3.
+- Tiles and test screenshots in `Assets/LoadingScreen/Tiles 2x2/`.
+- ✅ **Decision (the user): P-B9 accepted; the background plate uses 2×2 tiles.** Settles P-B3 for the background.
+- [[Assets Index]]: the four tiles, with their Image IDs.
+### Changed
+- [[Bugs]] L15: worked around by the 2×2 tiles.
+- [[Loading Screen Plan]]: dated notes on P-B3, the gates and the risks pointing to P-B9.
+### Not changed
+- Play mode only; nothing saved into the place, production loading screen and scripts untouched. Nothing published.
+
 ## 2026-12-12 (session 22: Loading Screen Stage B design, scenery candidate and P-B7 technical test)
 ### Added
 - [[Loading Screen]]:

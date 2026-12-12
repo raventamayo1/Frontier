@@ -177,7 +177,7 @@ The game is visible and playable for testing.
 **Approved choices (the user, 2026-12-12):**
 - **P-B1, logo method:** try **L1 first** (an AI-generated complete logo) with a **limited number of attempts**. If the lettering is distorted or incorrect, switch to **L2** (the AI makes the emblem and metal finish; the letters come from a real font licensed for commercial use, put together locally). **Correct lettering and visual quality come first.**
 - **P-B2, rune glow:** a **neutral-white soft diamond haze made locally** (no AI, no credits), **tinted amber in Roblox** (`#E59A2E`, LS-D46), so the colour can be changed **without regenerating the image** (LS-D47).
-- **P-B3, resolution and layering:** the **final resolution, tiling and per-layer cropping are decided after the test image** has been uploaded and checked for **sharpness, transparency halos, memory use and device presentation**.
+- **P-B3, resolution and layering:** the **final resolution, tiling and per-layer cropping are decided after the test image** has been uploaded and checked for **sharpness, transparency halos, memory use and device presentation**. ✏️ *2026-12-12: settled for the background plate by P-B9 (2×2 tiles, see below).*
 
 **P-B4, production-method amendment: four scenery pieces** (approved in principle by the user, 2026-12-12)
 > This **amends only how LS-D32's layers are produced**. It does **not** change the approved visual design. **LS-D32's visual requirements stay in full:** the same scene; only the **clouds** (drift slowly sideways), **mist** (drifts the opposite way and gently thickens and thins) and **tree** (sways very gently) move; all scenery movement is off with Reduced Motion on; the tree is separate **only if it extracts cleanly**, otherwise **master artwork quality comes first**; the logo and rune stay separate; no sun rays.
@@ -337,6 +337,20 @@ The game is visible and playable for testing.
 > - **No test objects left.** Every test object was created in Play mode and removed when Play stopped.
 > - **Evidence:** screenshots and comparison crops are in Claude's temporary folder only. They're **not saved in the vault**.
 
+**P-B9, 2×2 tiled background prototype** (run by Claude on 2026-12-12 at the user's request; **a test record, not a decision**)
+> - **Tiles:** the 2× candidate split into four exact 1344 × 756 PNGs (pixel-checked against the source; the candidate itself unchanged), in `Assets/LoadingScreen/Tiles 2x2/`. **Uploaded by the user** via Creator Dashboard as Restricted, FRONTIER granted.
+>   - **Image IDs:** TopLeft `90642274921971` · TopRight `117052355236463` · BottomLeft `111541809199173` · BottomRight `97585554741312`. (The Decal IDs, `116888910312645`, `92906295366728`, `108648656450376`, `102806409880981`, don't load in an `ImageLabel`.)
+> - ✅ **All four load in the unpublished place** (about 2.6 s for the first load).
+> - ✅ **Stored size, read directly with `AssetService:CreateEditableImageAsync`: every tile is 1024 × 576** (and the single image too). So the tiled background holds **2048 × 1152**, four times the pixels of the single image.
+> - ✅ **Clearly sharper on desktop.** At 1920 and 2560 wide, the castle's spires, windows and cliff are visibly crisper than the single image (screenshots 1 and 2).
+> - ✅ **Seamless.** No visible line or gap at the tile cross at 1:1, at 1440p scale, at 4× magnification, or at a fractional size (3440 × 1440, tiles 1720 × 967.5); a magenta backing showed through nowhere.
+> - ✅ **Framing is identical** to the single image at 16:9, 21:9 and 4:3 (same cover fit). The 21:9 spire and 4:3 margin issues are unchanged (LS-D39 and the master image deal with them).
+> - 📐 **Memory:** about 9.4 MB decoded for four tiles vs about 2.3 MB for one image (not measured).
+> - **Method:** Play mode only, a temporary `ScreenGui` in PlayerGui; nothing saved into the place, production loading screen untouched. Screenshots in `Assets/LoadingScreen/Tiles 2x2/Test screenshots/`.
+> - **Recommendation (Claude):** use 2×2 tiles for the **background plate**, so the 1024 limit (L15) is solved by tiling, not by accepting softness.
+>
+> ✅ **Decision (the user, 2026-12-12): P-B9 accepted. The background plate is built from 2×2 tiles.** This settles P-B3 for the background: **four 1344 × 756 tiles** cut from the 2688 × 1512 image (each stored at 1024 × 576), placed as four quarters of the existing 16:9 cover frame. The tiles above are cut from the **candidate**: if the approved master (gate 3) differs from it, the master is re-cut and re-uploaded the same way. The other pieces (clouds, mist, tree, logo, rune) are smaller and are sized when they're made.
+
 **1. Scenery**
 - **Step 1, master image** (gate 2: generation authorised):
   - **Reference:** the concept's second panel, with the logo, rune and caption bar removed.
@@ -400,10 +414,10 @@ The game is visible and playable for testing.
 6. **Permission for the final uploads.**
 7. **Authorise the code changes:** the image IDs, the glow layer and pulse values, the rune's size and position, and the ultrawide trim. These are the planned LS Stage B work, so they don't reopen Stage A.
 
-✏️ *2026-12-12: **P-B7** above records an approved exception, a limited candidate technical test before gate 3. It **doesn't change these gates**, **doesn't approve the master** and **doesn't pass gate 4**. Its results are in **P-B8** (also not a gate pass).*
+✏️ *2026-12-12: **P-B7** above records an approved exception, a limited candidate technical test before gate 3. It **doesn't change these gates**, **doesn't approve the master** and **doesn't pass gate 4**. Its results are in **P-B8** (also not a gate pass). The sharpness question gate 4 was for is answered by P-B8 and P-B9: the background uses 2×2 tiles (the user, 2026-12-12)).*
 
 **7. Main risks**
-- **Sharpness and memory** (both ⚠️ unverified): settled by the test image, with tiling or smaller layers as the fallback.
+- **Sharpness and memory** (both ⚠️ unverified): settled by the test image, with tiling or smaller layers as the fallback. ✏️ *2026-12-12: settled: images are stored at 1024 px at most (P-B8); the background uses 2×2 tiles (P-B9), about 9.4 MB decoded (calculated).*
 - **AI lettering:** handled by P-B1's fallback (L2).
 - **Seamless loops and clean cut-outs:** the hardest parts for AI art. If the tree won't cut out cleanly, the master's quality comes first (LS-D32).
 - **Moderation:** an image shows blank until Roblox approves it; the temporary background covers that.

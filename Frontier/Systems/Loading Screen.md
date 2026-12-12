@@ -286,7 +286,7 @@ Covers the screen while FRONTIER gets ready (the game loading on the player's de
 - [x] Architecture review approved by the user, with R-D1 to R-D4 (2026-12-11).
 - [x] Implementation plan approved in [[Loading Screen Plan]] (2026-12-11), with P-Q1 = B (no server changes at all).
 - [x] Stage A (code with drawn stand-ins) built, tested and **accepted on 11 December 2026**.
-- [ ] LS Stage B (artwork): **in progress since 2026-12-12.** Design decisions LS-D35 to LS-D49 recorded; candidate background chosen ([[Ref - FRONTIER Background 2x Upscale Candidate]]) and tested (P-B8: Roblox stores it at 1024 × 576, [[Bugs]] L15). **Next: the user's decision on the 1024 limit**, then the master image (gate 3). Open follow-ups are listed in [[Loading Screen Plan]].
+- [ ] LS Stage B (artwork): **in progress since 2026-12-12.** Design decisions LS-D35 to LS-D49 recorded; candidate background chosen ([[Ref - FRONTIER Background 2x Upscale Candidate]]) and tested (P-B8: Roblox stores it at 1024 × 576, [[Bugs]] L15). ✅ **The background uses 2×2 tiles** to get around that limit (P-B9, decided by the user 2026-12-12). Still to do: the master image (gate 3) and the other pieces. Open follow-ups are listed in [[Loading Screen Plan]].
 - [ ] When the logo is generated: show it over the background at desktop and phone sizes (LS-D33).
 - [ ] After playtesting: check whether players leave during slow loads (LS-D16 revisit point).
 - [ ] Architecture review (step 3), then an implementation plan for approval (step 4).

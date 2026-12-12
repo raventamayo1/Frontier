@@ -34,7 +34,7 @@ The same scene as Draft 1 at twice the size.
 ### Style (art, lighting, sound)
 - ✅ **Measured in P-B8 (2026-12-12): Roblox stores this image at 1024 × 576**, not 2688 × 1512, so the 2× upscale gains nothing in Roblox. Desktop screens show it noticeably softer than the source; phones show no visible loss ([[Bugs]] L15).
 - ✅ Framing confirmed: on 21:9 the spire touches the top when centred; on 4:3 the castle margin is tight and the arches are cut.
-- The final size, tiling and memory budget (P-B3) now depend on **the user's choice for the 1024 limit**: accept it, test the 2×2 tiled fallback, or design the layers around it.
+- ✅ **Decided (the user, 2026-12-12): shown as 2×2 tiles** (four 1344 × 756 tiles, each stored at 1024 × 576), clearly sharper and seamless ([[Loading Screen Plan]] P-B9). Tile files and IDs: [[Assets Index]].
 
 ## Research
 - In Upscayl **versions 2.9.9 to 2.11.5**, "Digital Art" was Real-ESRGAN's anime model ("realesrgan-x4plus-anime") — [Upscayl model list (v2.11.5)](https://github.com/upscayl/upscayl/blob/v2.11.5/common/models-list.ts)
@@ -45,7 +45,7 @@ The same scene as Draft 1 at twice the size.
 
 ## Takeaways for Frontier
 - ⭐ The working background candidate.
-- ⚠️ Stored at 1024 × 576 in Roblox (P-B8); the decision on that limit is pending.
+- ✅ Stored at 1024 × 576 per image in Roblox (P-B8), so it's used as 2×2 tiles (P-B9).
 - ⚠️ Still needs, per P-B6: gate 4, calm-area edits (lower-left flowers, rune ground), and the clouds and tree decision.
 - ❌ Not to be used with the non-commercial Upscayl models.
 
