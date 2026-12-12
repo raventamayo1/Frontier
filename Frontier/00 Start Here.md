@@ -58,6 +58,7 @@
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
 - [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
 - [x] **Loading Screen COMPLETE, phase closed 12 December 2026** ([[Loading Screen Plan]] P-B14): final artwork (2×2 background, cloud wisps and mist, Celestial Radiant rune, Crest A3 logo); font licence checked; late-artwork fix ([[Bugs]] #3); regression 72/72; a private test build **published by the user** and checked on their phone and in the normal Roblox client (L16 resolved). Closure docs done (TD22, [[LoadingScreen]] note, [[DataController]] archived, [[Tests - Loading Screen Stage B and Validation]]).
+- [x] **"Golden morning" atmosphere built in** (2026-12-12, session 30, LS-D52): place version 34, tested at four screen shapes, Reduced Motion, late and missing images, regression 72/72. **Not published yet**; real-phone frame rate is checked at the next publish.
 - [ ] **Loading Screen follow-ups left after closure** (none block it; listed in [[Loading Screen Plan]]):
   - **[[Bugs]] L4:** the kick box on a phone-sized screen, and the longer TD11 and lock-lost messages;
   - **L12:** the temporary development hand-off, to replace with LS-D23 when the Main Menu is built;
@@ -81,7 +82,7 @@
   - the architecture review is approved (TD19, TD20);
   - Component 1's code **exists in Studio but is not accepted** (see What's next);
   - the screens are being designed one at a time ([[Player Experience]] §9).
-- **The [[Loading Screen]] is complete** (phase closed 12 December 2026, [[Loading Screen Plan]] P-B14). **Current focus: the user's next choice**: the [[Main Menu]] (next screen) and the pending Phase 2 Component 1 decision. Nothing has been started.
+- **The [[Loading Screen]] is complete** (phase closed 12 December 2026, [[Loading Screen Plan]] P-B14). "Golden morning" (LS-D52) is built in (session 30, not published). **Current focus: the user's next choice**: the [[Main Menu]] is **on hold by the user**, plus the pending Phase 2 Component 1 decision. The user is also weighing a second project (THE FORGOTTEN); nothing decided.
 - **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published. ✏️ *2026-12-12: the user published a **private test build** (restore point: place version 33) to test the Loading Screen; it includes the unaccepted Component 1 code. Ask before publishing again.*
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 

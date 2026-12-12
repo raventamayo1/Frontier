@@ -15,7 +15,7 @@ Back to: [[Scripts Index|Scripts]] · [[00 Start Here]] · System: [[Loading Scr
 ## What it does
 1. Builds the full-screen loading screen (`ScreenGui` named `LoadingScreen`), removes Roblox's default loading screen and hides Roblox's interface (menu button only).
 2. Shows a sky gradient at once, then preloads the images (`PreloadAsync`). An image that fails is warned about in Output (`[LoadingScreen] Image didn't load…`) and the screen carries on.
-3. Fades in the scenery, logo and rune (1 s), then runs the motion: drifting cloud wisps and mist, the rune's pulse. With **Reduced Motion** on, the scenery is still and the rune glows gently.
+3. Fades in the scenery, logo and rune (1 s), then runs the motion: the "Golden morning" atmosphere ([[Loading Screen]] LS-D52; all values in the `ATMOSPHERE` settings table) and the rune's pulse. Atmosphere: sky (stacked cloud wisps, a slower wider layer, a haze streak), four valley mist bands drifting and breathing out of step, two warm sun glows (the rune's glow image, tinted) swelling slowly, and 16 reused light specks drifting up through the sunlit side. With **Reduced Motion** on, all of it is still (warm glow steady, specks hidden) and the rune glows gently.
 4. Waits for all of: the images, `game.Loaded`, the player's `DataStatus` = `"Ready"` (set by [[DataService]]; only read, never trusted, TD14), and the minimum time. Then sets the `LoadingComplete` attribute and hands over.
 5. **Hand-off (temporary, [[Bugs]] L12):** the rune fades (0.6 s), then everything fades (1.2 s), Roblox's interface comes back, and the screen is removed. To be replaced by LS-D23 when the [[Main Menu]] exists.
 

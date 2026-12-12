@@ -23,3 +23,16 @@ Back to: [[Loading Screen]] · [[Loading Screen Plan]] · [[Test Records]]
 - Frame rate measured on a real phone (the user's visual check only).
 - Other real devices (only the user's phone and computer).
 - LT3–LT5, LT8 and LT11 live with the final artwork (they passed in Stage A with unchanged logic).
+
+## Golden morning atmosphere (LS-D52), 2026-12-12, session 30
+| Test | Result |
+|---|---|
+| Script compiles; the real screen completes normally (3.7–4.2 s), no script errors | ✅ |
+| 16:9 (hd_1080, 1919×1079): cohesive warm sunrise, layered mist, specks; logo and rune unchanged | ✅ screenshot and 10 s recording in `Assets/LoadingScreen/Atmosphere exploration/` |
+| Very wide (Studio window, about 2.6:1), tablet (iPad 10th gen), phone (iPhone 14): logo and rune positions and sizes as before (phone logo 322×107) | ✅ |
+| Motion speeds: sky moves about 0.055 of its width in 3 s (55 s loop), mist and glows breathe | ✅ |
+| Reduced Motion on (test copy reading it as on): all layers still, glow steady at rest, 0 specks shown, attribute true | ✅ |
+| Missing images: complete at 2.52 s with a warning per image, no errors | ✅ |
+| Late images (8 s): logo fully shown at 8.94 s, complete at 10.02 s (Bugs #3 still fixed) | ✅ |
+| Regression: `[SUMMARY] ALL PASSED: 72 run, 72 passed, 0 failed, 287.5s` | ✅ |
+| Phone frame rate on a real device | ⏳ not checked (needs a publish; the user decides) |

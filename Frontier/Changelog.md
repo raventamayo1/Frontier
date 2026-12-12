@@ -6,6 +6,14 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 30: Golden morning atmosphere built in)
+### Added
+- [[Loading Screen]] **LS-D52 "Golden morning" built** into `ReplicatedFirst.LoadingScreen` (the user approved): richer sky wisps and haze, four valley mist bands, a warm sun glow, and drifting light specks. Only existing images; the layout, logo, rune, loading logic and hand-off are unchanged. All values in one `ATMOSPHERE` settings table. Studio saved as **place version 34** (not published).
+### Tested
+- 16:9, very wide, tablet and phone; Reduced Motion; missing and late images; regression 72/72. See [[Tests - Loading Screen Stage B and Validation]].
+### Not done
+- Real-phone frame rate, which needs a publish (the user decides). Main Menu still on hold by the user.
+
 ## 2026-12-12 (session 29: Loading Screen final validation and closure)
 ### Fixed
 - [[Bugs]] #3 (approved minimal fix): `ReplicatedFirst.LoadingScreen` waits until late artwork has faded in and stayed fully visible for 1 s (`ARTWORK_HOLD_SECONDS`); the 2.5 s minimum is unchanged. Normal Studio joins now end at about 3.4–3.5 s. Retested late, missing and normal loads, Reduced Motion, four aspect ratios; regression **72/72**.
