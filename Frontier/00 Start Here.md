@@ -7,6 +7,17 @@
 
 ---
 
+> [!warning] ⏸️ FRONTIER is PAUSED (since 2026-12-12, the user's decision)
+> **Where we stopped:**
+> - The [[Loading Screen]] is complete, with the "Golden morning" atmosphere (LS-D52) built in and **accepted by the user**. Studio is saved as **place version 34**, **not published**. The live private build is older (it has the loading screen without Golden morning).
+> - **Still open:** check Golden morning's smoothness on a real phone at the next publish (the user publishes).
+> - **On hold by the user:** the [[Main Menu]] (first step when resuming: 4–5 concepts for PLAY's position and style, on the real scenery, using [[Ref - The Bound Ones Play Button and Layout|The Bound Ones study]]).
+> - **Undecided:** Phase 2 Component 1 is still in Studio, not accepted (see What's next).
+> - **Why paused:** the user is weighing a second, smaller project (THE FORGOTTEN, a card-battle collector, or a restaurant simulator); nothing decided. Claude recommended shipping a small game first, keeping FRONTIER's foundations for later.
+>
+> **To resume:** read this note, then ask the user whether to start with the Main Menu concepts or the Component 1 decision.
+
+
 ## What the game is
 *Short summary of Frontier. Full details in [[Game Design Document]].*
 

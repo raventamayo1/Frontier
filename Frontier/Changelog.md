@@ -13,6 +13,9 @@ Newest entries at the top. One entry per work session.
 - 16:9, very wide, tablet and phone; Reduced Motion; missing and late images; regression 72/72. See [[Tests - Loading Screen Stage B and Validation]].
 ### Not done
 - Real-phone frame rate, which needs a publish (the user decides). Main Menu still on hold by the user.
+### Accepted and paused
+- The user watched Golden morning in Studio and **accepted it**.
+- **FRONTIER paused by the user** at this point; see the pause note at the top of [[00 Start Here]].
 
 ## 2026-12-12 (session 29: Loading Screen final validation and closure)
 ### Fixed
