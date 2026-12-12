@@ -99,7 +99,7 @@ User_<UserId>
 | ServerScriptService › Server › Services | `DataService` | The manager: load on join, save on leave, autosave, shutdown save. Gives other systems "this player's save" and "their current character" |
 | | `DataDebugService` | Test tools that **only work in Studio**. ✏️ *Replaced in Component 5 ([[Decisions]] TD16): instead of a service that runs on every server, the tools are Studio-only DataService test hooks plus `PlayerDataDebug` and the saved suite in ServerStorage. See [[Test Suite]].* |
 | Player attribute | `DataStatus` | Set by DataService: "Loading" → "Ready". *(Changed 2026-12-10: an attribute instead of a Net RemoteEvent, same job with less code.)* |
-| StarterPlayerScripts › Client › Controllers | `DataController` | Receives `DataStatus`. Prints it in Phase 1; Phase 2 turns it into the loading screen. ✏️ *As built (Component 4): it already shows a plain "Loading your save..." screen until Ready, and the Phase 2 main menu replaces it.* |
+| StarterPlayerScripts › Client › Controllers | `DataController` | Receives `DataStatus`. Prints it in Phase 1; Phase 2 turns it into the loading screen. ✏️ *As built (Component 4): it already shows a plain "Loading your save..." screen until Ready.* ✏️ *2026-12-11: **removed**; the [[Loading Screen]] (`ReplicatedFirst.LoadingScreen`) now watches `DataStatus` instead (R-D2). Note archived: [[DataController]].* |
 
 - The save code lives in **ServerScriptService** because players can't see or change anything there.
 - **No message lets a player change their own save.** Only the server changes saves.
@@ -179,7 +179,7 @@ In Studio, saves go to a **separate test save store** (`PlayerData_Studio`), so 
 ## Limitations and future dependencies
 - **Limitations:** [[Bugs]] → Known limitations L3, L4, L7–L9, L11 (L1, L2 and L10 resolved 2026-12-10; L5 and L6 resolved 2026-12-11). At closure ([[Decisions]] TD18): L11 accepted, with a live-server check planned before broader release; L7 deferred.
 - **Later phases will need:**
-  - Phase 2: character creation calls `DataService.createCharacter`; race rolls must call `saveNow` after rare results. The main menu replaces the placeholder loading screen and SpawnService's "spawn straight away".
+  - Phase 2: character creation calls `DataService.createCharacter`; race rolls must call `saveNow` after rare results. The placeholder loading screen is already replaced by the [[Loading Screen]] (closed 2026-12-12); the main menu replaces SpawnService's "spawn straight away".
   - Any new save field: add it to [[SaveTemplate]]. Renames need a version bump plus a [[SaveMigrations]] step.
   - More character slots: ❓ open ([[Design Questions]] Q22).
   - Phase 8: register for automatic data deletion (L9).

@@ -1,15 +1,14 @@
 ---
 type: system
-status: design
+status: complete
 tags: [system, ui, loading-screen, phase-2]
 ---
 # ⏳ Loading Screen (design specification)
 
 Back to: [[Systems Index|Systems]] · [[00 Start Here]] · Related: [[Player Experience]] · [[Main Menu]] · [[Player Data]] · [[DataController]] · [[UI Reference Library]] · [[Decisions]]
 
-> **Status: 🎨 in design (started 2026-12-11).** The first screen players meet when FRONTIER starts, so it's designed **before the Main Menu** (the user's decision, 2026-12-11; the [[Main Menu]] spec is kept as it is and resumed afterwards).
-> Screen-by-screen steps ([[Player Experience#9. How screens get built]]): **1. design ← we are here** · 2. document · 3. architecture review · 4. implementation plan.
-> Nothing is built. No code until the plan is approved.
+> **Status: ✅ COMPLETE, phase closed on 12 December 2026** ([[Loading Screen Plan]] P-B14). Built as `ReplicatedFirst.LoadingScreen` ([[LoadingScreen]]) with the final artwork, tested in Studio, on a real phone and in the normal Roblox client, and published in a private test build. The first screen players meet when FRONTIER starts; it was designed **before the Main Menu** (the user's decision, 2026-12-11).
+> Still open, not blocking: the temporary hand-off until the [[Main Menu]] exists ([[Bugs]] L12).
 
 Labels: ✅ **DECIDED** · 🧭 **DIRECTION** (intended, details may change) · ❓ **OPEN**.
 
@@ -280,12 +279,12 @@ Covers the screen while FRONTIER gets ready (the game loading on the player's de
 | **LS Stage B, part 2** (2026-12-12): motion layers | Cloud wisps and mist images in `ASSETS`; they drift (wisps left, mist right) and the mist breathes. | Isolated test, then live at 16:9, 21:9, 4:3; 171 fps; regression 72/72 (P-B11) | Not published (Studio only) |
 | **LS Stage B, part 3** (2026-12-12): the rune | "Celestial Radiant" lines and glow images; a `RUNE` settings table (size, position, glow colour, pulse); a separate pulse that starts after the fade-in | Live at 16:9, 21:9, 4:3 and phone; pulse and Reduced Motion measured; regression 72/72 (P-B12) | Not published (Studio only) |
 | **LS Stage B, part 4** (2026-12-12): the logo | "Crest A3 Fine detail" image; a `LOGO` settings table (box, top edge, shape) | Live at 16:9, 21:9, 4:3 and phone; regression 72/72 (P-B13) | Not published (Studio only) |
-| **LS final validation** (2026-12-12) | Font licence checked; slow-connection tests; fix for late artwork ([[Bugs]] #3, `ARTWORK_HOLD_SECONDS`) | Late, missing and normal loads, Reduced Motion, four aspect ratios; regression 72/72 (P-B14). Real phone and L16 in the normal client **unverified** (need publishing) | Not published (Studio only) |
+| **LS final validation** (2026-12-12) | Font licence checked; slow-connection tests; fix for late artwork ([[Bugs]] #3, `ARTWORK_HOLD_SECONDS`) | Late, missing and normal loads, Reduced Motion, four aspect ratios; regression 72/72; real phone and normal client ✅ reported by the user (P-B14) | Saved as version 33, then **published by the user as a private test build** |
 
 ## To do
 - [x] All design questions LS-Q1 to LS-Q13 answered (2026-12-11). Production details still open: see the next line.
-- [ ] Architecture review: the early (`ReplicatedFirst`) code for LS-D25, and the temporary background and its clean change into the artwork.
-- [ ] While building: tune the rune's size, colour, pulse speed and brightness (LS-D20), confirm the pulse rules (LS-D21), and tune the minimum display time (LS-D22).
+- [x] Architecture review: the early (`ReplicatedFirst`) code for LS-D25, and the temporary background and its clean change into the artwork.
+- [x] While building: tune the rune's size, colour, pulse speed and brightness (LS-D20), confirm the pulse rules (LS-D21), and tune the minimum display time (LS-D22).
 - [x] How the artwork and logo are produced: AI-made from the concept, placeholder fallback (LS-D31, 2026-12-11).
 - [x] Layer plan approved (LS-D32, 2026-12-11).
 - [x] Logo readability approach decided (LS-D33, 2026-12-11).
@@ -293,9 +292,9 @@ Covers the screen while FRONTIER gets ready (the game loading on the player's de
 - [x] Architecture review approved by the user, with R-D1 to R-D4 (2026-12-11).
 - [x] Implementation plan approved in [[Loading Screen Plan]] (2026-12-11), with P-Q1 = B (no server changes at all).
 - [x] Stage A (code with drawn stand-ins) built, tested and **accepted on 11 December 2026**.
-- [ ] LS Stage B (artwork): **in progress since 2026-12-12.** Design decisions LS-D35 to LS-D49 recorded; candidate background chosen ([[Ref - FRONTIER Background 2x Upscale Candidate]]) and tested (P-B8: Roblox stores it at 1024 × 576, [[Bugs]] L15). ✅ **The background uses 2×2 tiles** to get around that limit (P-B9, decided by the user 2026-12-12). ✅ **Master approved (gate 3) and the real background built into the screen** (P-B10). ✅ Cloud wisps and mist added (P-B11). ✅ **Rune built in and tested**: locally drawn "Celestial Radiant" (LS-D50, P-B12). ✅ **Logo built in and tested**: locally drawn "Crest A3 Fine detail" (LS-D51, P-B13). **All Stage B artwork is now in.** Open follow-ups are listed in [[Loading Screen Plan]].
+- [x] LS Stage B (artwork): done 2026-12-12; final validation passed and **phase closed** (P-B14). History: Design decisions LS-D35 to LS-D49 recorded; candidate background chosen ([[Ref - FRONTIER Background 2x Upscale Candidate]]) and tested (P-B8: Roblox stores it at 1024 × 576, [[Bugs]] L15). ✅ **The background uses 2×2 tiles** to get around that limit (P-B9, decided by the user 2026-12-12). ✅ **Master approved (gate 3) and the real background built into the screen** (P-B10). ✅ Cloud wisps and mist added (P-B11). ✅ **Rune built in and tested**: locally drawn "Celestial Radiant" (LS-D50, P-B12). ✅ **Logo built in and tested**: locally drawn "Crest A3 Fine detail" (LS-D51, P-B13). **All Stage B artwork is now in.** Open follow-ups are listed in [[Loading Screen Plan]].
 - [x] When the logo is generated: show it over the background at desktop and phone sizes (LS-D33). Done 2026-12-12: live at 16:9, 21:9, 4:3 and phone (P-B13).
 - [ ] After playtesting: check whether players leave during slow loads (LS-D16 revisit point).
-- [ ] Architecture review (step 3), then an implementation plan for approval (step 4).
-- [ ] When allowed: add the Loading Screen to the journeys in [[Player Experience]], link this note from [[Systems Index]], and update the "replaced by the main menu" wording in [[Bugs]] L3, [[DataController]] and [[Player Data]].
-- [ ] Then return to the [[Main Menu]].
+- [x] Architecture review (step 3), then an implementation plan for approval (step 4).
+- [x] (Done 2026-12-12, P-B14.) When allowed: add the Loading Screen to the journeys in [[Player Experience]], link this note from [[Systems Index]], and update the "replaced by the main menu" wording in [[Bugs]] L3, [[DataController]] and [[Player Data]].
+- [ ] Then return to the [[Main Menu]] (next screen; not started).

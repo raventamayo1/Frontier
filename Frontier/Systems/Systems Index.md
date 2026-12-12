@@ -11,6 +11,8 @@ New system note → use [[System Note Template]].
 | Project Structure & Conventions (Phase 0) | ✅ Done (2026-12-10) | [[Project Structure]] |
 | Player Data & Saving (Phase 1) | ✅ Done (2026-12-11; all 5 components built and tested, place version 17, [[Decisions]] TD18) | [[Player Data]] |
 | Races & Character Creation | ✅ Designed, to be built from Phase 2 | [[Races & Character Creation]] |
+| Loading Screen | ✅ Done (2026-12-12; closed after final validation, [[Loading Screen Plan]] P-B14) | [[Loading Screen]] · [[Loading Screen Plan]] |
+| Main Menu | 🧭 Core design decided, paused (next screen) | [[Main Menu]] |
 | UI Style (shared visual standard) | 🧭 Being designed (2026-12-12) | [[UI Style]] |
 | Phase 2 plan (Main Menu, Character Creation & Race Rolls) | 💡 Component 1 drafted 2026-12-11, waiting for approval | [[Phase 2 Plan]] |
 

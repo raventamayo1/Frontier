@@ -6,7 +6,9 @@ tags: [script, phase-1]
 ---
 # DataController
 
-Back to: [[Scripts Index|Scripts]] · [[00 Start Here]]
+> 🗄️ **ARCHIVED.** Removed from the game on 2026-12-11 (Loading Screen Stage A, R-D2). The [[Loading Screen]] ([[LoadingScreen]]) now watches `DataStatus`. Kept for history.
+
+Back to: [[Archive Index|Archive]] · [[Scripts Index|Scripts]] · [[00 Start Here]]
 
 - **Type:** ModuleScript (a Controller, started by [[Loader]])
 - **Location in Studio:** `StarterPlayerScripts.Client.Controllers.DataController`

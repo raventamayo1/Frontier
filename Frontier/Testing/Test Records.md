@@ -16,6 +16,8 @@ One record per component: what was tested, when, on which place version, with wh
 | [[Tests - TD11 Locked Message]] | 1 · Locked-save message (TD11) | 2026-12-10 | 11 | ✅ 3 scenarios + regression |
 | [[Tests - L1 L2 Review Fixes]] | 1 · Review fixes L1–L2 (TD15) | 2026-12-10 | 12 | ✅ L1a–d, L2a–b + regression |
 | [[Tests - Phase 1 Component 5]] | 1 · Debug tools + saved test suite + two-server L5 (TD16) | 2026-12-11 | 16 → 17 (review fixes) | ✅ Suite 52/52 · manual checklist 9/9 · L5c passed · F1 fix: SNAP 7/7 + DataService 21/21 with save protection |
+| [[Tests - Loading Screen Stage A]] | Loading Screen · Stage A | 2026-12-11 | Studio | ✅ Accepted |
+| [[Tests - Loading Screen Stage B and Validation]] | Loading Screen · Stage B + final validation | 2026-12-12 | 33, then published (private test) | ✅ Passed, phase closed |
 
 **Saved suite:** [[Test Suite]] (how to run it, safety rules).
 

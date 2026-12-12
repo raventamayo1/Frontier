@@ -6,18 +6,20 @@ Newest entries at the top. One entry per work session.
 
 ---
 
-## 2026-12-12 (session 29: Loading Screen final validation)
+## 2026-12-12 (session 29: Loading Screen final validation and closure)
 ### Fixed
-- [[Bugs]] #3 (approved minimal fix): `ReplicatedFirst.LoadingScreen` waits until late artwork has faded in and stayed fully visible for 1 s (`ARTWORK_HOLD_SECONDS`); the 2.5 s minimum is unchanged. Normal Studio joins now end at about 3.4–3.5 s, because the images take about 1.5 s to arrive. Retested: late, missing and normal loads, Reduced Motion, four aspect ratios; regression **72/72**.
+- [[Bugs]] #3 (approved minimal fix): `ReplicatedFirst.LoadingScreen` waits until late artwork has faded in and stayed fully visible for 1 s (`ARTWORK_HOLD_SECONDS`); the 2.5 s minimum is unchanged. Normal Studio joins now end at about 3.4–3.5 s. Retested late, missing and normal loads, Reduced Motion, four aspect ratios; regression **72/72**.
+- [[Bugs]] L16 resolved: no zoom in the normal Roblox client (the user), so it was Studio's play window.
 ### Tested
-- **Font licence ✅:** Accanthis ADF Std is GPL v2+ with font exception (the font file's name table and CTAN's NOTICE.txt agree). Using a picture of its letters in FRONTIER's logo is permitted, commercial use included; no attribution or sharing required ([[Loading Screen Plan]] P-B14).
-- **Slow connection:** Bad Connection (3G) via Studio's Network Simulator: completes after 3.1 s, no warnings. Missing images: warnings, screen still completes. Late images: the artwork only flashed before gameplay ([[Bugs]] #3, fixed below).
-- **Real phone and L16 in the normal client: unverified**; both need the place published (TD21).
-### Changed
-- [[Loading Screen Plan]] P-B13 (licence checked) and new P-B14; [[Bugs]] #3 added; [[00 Start Here]].
-### Not changed
-- Only the hand-off timing in `ReplicatedFirst.LoadingScreen`. Nothing published. Studio left as it was (network simulator off, default device, no test copies).
-- **The Loading Screen phase is not closed:** a real phone and L16 in the normal client are still unverified (they need the place published, the user's decision).
+- **Font licence ✅:** Accanthis ADF Std is GPL v2+ with font exception; our logo use is permitted, commercial included, no attribution required.
+- **Slow connection ✅** (after the fix) and **missing images ✅**.
+- **Real phone ✅ and normal Roblox client ✅**, reported by the user after a private test publish.
+### Published
+- Saved Studio as **place version 33** (restore point), then **the user published a private test build**. FRONTIER stays private (TD21). The build includes Phase 2 Component 1's code, still not accepted.
+### Closed
+- **The Loading Screen phase is closed** (P-B14). LS Stage D docs: [[Decisions]] TD22, new [[LoadingScreen]] script note, [[DataController]] moved to the Archive, [[Architecture]], [[Player Data]], [[Player Experience]] journeys, [[Systems Index]], [[Scripts Index]], [[Test Records]] and [[Tests - Loading Screen Stage B and Validation]].
+### Not started
+- The Main Menu and the Component 1 decision wait for the user.
 
 ## 2026-12-12 (session 28: the logo designed, built in and tested)
 ### Added

@@ -24,10 +24,12 @@ Back to: [[Systems Index|Systems]] · [[00 Start Here]] · Related: [[Races & Ch
 ## 1. Player journeys
 
 ### New player ✅ DECIDED
-**Main Menu → Character Selection → Character Creation → Character Showcase → Gameplay**
+**[[Loading Screen]] → Main Menu → Character Selection → Character Creation → Character Showcase → Gameplay**
 
 ### Returning player ✅ DECIDED
-**Main Menu → Character Selection → select an existing character → Character Showcase → Gameplay**
+**[[Loading Screen]] → Main Menu → Character Selection → select an existing character → Character Showcase → Gameplay**
+
+*✏️ 2026-12-12: the Loading Screen (built and closed) comes first in both journeys.*
 - From Character Selection, returning players can also **Edit** or **Delete** their characters ✅ DECIDED.
 
 ### Coming back from gameplay ✅ DECIDED

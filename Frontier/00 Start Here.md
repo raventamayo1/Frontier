@@ -57,41 +57,14 @@
 - [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
 - [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
-- [ ] **Loading Screen Stage B (artwork): in progress (2026-12-12).**
-  - Design decisions LS-D35 to LS-D49 are recorded, along with the shared [[UI Style]].
-  - A Gemini scenery draft was made and its 2× upscale chosen as the **candidate** (P-B5, P-B6). The user uploaded it as a Restricted test image, granted only to FRONTIER.
-  - The **P-B7 technical test is done (P-B8):** ✅ **Roblox stores the image at 1024 × 576**, so desktop screens show it noticeably softer than the source. The 21:9 spire and 4:3 castle-margin issues are confirmed.
-  - **2×2 tile prototype done (P-B9, 2026-12-12):** each tile is stored at 1024 × 576 (2048 × 1152 together), **clearly sharper on desktop, seamless**, same framing.
-  - ✅ **2×2 tiles adopted for the background plate** (the user, 2026-12-12). The sharpness question is settled.
-  - ✅ **Master approved (gate 3)** and **the real tiled background is built into the loading screen** (P-B10): tested at 16:9, 21:9 and 4:3, regression 72/72. Tree and painted clouds stay in the background; locally made cloud wisps and mist give the motion.
-  - ✅ **Cloud wisps and mist uploaded and added** (P-B11): drifting and blending, 171 fps, regression 72/72.
-  - ✅ **Rune drawn locally, uploaded and built in** (P-B12): "Celestial Radiant", tested at four sizes, regression 72/72.
-  - ✅ **Logo drawn locally, uploaded and built in** (P-B13): "Crest A3 Fine detail", tested at four sizes, regression 72/72. **All Stage B artwork is in.**
-
-  The steps (from [[Loading Screen Plan]] §7):
-  1. a master image, which the user approves;
-  2. a test image for sharpness, uploaded only with permission;
-  3. the 7 layers;
-  4. the logo and the rune;
-  5. the final upload, with permission.
-
-  Then **LS Stage C** (tests with the real art) and **LS Stage D** (closure docs: TD22, the LoadingScreen script note, DataController archived, Architecture, Player Data, Player Experience journeys, Systems Index).
-- [ ] **Open Loading Screen follow-ups** (listed in [[Loading Screen Plan]]):
-  - **Stage B items:**
-    - LT2 slow connection;
-    - the logo readable at desktop and phone sizes;
-    - image sharpness;
-    - halos around cut-outs;
-    - cloud and mist loops;
-    - keeping art in the middle three-quarters of the width;
-    - tuning the rune and timings;
-  - **real-device:** LT10 performance;
+- [x] **Loading Screen COMPLETE, phase closed 12 December 2026** ([[Loading Screen Plan]] P-B14): final artwork (2×2 background, cloud wisps and mist, Celestial Radiant rune, Crest A3 logo); font licence checked; late-artwork fix ([[Bugs]] #3); regression 72/72; a private test build **published by the user** and checked on their phone and in the normal Roblox client (L16 resolved). Closure docs done (TD22, [[LoadingScreen]] note, [[DataController]] archived, [[Tests - Loading Screen Stage B and Validation]]).
+- [ ] **Loading Screen follow-ups left after closure** (none block it; listed in [[Loading Screen Plan]]):
   - **[[Bugs]] L4:** the kick box on a phone-sized screen, and the longer TD11 and lock-lost messages;
   - **L12:** the temporary development hand-off, to replace with LS-D23 when the Main Menu is built;
-  - **L13:** stand-in visuals, replaced in Stage B;
+  - **LS-D16:** check whether players leave during slow loads, once there are real playtests;
   - **L14:** the stale DataService comment, to fix when a server change is allowed.
 - [ ] **Then the [[Main Menu]]**: MM-Q1 to MM-Q12 (some already answered by the Loading Screen), then its architecture review and plan.
-- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): ⚠️ **built and tested in Studio** (72/72 in the regression), but **not accepted, not documented and not committed**. Still a **separate pending decision** for the user. Also pending:
+- [ ] **Phase 2 Component 1** (race data for 13 races, roll engine, safe save changes): ⚠️ **built and tested in Studio** (72/72 in the regression), but **not accepted, not documented and not committed**. Its code is **in the private test build published 2026-12-12** (race roller unused live; only adds race, rerolls and pity fields to saves). Still a **separate pending decision** for the user. Also pending:
   - the proposed doc corrections for **automatic race assignment** (players never choose a race; not applied yet);
   - the possible Phase 2 restructure ([[Player Experience]] §10);
   - the ⚠️ free-reroll / delete-and-recreate exploit ([[Player Experience]] §8), which must be decided before planning the Creation screen's server side.
@@ -108,8 +81,8 @@
   - the architecture review is approved (TD19, TD20);
   - Component 1's code **exists in Studio but is not accepted** (see What's next);
   - the screens are being designed one at a time ([[Player Experience]] §9).
-- **Current focus: the [[Loading Screen]].** Stage A was accepted on 11 December 2026. **Stage B (artwork) is in progress:** the candidate background was tested in Studio (P-B8: stored at 1024 × 576), and a 2×2 tiled version proved clearly sharper and seamless (P-B9). **2×2 tiles adopted** and the master approved (the user, 2026-12-12); **the real background is now in the loading screen** (P-B10). Cloud wisps and mist are in too (P-B11). The "zoom before gameplay" was traced to Studio's play window widening about 2.7 s after Play ([[Bugs]] L16; no code change, to recheck in a real-client playtest). ✅ **The rune is in**: "Celestial Radiant", drawn locally, uploaded and tested at 16:9, 21:9, 4:3 and phone sizes with its pulse and Reduced Motion (LS-D50, P-B12). ✅ **The logo is in**: "Crest A3 Fine detail", drawn locally, chosen in three rounds, uploaded and tested at 16:9, 21:9, 4:3 and phone sizes (LS-D51, P-B13). **All Stage B artwork is in.** **Final validation (P-B14) in progress:** font licence ✅ (GPL with font exception; our use is permitted); slow connection ✅ after a minimal approved fix ([[Bugs]] #3: late artwork now fades in fully and stays 1 s; normal Studio joins now end at about 3.4 s), regression 72/72. **Ready to close except two unverified checks** (a real phone, L16 in the normal client) that need the place published (the user's decision, TD21). **The phase is not closed yet.** Until the Main Menu exists, the game uses the temporary development hand-off ([[Bugs]] L12): the scenery fades away to reveal the game.
-- **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so still don't publish unfinished Phase 2 work.
+- **The [[Loading Screen]] is complete** (phase closed 12 December 2026, [[Loading Screen Plan]] P-B14). **Current focus: the user's next choice**: the [[Main Menu]] (next screen) and the pending Phase 2 Component 1 decision. Nothing has been started.
+- **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published. ✏️ *2026-12-12: the user published a **private test build** (restore point: place version 33) to test the Loading Screen; it includes the unaccepted Component 1 code. Ask before publishing again.*
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 
 ---

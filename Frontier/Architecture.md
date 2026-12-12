@@ -23,9 +23,10 @@ Main ── Loader ──► Services/
                     │      └─ Shared/Config
                     └─ SpawnService ──► DataService
 
-CLIENT  (StarterPlayerScripts.Client)
-Main ── Loader ──► Controllers/
-                    └─ DataController   (watches the player's DataStatus attribute)
+CLIENT
+ReplicatedFirst.LoadingScreen   (runs first; the loading screen only; TD22 exception)
+                    └─ waits for game.Loaded and the player's DataStatus = "Ready", then hands over
+StarterPlayerScripts.Client: Main ── Loader ──► Controllers/   (none yet; DataController removed 2026-12-11)
 
 SHARED  (ReplicatedStorage.Shared)
 Config · Net (no remotes yet) · Util/Loader · Util/TableUtil
