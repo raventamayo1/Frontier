@@ -37,11 +37,17 @@
 - [x] Project backups set up (2026-12-11): Git + private GitHub repo `raventamayo1/Frontier`, committed and pushed at the end of every session. See [[Tools & Setup#Backups]].
 - [x] Blender MCP connected, and first test model made and saved (2026-12-10): [[Iron Sword]] in `Assets/Weapons/IronSword.blend`, listed in [[Assets Index]].
 - [x] **Phase 1 Component 5 built and tested** (2026-12-11, [[Decisions]] TD16): saved Studio-only [[Test Suite]] (52/52), manual checklist passed, and **two-server session locking proven** on live servers (L5c). Place version 16. [[Tests - Phase 1 Component 5]].
-- [x] **Phase 1 (Player Data & Saving) complete** (closed by the user 2026-12-11, [[Decisions]] TD18): Completion Review passed with its fixes applied (TD17), place version 17, docs committed and pushed (`e32f08b`).
+- [x] **Phase 1 (Player Data & Saving) complete** (closed by the user 2026-12-11, [[Decisions]] TD18): Completion Review passed with its fixes applied (TD17), place version 17, closure committed and pushed (`fbde51a`; the Component 5 docs were in `e32f08b`).
 - [x] **Player experience brief recorded** (2026-12-11): [[Player Experience]] (journeys, character slots, creation, automatic race assignment, showcase, in-game menu), plus the [[UI Reference Library]] and 7 Main Menu and Loading Screen reference notes.
 - [x] **Main Menu core design decided** (2026-12-11): MM-D1 to MM-D9 in [[Main Menu]]. Open questions remain; it's paused while the Loading Screen comes first.
 - [x] **Loading Screen fully designed and reviewed** (2026-12-11): LS-D1 to LS-D34, the approved architecture review (R-D1 to R-D4), and the approved implementation plan with P-Q1 = B, no server changes ([[Loading Screen]], [[Loading Screen Plan]]).
 - [x] **Loading Screen Stage A built, tested and formally accepted on 11 December 2026:** `ReplicatedFirst.LoadingScreen` with drawn stand-ins; DataController's placeholder removed; **no server script changed**. Regression 72/72. Live slow, failed and locked loads tested with the existing test tools. The user's manual checks passed: the TD10 kick box, Reduced Motion and the visual inspection. [[Tests - Loading Screen Stage A]]. Studio only; not published.
+
+- [x] **Loading Screen Stage B design and candidate test** (2026-12-12):
+  - LS-D35 to LS-D49 and [[UI Style]] UI-D1 to UI-D5 recorded.
+  - Production plan P-B1 to P-B7 in [[Loading Screen Plan]].
+  - Gemini draft and 2× candidate, with 3 new reference notes.
+  - **P-B7 technical test completed and recorded as P-B8.** Gates 3 and 4 are not passed.
 
 ## What's next
 *The next few things to work on, most important first.*
@@ -51,14 +57,20 @@
 - [x] The user's approval to close Phase 1 (2026-12-11, [[Decisions]] TD18)
 - [x] Access to the test experience "Frontier L5 Test" cleaned up (2026-12-11): Playtesters off, alt account removed, no collaborators left. The L5 test scripts and data are kept as evidence (removing them would need the user's approval).
 - [x] Phase 2 **architecture review** done and approved (2026-12-11): I3 → [[Decisions]] TD19, I4 → TD20, plus rarity colours D12, pity rules and placeholders D13, Hero announcement scope D14.
-- [ ] **Loading Screen Stage B (artwork): awaiting the user's authorisation.** Not started; nothing generated or uploaded. The steps (from [[Loading Screen Plan]] §7):
+- [ ] **Loading Screen Stage B (artwork): in progress (2026-12-12).**
+  - Design decisions LS-D35 to LS-D49 are recorded, along with the shared [[UI Style]].
+  - A Gemini scenery draft was made and its 2× upscale chosen as the **candidate** (P-B5, P-B6). The user uploaded it as a Restricted test image, granted only to FRONTIER.
+  - The **P-B7 technical test is done (P-B8):** ✅ **Roblox stores the image at 1024 × 576**, so desktop screens show it noticeably softer than the source. The 21:9 spire and 4:3 castle-margin issues are confirmed.
+  - **Gates 3 and 4 are NOT passed.** **Next: the user chooses** between accepting 1024 × 576, testing the 2×2 tiled fallback (a new upload, needing approval), or redesigning around the limit.
+
+  The steps (from [[Loading Screen Plan]] §7):
   1. a master image, which the user approves;
   2. a test image for sharpness, uploaded only with permission;
   3. the 7 layers;
   4. the logo and the rune;
   5. the final upload, with permission.
 
-  Then Stage C (tests with the real art) and Stage D (closure docs: TD22, the LoadingScreen script note, DataController archived, Architecture, Player Data, Player Experience journeys, Systems Index).
+  Then **LS Stage C** (tests with the real art) and **LS Stage D** (closure docs: TD22, the LoadingScreen script note, DataController archived, Architecture, Player Data, Player Experience journeys, Systems Index).
 - [ ] **Open Loading Screen follow-ups** (listed in [[Loading Screen Plan]]):
   - **Stage B items:**
     - LT2 slow connection;
@@ -84,12 +96,14 @@
 ## Current focus
 *What are we working on right now?*
 
+- **Two kinds of "stage"** (set by the user 2026-12-12): the **project stages** are Stage C visual asset production · Stage D Main Menu and player experience design · Stage E implementation and integration · Stage F testing, polish and acceptance. The **Loading Screen's own build steps** are always written **"LS Stage A–D"** ([[Loading Screen Plan]] §7 naming note).
+
 - **Phase 1 is complete** (closed 2026-12-11, [[Decisions]] TD18): all 5 components ([[Player Data]]) built and tested, all three Roadmap "done when" checks met, Completion Review fixes tested. The place is at version 17.
 - **Phase 2:**
   - the architecture review is approved (TD19, TD20);
   - Component 1's code **exists in Studio but is not accepted** (see What's next);
   - the screens are being designed one at a time ([[Player Experience]] §9).
-- **Current focus: the [[Loading Screen]].** Stage A was accepted on 11 December 2026. **Next step: Stage B (artwork), waiting for the user's authorisation.** Until the Main Menu exists, the game uses the temporary development hand-off ([[Bugs]] L12): the scenery fades away to reveal the game.
+- **Current focus: the [[Loading Screen]].** Stage A was accepted on 11 December 2026. **Stage B (artwork) is in progress:** the candidate background was tested in Studio (P-B8: stored at 1024 × 576). **Next step: the user's choice of how to handle the 1024 limit**, then the master image (gate 3). Until the Main Menu exists, the game uses the temporary development hand-off ([[Bugs]] L12): the scenery fades away to reveal the game.
 - **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so still don't publish unfinished Phase 2 work.
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 

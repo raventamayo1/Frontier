@@ -161,19 +161,255 @@ The game is visible and playable for testing.
 - Only `handOff()` changes; nothing else in the loading screen is redone.
 
 ## 7. Build order (each stage needs the user's approval to start)
+> **Naming note (2026-12-12):** "Stage A–D" in this plan are the **Loading Screen's own internal stages**. They are **not** the broader FRONTIER project stages set by the user on 2026-12-12 (**Stage C:** visual asset production · **Stage D:** Main Menu and player experience design · **Stage E:** implementation and integration · **Stage F:** testing, polish and acceptance). To avoid confusion, this plan writes **"LS Stage A–D"** where it could be mistaken for a project stage.
 **Stage A: code with placeholder visuals (no uploads needed).**
 - Build `LoadingScreen` with **code-drawn stand-ins**: coloured frames for the 7 layers, a simple shape for the rune, and text "FRONTIER" for the logo, all clearly marked `shortcut:`.
 - Remove DataController, and update the `Client.Main` comment. No server script is touched.
 - This makes the whole system testable before any art exists (LS-D31 fallback spirit).
 
-**Stage B: artwork (ForgeGUI, user's credits; every result reviewed with the user, LS-D31).**
-1. **Master image:** a clean high-resolution remake of the concept's version 2 scene. The user approves it.
-2. **Test image (R-D3):** one layer prepared as a test, plus edge fill against dark halos. **Ask permission → upload → check sharpness in Studio at desktop size** → pick the final layer size.
-3. **The 7 layers**, cut from the master, with hidden parts filled in. The user reviews them, especially the cloud and mist loops and the tree cut-out (LS-D32).
-4. **Logo** (LS-D19, LS-D33), shown over the scenery at desktop and phone sizes. **Rune** (LS-D34). The user reviews both.
-5. **Ask permission → upload** all final images, then put their asset IDs in the config table.
+**LS Stage B: artwork and its code changes.** ✅ **Production plan approved by the user on 2026-12-12**, with P-B1, P-B2 and P-B3 below. **Production has not started**: each step waits for the approval gate named in it. Tools: ForgeGUI with the user's credits; every result is reviewed with the user (LS-D31). Design decisions followed: LS-D35 to LS-D49 ([[Loading Screen]]) and UI-D1 to UI-D5 ([[UI Style]]).
 
-**Stage C: tests (section 8). Stage D: docs and closure (section 9).**
+**Findings that shape the plan (checked 2026-12-12):**
+- **ForgeGUI** (free, read-only capabilities check): image preparation up to **4096 px** on a side and about **16 million pixels**; straight (unmultiplied) transparency; built-in steps are colour-to-transparency, brightness-to-transparency and resize. **The generation and background-removal tools' output sizes and costs are checked before any generation** (gate 2).
+- ⚠️ **UNVERIFIED: how sharp Roblox shows large images** (open since the architecture review, R-D3). Roblox's docs only say an image "looks best when it displays at its native resolution". **Claude's memory, not confirmed:** Roblox has in the past shrunk large images to about **1024 px**. If that's still true, full-screen layers would look soft on desktop, and each layer would be **split into tiles** (for example 2×2) inside the scene frame. **The test image decides this. Treat 1024 px as unverified until then.**
+  - ✏️ *2026-12-12: **now measured (P-B8):** the 2688 × 1512 candidate is stored at **1024 × 576**. The 1024 px limit is confirmed for this upload ([[Bugs]] L15). The warning above is kept as the original record.*
+
+**Approved choices (the user, 2026-12-12):**
+- **P-B1, logo method:** try **L1 first** (an AI-generated complete logo) with a **limited number of attempts**. If the lettering is distorted or incorrect, switch to **L2** (the AI makes the emblem and metal finish; the letters come from a real font licensed for commercial use, put together locally). **Correct lettering and visual quality come first.**
+- **P-B2, rune glow:** a **neutral-white soft diamond haze made locally** (no AI, no credits), **tinted amber in Roblox** (`#E59A2E`, LS-D46), so the colour can be changed **without regenerating the image** (LS-D47).
+- **P-B3, resolution and layering:** the **final resolution, tiling and per-layer cropping are decided after the test image** has been uploaded and checked for **sharpness, transparency halos, memory use and device presentation**.
+
+**P-B4, production-method amendment: four scenery pieces** (approved in principle by the user, 2026-12-12)
+> This **amends only how LS-D32's layers are produced**. It does **not** change the approved visual design. **LS-D32's visual requirements stay in full:** the same scene; only the **clouds** (drift slowly sideways), **mist** (drifts the opposite way and gently thickens and thins) and **tree** (sways very gently) move; all scenery movement is off with Reduced Motion on; the tree is separate **only if it extracts cleanly**, otherwise **master artwork quality comes first**; the logo and rune stay separate; no sun rays.
+>
+> **The four pieces:**
+> 1. **Background plate:** the sky, far landscape, valley and foreground ground **combined into one image**. They never move relative to each other, so combining them doesn't change how the screen looks.
+> 2. **Clouds:** a **separate generated layer**.
+> 3. **Mist:** **drawn locally** (no credits).
+> 4. **Tree:** separated **only if the cut-out is clean**; otherwise it **stays part of the background** (and doesn't sway).
+>
+> **Quality conditions (the user):**
+> - The **clouds blend naturally into the sky, with no visible halos**.
+> - The **mist looks like natural atmospheric haze, not artificial bands**.
+> - The **background keeps the detailed painted look of the approved concept**.
+> - **If separate clouds or any other piece compromises quality, the approach is reconsidered** with the user rather than forced.
+>
+> *Why:* the read-only ForgeGUI check (2026-12-12) found **no tool to fill in areas hidden behind cut-out parts**, and generating seven matching layers separately risks them not lining up. Four pieces need fewer generations and much less memory, with no alignment problems.
+>
+> *Effect on the steps below:* where Step 3 says "the 7 layers", it now means these four pieces. The clouds, the mist and the tree cut-out are still each reviewed at gate 5.
+
+**P-B5, tool for the first scenery test: Gemini** (the user, 2026-12-12)
+> **Tool selection**
+> - **Gemini is the selected tool for the first master scenery generation test.**
+> - **ForgeGUI is on hold, not permanently rejected.** The ForgeGUI findings above still apply if it's used later.
+> - This is a **tool choice for the initial test only**, **not a permanent commitment** to Gemini for all future assets. Where this section says "ForgeGUI", read it as "the selected tool" for this test.
+>
+> **Gemini's confirmed capabilities and limitations** (from the user's investigation)
+> - It **can generate detailed 16:9 fantasy scenery using an uploaded reference**.
+> - **No visible watermark** is added, but **SynthID and provenance metadata may be embedded**.
+> - **Chat output resolution is chosen automatically**; **exact pixel dimensions are not guaranteed**.
+> - **Follow-up edits can introduce subtle visual drift.**
+> - **Production-ready transparent PNG layers with clean alpha channels are not guaranteed.**
+> - **External image editing may be required** for the final resolution, layer separation and transparency cleanup.
+> - **Commercial use is generally permitted under Google's terms, subject to applicable policies and account terms.** This is **not an unconditional commercial licence**.
+>
+> **First test scope**
+> - **One unified 16:9 scenery background.**
+> - **Visual reference:** the existing approved `Main menu loading screen.png` ([[Ref - FRONTIER Loading Screen Concept]]).
+> - **All approved LS-D32 and LS-D35 to LS-D39 requirements are preserved** ([[Loading Screen]]).
+> - **Not included:** no logo, compass emblem, rune, loading bar, text, caption bars or UI.
+> - **No separate layers** in this first test (P-B4's four pieces come later).
+> - The result is **a draft for evaluation, not the final master asset**.
+> - **Result (2026-12-12):** [[Ref - FRONTIER Gemini Background Draft 1]].
+>
+> **Approval boundaries:** recording this **does not authorise** image generation, asset creation, uploads, Studio changes, scripts or GitHub changes. **The user authorises the Gemini generation separately** when ready.
+
+**P-B6, selected background candidate: the 2× Digital Art upscale** (the user, 2026-12-12)
+> - **Selected candidate:** the first Gemini generation (P-B5), upscaled 2× in **Upscayl 2.15** with the **Digital Art** model: **2688 × 1512 PNG**.
+>   - **File:** `Frontier/References/Media/Frontier gemini generated upscayl 2x.png`
+>   - **Source:** the original Gemini download, **1344 × 756 JPEG** (confirmed as Gemini's real output size, not a chat preview).
+>   - **Reference notes:** [[Ref - FRONTIER Background 2x Upscale Candidate]] (this candidate) · [[Ref - FRONTIER Gemini Background Draft 1]] (the source) · [[Ref - FRONTIER Background 3x Upscale Comparison]] (the 3× comparison, not used).
+> - **Why:**
+>   - the user likes the composition;
+>   - the 2× is crisper than the original, with clean clouds, sky and mist and **no repeating patterns or distortions**;
+>   - the user prefers its look as **less obviously AI-generated**;
+>   - **3× added no real detail** over 2× (the same 4× model output sized down) and needs more than twice the memory, so it **isn't used**.
+> - **Known trade-off, accepted by the user:** the upscaler **flattened some painted brushwork** on the castle walls, leaves and snow.
+> - **Status:**
+>   - **a candidate only.** It is **not the approved master image** (gate 3 isn't passed);
+>   - **the gate-4 test image hasn't started**; ✏️ *later on 2026-12-12: the limited P-B7 technical test ran (results in P-B8), but **gate 4 is still not passed**;*
+>   - **the final resolution is still set by the test image** (P-B3).
+> - **Still open from the first review:**
+>   - the **busy lower-left and rune ground** (LS-D36);
+>   - the **clouds tangled with the castle spires**, and **whether the tree cuts out cleanly** (P-B4);
+>   - the castle's **narrow margin on 4:3** (about 2% of the screen), and the **ruined arches lost on 4:3**;
+>   - the **dark ground mostly trimmed at 21:9** under Option C (LS-D39), behind where the rune sits.
+> - **No more upscaler testing** unless the test image shows a problem.
+> - **Upscaler licence (checked 2026-12-12):**
+>   - Upscayl's **"Digital Art"** model is **Real-ESRGAN's anime model** ("realesrgan-x4plus-anime", Xintao Wang), under the **BSD 3-Clause** licence, which puts **no restriction on output images**, including commercial use. Sources: Upscayl's model list on GitHub (versions 2.9.9 to 2.11.5) and `Real-ESRGAN_LICENSE.txt` in Upscayl's repository.
+>   - ⚠️ **Not independently verified for Upscayl 2.15:** later versions renamed the file to `digital-art-4x`. The name "Digital Art" and the file size (about 8.7 MB) match the same model, but no published statement for 2.15 was found.
+>   - Upscayl labels **Remacri, Ultramix and Ultrasharp as non-commercial**: **don't use them for FRONTIER assets**.
+>   - The image's own terms are still **Gemini's** (P-B5). The upload must also pass Roblox moderation.
+
+**P-B7, exception to the gate order: a limited candidate technical test before gate 3** (approved by the user, 2026-12-12)
+> **Gates 3 and 4 are unchanged** (see "6. Approval gates" below). This is a recorded exception, not a new order.
+>
+> 1. **The exception:** a **limited candidate technical test** runs **before gate 3**. It answers **technical questions only**: how Roblox presents and stores the image (sharpness, whether it shrinks large images, compression), cropping at 16:9, 21:9, 4:3 and phone shapes, and memory. **It does not approve the master image (gate 3) and does not pass gate 4.**
+> 2. **First upload only:** permission for **one upload**: the existing 2× candidate, `Frontier/References/Media/Frontier gemini generated upscayl 2x.png` (2688 × 1512, P-B6).
+>    - **Before uploading, the user checks their Asset Privacy setting** (Creator Dashboard → Settings → Advanced → Asset Privacy). New images are Open Use unless it's on, and **Open Use can't be undone**.
+>    - The asset uses a **neutral name and description** (others can still see them).
+>    - Any game permission is granted **only to FRONTIER's own experience**, if needed. **Game permissions can't be revoked.**
+> 3. **Temporary test screen:** Claude may build a **temporary, unsaved test screen** in Studio **Play mode only**, using typed commands: the cover-fit view, guide overlays, the Option C crop imitation and the native-pixel inspection mode. It disappears when Play stops, and **nothing is saved into the place**.
+> 4. **No more uploads without separate approval:** the 1344 × 756 baseline, the 2048 × 1152 version and the tiled fallback each need the user's **separate explicit approval**, based on the first results.
+> 5. **Not authorised:** **no** permanent asset integration (no image IDs in the Loading Screen script or config), **no** script changes, **no** changes to saved Studio objects, **no** commits or pushes, and **no** publishing of the experience.
+>
+> **Test method (agreed 2026-12-12):** three separate checks:
+> - **(a) full-screen presentation** at real device sizes, compared with a local copy resized to the same size;
+> - **(b) native-pixel inspection** of small texture regions at one source pixel per screen unit, with the 1:1 chain verified (label size, capture size against `ViewportSize`, Windows scaling, region alignment) and compared as saved files at the same whole-number enlargement;
+> - **(c) memory readings, as supporting evidence only, not proof** of shrinking.
+>
+> **Still to verify during the test, not assumed:** how `ImageRect` coordinates map to the uploaded image, whether Studio screenshots are pixel-exact, and whether a Restricted image loads in this unpublished place.
+> - **Result (2026-12-12):** see **P-B8** below.
+
+**P-B8, P-B7 test results** (run by Claude on 2026-12-12 under P-B7; **a test record, not a decision**)
+> **Status:** the P-B7 test is **complete**. **Gate 3 is not passed** (no master approved) and **gate 4 is not passed**. The user reviews this evidence and decides separately. **Nothing was saved into the place, no script changed, nothing published or committed, and only the one approved image was uploaded.**
+>
+> Labels used: **✅ measured** (seen in Studio or computed from screenshots) · **📐 calculated** (arithmetic, not measured) · **❓ assumption or unverified**.
+>
+> **1. The asset**
+> - **Uploaded by the user through Creator Dashboard** as a **Decal**, which created a separate **Image** asset. Only the Image works in an `ImageLabel`.
+>   - **Image used for the test: `76660760485218`.** Its name is the **original filename**, "Frontier gemini generated upscayl 2x" (asset names are visible to others).
+>   - Decal `97451288279689`, "FRONTIER Loading Screen Background Test A". **Not used in screens.**
+>   - Both are owned by the user's account, moderation Approved. Revision time 2026-12-11 15:37 UTC.
+> - **Privacy:** **Restricted**, and **FRONTIER (universe 10783733044) listed under Experiences with permission**, both **confirmed by the user in Creator Dashboard**. The Open Cloud asset API **doesn't return the privacy state**, so Claude couldn't confirm it independently.
+> - **Earlier upload, not used:** Decal `121273670011353` with Image `75232453006257`. It still exists; keeping or archiving it is the user's call.
+>
+> **2. Loading in Studio**
+> - ✅ **A Restricted image granted to FRONTIER loads and renders in this unpublished place.** It showed `IsLoaded = true`, fetch status `Success`, and the screenshot showed the picture drawn.
+> - ✅ **Testing lesson:** the first load checks used a **hidden, fully transparent 10 × 10 label** through the Studio MCP command channel. They returned `Failure` for **both our image and a public Open Use control image** (Image `4969858203`, from the free decal "sky" by Ayzria), with **no error in Output**. **Visible, opaque labels, checked by screenshot, loaded both within about 1 second.**
+>   - ❓ The exact cause isn't confirmed. The Roblox docs say textures of invisible images may be unloaded after preloading.
+>   - **For future tests:** use visible, opaque images and verify with a screenshot.
+>
+> **3. Native-pixel inspection: the stored size is 1024 × 576**
+> - ✅ **Roblox stores this image at 1024 × 576**, not the uploaded **2688 × 1512**, a reduction to about 38% per side. The evidence:
+>   - picture regions asked for beyond x = 1024 or y = 576 come back as **streaks** (the edge pixel repeated);
+>   - rectangles of 1024 × 576, 1344 × 756 and 2688 × 1512 **all show the same whole picture**;
+>   - a region ending exactly at (1024, 576) shows **real picture to the last pixel**.
+> - ✅ **`ImageRectOffset` and `ImageRectSize` use the stored 1024 × 576 pixels**, not the uploaded file's pixels. Rectangles past the edge are clamped. This answers P-B7's open question.
+> - ✅ **The 1:1 chain is verified:**
+>   - Windows display scaling is 100% (96 DPI);
+>   - each label's `AbsoluteSize` equalled the requested size;
+>   - the screenshot was the same size as `ViewportSize` (1506 × 586);
+>   - the regions lined up with **zero pixel shift**.
+> - ✅ **The 1:1 captures match a local 1024 × 576 bicubic resize of the source**, with an average colour difference of **1.51** (castle area) and **2.40** (lower-left grass) out of 255. That's about the noise of the JPEG screenshots.
+> - ❓ **Not found in the Roblox docs:** no page stating this 1024 limit was found, so it's **measured, not documented**.
+> - ❓ **Not tested:** the graphics quality was "Automatic". Whether a higher setting changes the stored size wasn't tested, but the exact cut at 1024 suggests a size fixed at upload.
+> - ✅ This **confirms, by measurement, the "about 1024 px" limit P-B3 had left unverified**, at least for this upload.
+>
+> **4. Full-screen presentation** (Device Simulator; the image cover-fitted to the whole screen)
+>
+> | Screen | Quality (✅ measured against local copies resized to the same screen) | Framing |
+> |---|---|---|
+> | **1920 × 1080** (HD 1080) | **Softer than the source.** It is closer to a copy made from the 1024 version (average gap **1.84**) than one made from the full 2688 source (**3.26**). Fine-detail score: Roblox **2.62**, local-1024 **3.06**, full source **4.23**. Spires and windows are visibly blurrier than the source at 2× zoom | Full 16:9 frame, nothing trimmed |
+> | **1366 × 768** (Average Windows) | The same pattern (**1.89** vs **3.03**) | Full frame |
+> | **2560 × 1080**, centred | The same pattern (**1.82** vs **3.18**) | ⚠️ **The spire tip touches the top edge.** This confirms the reason for LS-D39 |
+> | **2560 × 1080**, Option C imitation | The same pattern (**2.01** vs **3.09**) | **The whole spire is visible, with sky above it.** **Most of the foreground grass and the dark ground behind the rune position is trimmed.** Test balance only: 20% of the overflow trimmed from the top and 80% from the bottom. **This is not the tuned LS-D39 value** |
+> | **iPad 9th gen (4:3)** | The same pattern (**1.81** vs **2.48**) | ⚠️ **The castle's right edge almost touches the frame**, and the **ruined arches are cut off**, as the Gemini draft review predicted |
+> | **iPhone 16 Pro, Galaxy A06** (landscape) | **No visible loss:** both copies match equally (about **3.4–3.5** each). These screens use fewer points than 1024 across | Good framing: castle, arches and tree visible |
+>
+> - ❓ **How exact these comparisons are:** only the 1920 × 1080 capture came back at full size. The other screenshots were resized by the capture tool (2560 × 1080 came back as 1920 × 809, for example), and all screenshots are JPEG.
+> - 📐 Desktop stretch: a 1024-wide image stretched to 1920 is **1.875×** and to 2560 is **2.5×**. On phones it is drawn smaller in points, but phones have 2–4 physical pixels per point, so on the physical screen it is still magnified.
+> - **Phones:** the test screen sat inside the device safe area (A06: 705 × 338; iPhone 16 Pro: 750 × 401). How the real screen covers the notch area is a Stage B implementation detail, **not decided here**.
+>
+> **5. Texture memory: ⚠️ inconclusive**
+> - ✅ `Stats:GetMemoryUsageMbForTag(GraphicsTexture)` stayed at **46.43 MB** with the image shown, hidden, removed and shown full-screen. **This reading can't isolate one image in Studio.**
+> - 📐 1024 × 576 × 4 bytes ≈ **2.3 MB** decoded, about **3 MB** with mipmaps. ❓ Compression is unverified.
+> - 📐 The earlier **16.3 MB** figure for 2688 × 1512 **doesn't apply**, because Roblox doesn't keep that size. The **~230 MB estimate for seven 3840 × 2160 layers** (step 3 below) **no longer applies** in that form either: each image would be stored at most 1024 px on its longest side.
+>
+> **6. Consequences, ❓ for the user's review (nothing decided)**
+> - **The 2× upscale gains nothing in Roblox:** even the original 1344 × 756 Gemini file would be stored at 1024 × 576.
+> - **Sharper desktop backgrounds would need several images** (for example the 2×2 tiled fallback, P-B7 item 4, which needs separate approval), or **accepting** the softness, or **designing the layers around** the limit.
+> - **P-B3's** final resolution, tiling and per-layer cropping are still to be decided, **now with this measurement**.
+> - The cropping issues above (21:9 spire, 4:3 castle margin and arches) are **unchanged** from the Gemini draft review. They are framing questions for the master image (gate 3) and the LS-D39 tuning.
+>
+> **7. Studio after the test**
+> - Device Simulator back to **no device**. Scaling mode unchanged (**Scale to Physical Size**), graphics quality unchanged (all **Automatic**, mode "Selected device"), toolbar open as at the start, orientation never changed.
+> - **No test objects left.** Every test object was created in Play mode and removed when Play stopped.
+> - **Evidence:** screenshots and comparison crops are in Claude's temporary folder only. They're **not saved in the vault**.
+
+**1. Scenery**
+- **Step 1, master image** (gate 2: generation authorised):
+  - **Reference:** the concept's second panel, with the logo, rune and caption bar removed.
+  - **The prompt follows the decisions:** a close remake (LS-D18) · the castle at about 60–82% of the width, with the right side continued naturally (LS-D35) · calm areas behind the logo, rune and lower-left (LS-D36) · no banners or crests (LS-D37) · Neva's colour and atmosphere, with the painted style kept (LS-D38) · no sun rays (LS-D32) · no particles, text, logo or rune.
+  - **Size:** 16:9, as large as the generator gives up to **3840×2160**, confirmed before generating.
+  - **Guide-line check before the user's review:** guide lines drawn on a preview copy in Claude's temporary folder: the middle-75% lines, the 4:3 crop, and the 21:9 crop trimmed mostly from the bottom (LS-D39). That shows whether the castle, including the spire, meets the rules.
+  - **Master-image checklist** (gate 3: the user approves): the composition matches the concept · the castle is within about 60–82% · the right-side fill looks natural · the calm areas are there · no banners, crests, text, sun rays or particles · the painted style is kept, with Neva's colour · some sky above the spire.
+- **Step 2, test image (R-D3):**
+  - One layer at a few candidate sizes, with the edge colours filled outward to avoid dark halos.
+  - **Gate 4: ask permission, then upload.** Check sharpness and halos in Studio at desktop size, and in a 4:3 view.
+  - **The result fixes (P-B3):** the final layer size, whether layers need tiling, and the memory budget.
+- **Step 3, the 7 layers** (LS-D32). ✏️ *2026-12-12: produced as **four pieces** under **P-B4** above (background plate, clouds, locally drawn mist, tree only if clean). The bullets below still apply to those pieces.*
+  - Cut from the master, with hidden parts filled in.
+  - **Clouds and mist** are made as **strips that repeat seamlessly** left-to-right. The seam is checked by placing two copies side by side on a local preview.
+  - **The tree is separated only if it cuts out cleanly**; otherwise the master's quality comes first.
+  - **Each layer is cropped to the area it actually covers** to save memory (for example, the far-landscape layer is only a band of the screen). ⚠️ **UNVERIFIED estimate (Claude's own):** seven full 3840×2160 images would take very roughly **230 MB** of memory once decoded, too much for a modest phone. **Confirmed or corrected by the test image and testing.** ✏️ *2026-12-12: **P-B8** measured that Roblox stored the 2688 × 1512 test image at **1024 × 576**, so this estimate no longer applies in this form; the layer budget is still to be redone (P-B3).*
+  - **Before the user's review:** all layers reassembled on a local preview and compared with the master, so nothing is misaligned or missing (gate 5).
+  - **Device cropping:** the existing scene frame keeps every layer lined up. The tree and rock may be cropped at the edges (LS-D35), and ultrawide screens trim mostly from the bottom (LS-D39, a small code change in this stage).
+
+**2. Logo** (LS-D40 to LS-D43, LS-D33)
+- **Made by P-B1:** L1 first: the letters, simplified compass star, warm silver and soft shadow in one image, with **every letter of "FRONTIER" checked** for warping or misspelling, and a few attempts at most. Then L2 if needed.
+- **Export:**
+  - a transparent PNG with the edge colours filled outward, and the soft shadow included;
+  - the lettering about 40% of a 3840-wide screen (about 1500 px), on a canvas roughly 2048 px wide, **adjusted after the test-image result**;
+  - the needle shortened, and the lines thick enough for phones.
+- **Readability check:** first on local previews over the master at desktop, 4:3 tablet and phone sizes; after upload, in the Device Simulator. A thin outline is tried only if needed (LS-D33). Reviewed at gate 5.
+
+**3. Rune** (LS-D45 to LS-D49)
+- **Lines:** an AI image from the concept's rune, harmonised with the logo, with a tiny centre star (LS-D34, LS-D45, LS-D46). **If the result comes out uneven, LS-D34's fallback applies** (built from simple shapes). A transparent PNG at about 2× its largest on-screen size (roughly 640×280), adjusted after the test-image result.
+- **Glow (P-B2):** a neutral-white soft diamond haze made locally, tinted amber in Roblox.
+- **Pulse, implemented in this stage's code changes** (LS-D49), updating the Stage A code:
+  - **Normal:** the glow fades between 100% and 40% strength and the lines between 100% and 88%, with smooth easing, 1.5 s each way.
+  - **Reduced Motion:** the glow between 100% and 70%, 2.5 s each way; the lines steady.
+  - **Size and position:** the size follows the screen height, at about 88–90% down the screen (LS-D48).
+
+**4. Preparing for the interface** (limited to the approved shared styling decisions)
+- **The loading screen has no buttons or body text**, so UI-D1 to UI-D5 **aren't built in this stage**; they're applied when the Main Menu is built. **No shared style module is created and no screen layouts are settled now.**
+- **How the decisions translate into Roblox** (recorded for later):
+  - UI-D1: the button background colour `#1B2433`, transparency about 0.45–0.6;
+  - UI-D2: a `UIStroke` outline in warm silver;
+  - UI-D4: text colour `#F3EEE3`, a text shadow where needed;
+  - UI-D5: minimum and maximum text sizes with `UITextSizeConstraint`, and safe areas with `ScreenInsets`;
+  - UI-D3: dividers drawn with a fading `UIGradient`, so **no image is needed** for the tapered ends.
+- **Font check (UI-D4), during production planning:** list Roblox's current fonts from Studio (read-only), then compare samples on a temporary test screen. **That is a Studio change and needs the user's permission** when it comes.
+
+**5. Testing (LS Stage C, section 8):**
+- logo readability at three sizes;
+- halos around cut-outs, and the cloud and mist loop seams;
+- the castle and spire on 4:3 and 21:9;
+- LT2 slow connection with real images; LT9 devices; Reduced Motion;
+- a memory check;
+- a repeat of the regression suite;
+- LT10 phone performance stays a real-device test.
+
+**6. Approval gates: nothing happens without the user's yes**
+1. ✅ Approve this plan (2026-12-12).
+2. **Authorise generation** (uses the user's credits); Claude checks and reports the costs first.
+3. Approve the master image.
+4. **Permission to upload the test image.**
+5. Approve the layers, logo and rune.
+6. **Permission for the final uploads.**
+7. **Authorise the code changes:** the image IDs, the glow layer and pulse values, the rune's size and position, and the ultrawide trim. These are the planned LS Stage B work, so they don't reopen Stage A.
+
+✏️ *2026-12-12: **P-B7** above records an approved exception, a limited candidate technical test before gate 3. It **doesn't change these gates**, **doesn't approve the master** and **doesn't pass gate 4**. Its results are in **P-B8** (also not a gate pass).*
+
+**7. Main risks**
+- **Sharpness and memory** (both ⚠️ unverified): settled by the test image, with tiling or smaller layers as the fallback.
+- **AI lettering:** handled by P-B1's fallback (L2).
+- **Seamless loops and clean cut-outs:** the hardest parts for AI art. If the tree won't cut out cleanly, the master's quality comes first (LS-D32).
+- **Moderation:** an image shows blank until Roblox approves it; the temporary background covers that.
+- **Credits:** costs aren't known yet; checked at gate 2.
+
+**LS Stage C: tests (section 8). LS Stage D: docs and closure (section 9).**
 
 ✔️ **P-Q1 = Option B (the user, 2026-12-11): no server changes.** No new DataService test switch, not even a Studio-only one. Slow and failed loads are tested with the **existing** server test tools instead (section 8).
 

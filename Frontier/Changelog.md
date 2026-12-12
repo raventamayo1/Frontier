@@ -6,6 +6,41 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 22: Loading Screen Stage B design, scenery candidate and P-B7 technical test)
+### Added
+- [[Loading Screen]]:
+  - **LS-D35 to LS-D49:** composition across screen shapes, calm areas, a generic castle, the guiding visual direction, ultrawide trimming, the logo's typography, emblem, colour and placement, the recurring star motif, and the rune's shape, gold, glow, size and pulse;
+  - LS-D21 confirmed;
+  - notes added to LS-D19 and LS-D34.
+- [[UI Style]], a new system note with **UI-D1 to UI-D5**, listed in [[Systems Index]]. [[Main Menu]] now points to the shared visual direction.
+- [[Loading Screen Plan]] §7:
+  - the Stage B production plan, with P-B1 to P-B3 and approval gates 1–7;
+  - **P-B4**, four scenery pieces;
+  - **P-B5**, Gemini for the first scenery test;
+  - **P-B6**, the 2× Digital Art upscale as the selected **candidate**, with the licence findings;
+  - **P-B7**, the approved exception: a limited technical test before gate 3;
+  - **P-B8**, the test results.
+- 3 reference notes in `References/Main Menu & Character Slots/`, listed in [[References Index]]:
+  - [[Ref - FRONTIER Gemini Background Draft 1]];
+  - [[Ref - FRONTIER Background 2x Upscale Candidate]];
+  - [[Ref - FRONTIER Background 3x Upscale Comparison]].
+  - The user's three image files in `References/Media/` were left untouched.
+- **Roblox asset**, uploaded by the user via Creator Dashboard: Image `76660760485218` (from Decal `97451288279689`), Restricted, with permission granted only to FRONTIER (confirmed by the user). An earlier upload (Decal `121273670011353`, Image `75232453006257`) exists but isn't used.
+- **P-B7 test (Play mode only, nothing saved):**
+  - ✅ the Restricted image loads in the unpublished place;
+  - ✅ **Roblox stores it at 1024 × 576**, not 2688 × 1512;
+  - ✅ `ImageRect` uses the stored pixels;
+  - ✅ the 1:1 captures match a local 1024 resize;
+  - desktop screens show it softer than the source; phones show no visible loss;
+  - the 21:9 spire touches the top when centred, and the 4:3 castle margin is tight with the arches cut;
+  - ⚠️ the texture-memory reading was inconclusive.
+### Changed
+- [[Loading Screen Plan]]: the ~230 MB layer estimate is marked as superseded by the P-B8 measurement. The gate notes point to P-B7 and P-B8. **Gates 3 and 4 are not passed.**
+- [[Bugs]]: new known limitation **L15** (the 1024 px stored size).
+- Pre-commit corrections: the outdated LS Stage B to-do in [[Loading Screen]]; P-B8 results added to [[Ref - FRONTIER Background 2x Upscale Candidate]]; dated notes after the old "UNVERIFIED 1024 px" and "gate-4 not started" lines in [[Loading Screen Plan]] (originals kept); links from [[Loading Screen]] and [[Main Menu]] to the new reference notes; project stages vs "LS Stage" naming explained in [[00 Start Here]]; the Phase 1 closure commit corrected to `fbde51a`.
+### Not changed
+- No script, saved Studio object, server script or place setting. Nothing published. The Device Simulator settings were restored to their starting state.
+
 ## 2026-12-11 (session 21: player experience, Main Menu and Loading Screen design, Loading Screen Stage A accepted)
 ### Added
 - [[Player Experience]]: the user's brief, with each point labelled ✅ DECIDED, 🧭 DIRECTION or ❓ OPEN. It records the ⚠️ free-reroll / delete-and-recreate exploit as a high-priority open issue.

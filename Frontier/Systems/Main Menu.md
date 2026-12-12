@@ -35,6 +35,8 @@ The first screen every player sees, new or returning. It sets FRONTIER's mood an
 | MM-D8 | **Overall feel: peaceful, atmospheric and adventurous fantasy.** | all six references |
 | MM-D9 | **Primary reference for layout and button styling: The Bound Ones. Reference for button positioning: Nimian Legends.** | — |
 
+**Guiding visual direction (2026-12-12):** the Main Menu follows the same direction as the Loading Screen, [[Loading Screen]] **LS-D38**: the approved concept as the foundation, Neva for colour and atmosphere, Nimian Legends for immersion, and The Bound Ones for the interface (layout, thin outlined buttons, typography). It also shares FRONTIER's **recurring motif**, LS-D44: **a four-pointed star with thin horizontal lines**, already in the logo and the loading rune, used in the interface **naturally where it improves the design, never forced into every element** (🧭, decided when the UI is designed). The shared interface style is in [[UI Style]].
+
 **Already decided elsewhere:**
 - PLAY leads to **Character Selection**, for new and returning players alike ([[Player Experience]] §1).
 - Never copy another game's art, logo or scenery; references are for ideas only ([[Game Design Document]] originality note, [[UI Reference Library]]).
@@ -48,6 +50,7 @@ The first screen every player sees, new or returning. It sets FRONTIER's mood an
 | [[Ref - Titan Quest II Main Menu]] | Adventurous landscape; thin outlined buttons (supporting) |
 | [[Ref - Celestoria Sunlit Valley Title Screen]] | Peaceful and adventurous mood, landscape |
 | [[Ref - Neva Minimal Centred Title Screen]] | Centred logo, minimal interface |
+| [[Ref - FRONTIER Background 2x Upscale Candidate]] | The Loading Screen's background candidate; its scenery stays behind the menu (LS-D23). Source: [[Ref - FRONTIER Gemini Background Draft 1]] |
 
 ---
 

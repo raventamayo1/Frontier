@@ -11,6 +11,7 @@ New system note → use [[System Note Template]].
 | Project Structure & Conventions (Phase 0) | ✅ Done (2026-12-10) | [[Project Structure]] |
 | Player Data & Saving (Phase 1) | ✅ Done (2026-12-11; all 5 components built and tested, place version 17, [[Decisions]] TD18) | [[Player Data]] |
 | Races & Character Creation | ✅ Designed, to be built from Phase 2 | [[Races & Character Creation]] |
+| UI Style (shared visual standard) | 🧭 Being designed (2026-12-12) | [[UI Style]] |
 | Phase 2 plan (Main Menu, Character Creation & Race Rolls) | 💡 Component 1 drafted 2026-12-11, waiting for approval | [[Phase 2 Plan]] |
 
 ## Build order ✅ (approved 2026-12-10, [[Decisions]] TD4)

@@ -16,3 +16,6 @@ UI screenshots and inspiration: [[UI Reference Library]].
 | [[Ref - Celestoria Sunlit Valley Title Screen]] | Image | Peaceful, adventurous landscape title screen | [[Main Menu]] |
 | [[Ref - Neva Minimal Centred Title Screen]] | Image | Centred logo, minimal menu | [[Main Menu]] |
 | [[Ref - FRONTIER Loading Screen Concept]] | Image (generated concept) | Loading Screen look and runic indicator (inspiration, not a final asset) | [[Loading Screen]] |
+| [[Ref - FRONTIER Gemini Background Draft 1]] | Image (Gemini generation) | First scenery test, 1344 × 756 (a draft for evaluation, not the final master) | [[Loading Screen]] · [[Loading Screen Plan]] |
+| [[Ref - FRONTIER Background 2x Upscale Candidate]] | Image (2× upscale) | Selected background candidate, 2688 × 1512 (not the approved master) | [[Loading Screen]] · [[Loading Screen Plan]] |
+| [[Ref - FRONTIER Background 3x Upscale Comparison]] | Image (3× upscale) | Comparison version, 4032 × 2268 (not used) | [[Loading Screen Plan]] |
