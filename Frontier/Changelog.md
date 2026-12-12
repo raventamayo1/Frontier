@@ -6,6 +6,20 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 28: the logo designed, built in and tested)
+### Added
+- [[Loading Screen]] **LS-D51**: the logo is drawn locally (changes P-B1's AI method), design "Crest A3 Fine detail", chosen by the user in three rounds: 5 concepts → Crest; 5 Crest variations → Classic; 3 refinements → Fine detail. Each round shown on a live Studio capture (Radiant visible) at actual size, 2× close-up and phone size.
+- `Assets/LoadingScreen/Logo/`: `logo_concepts.py` (font lettering plus geometry; all details are settings), the upload file `FRONTIER LS Logo.png` (1024 × 342), comparison sheets in `Concepts/` (the per-design full-screen previews were left out; the script recreates them).
+- The user uploaded the logo (Decal `125460870867349` → Image `125428080534356`, checked on screen).
+- **`ReplicatedFirst.LoadingScreen` (Studio):** `ASSETS.Logo` and a `LOGO` settings table; the logo keeps its shape inside a 16:9-sized box, top edge fixed.
+### Tested
+- Live at 16:9, 21:9, 4:3 and phone: 46.7% of the width on 16:9 and 4:3, the same pixel size on 21:9, 38% on phone; top 5.8%; centred; matches the chosen preview. Regression **72/72**. Screenshots 16–19.
+### Changed
+- [[Loading Screen Plan]] P-B13, [[Assets Index]], [[00 Start Here]].
+- [[Bugs]] L13 resolved: all stand-in visuals replaced.
+### Not changed
+- No server script. Nothing published. The font's licence text is still to be read before publishing (P-B13, ⚠️ UNVERIFIED).
+
 ## 2026-12-12 (session 27: the rune designed, built in and tested)
 ### Added
 - [[Loading Screen]] **LS-D50**: the rune is drawn locally (changes LS-D34's AI method), design "Celestial Radiant", chosen by the user from 4 styles and then 3 refinements, each shown on a live Studio capture at the planned size and position.

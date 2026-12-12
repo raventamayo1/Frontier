@@ -410,6 +410,23 @@ The game is visible and playable for testing.
 > - **Not tested:** Reduced Motion switched by hand in Roblox's settings (as in LT7/LT8), a slow connection (LT2), a real phone (LT10).
 > - Screenshots 10–15 in `Assets/LoadingScreen/Stage B screenshots/`.
 
+**P-B13, the logo: drawn locally, "Crest A3 Fine detail"** (2026-12-12, [[Loading Screen]] LS-D51)
+> - **Method changed by the user:** drawn locally like the rune (P-B12) instead of P-B1's AI attempts. No credits; the lettering comes from a real font, so every letter is correct.
+> - **How it was chosen:** each design placed on a **live Studio capture** of the loading screen (logo hidden, Radiant visible) at the planned size and position, with actual-size, 2× close-up and phone-size sheets. Round 1: five concepts → **Crest**. Round 2: five Crest variations → **Classic**. Round 3: three refinements → **Fine detail**. Sheets in `Assets/LoadingScreen/Logo/Concepts/`.
+> - **File for upload:** `Assets/LoadingScreen/Logo/FRONTIER LS Logo.png` (1024 × 342, transparent, soft shadow included; Roblox's 1024 px limit, [[Bugs]] L15). Made by `logo_concepts.py final`. Placed back at its planned box, it matches the chosen preview (`Final A3 - preview vs export (2x).jpg`).
+> - **Font:** Accanthis ADF Std, which ships with Roblox under an open licence. The upload is a picture of the letters, so the font file itself isn't shared. ⚠️ **UNVERIFIED:** the licence text hasn't been read; check it before the game is published.
+> - **Planned placement (built in after the upload, then tuned on screen, LS-D43):** an ImageLabel, `ScaleType` Fit, anchored top centre, **47% of the width × 28% of the height**, top at **5.8%**. Fit keeps the shape: on 16:9 it fills that box, on wider screens the height sets its size (so it never grows past 28% of the height), and on 4:3 and phones the width does. To check live: the gap below Roblox's top bar, and the needle's end on phones (LS-D43).
+> - **Uploaded by the user** (Restricted, FRONTIER granted). The ID sent was a Decal ID: Decal `125460870867349` "FRONTIER LS Logo" → **Image `125428080534356`**. Checked on screen: the complete A3 logo; loaded in 0.82 s.
+> - ✅ **Built in:** the Image ID in `ASSETS.Logo`, and a `LOGO` settings table (`aspect` 1024/342, `top` 0.058, `width` 0.4674, `height` 0.2778). The logo keeps its shape with a `UIAspectRatioConstraint` (FitWithinMaxSize), top edge fixed. It fades in like the rune; no other change.
+> - ✅ **Live tests** (steady screenshots from an unsaved Play-only copy of the real script, held for 120 s; the real screen showed the image logo and faded it in, visible after 0.94 s):
+>   - **16:9 (HD 1080):** 896 × 299, 46.7% of the width, top 5.8%, needle ending 33.6% down, centred. Matches the chosen preview;
+>   - **21:9 (2560 × 1080):** the same pixel size (the height sets it), 35.1% of the width, clear of the castle;
+>   - **4:3 (iPad 9th gen):** 504 × 168, 46.7% of the width (the width sets it), top 5.8%, needle ending 26.6% down;
+>   - **Phone (iPhone 14, 843 × 388 points):** 322 × 107 points, 38.3% of the width, exactly centred on the full screen (notch side included), top 22 points down, beside Roblox's buttons rather than under them; needle ending 33.6% down, far above the rune (top at 285 points). As expected, the inner ring merges into the outer ring at this size (LS-D51);
+>   - the real screen completes after 2.5 s with no image warnings; **regression 72/72** (287.9 s).
+> - **Not tested:** a real phone (LT10), a slow connection (LT2).
+> - Screenshots 16–19 in `Assets/LoadingScreen/Stage B screenshots/`.
+
 **1. Scenery**
 - **Step 1, master image** (gate 2: generation authorised):
   - **Reference:** the concept's second panel, with the logo, rune and caption bar removed.
