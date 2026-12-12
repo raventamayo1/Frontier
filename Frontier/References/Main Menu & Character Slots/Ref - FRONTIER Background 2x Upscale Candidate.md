@@ -8,7 +8,7 @@ tags: [reference, loading-screen, scenery]
 
 Back to: [[References Index|References]] · [[00 Start Here]] · Design: [[Loading Screen]] · Plan: [[Loading Screen Plan]]
 
-> ⭐ **The selected background candidate** ([[Loading Screen Plan]] P-B6, the user, 2026-12-12). **A candidate only, not the approved master** (gate 3 not passed). **Tested in Studio under P-B7** (results in P-B8, 2026-12-12): uploaded as Restricted Image `76660760485218`; **gate 4 is still not passed.**
+> ⭐ **The approved master background** (selected as the candidate in [[Loading Screen Plan]] P-B6; **approved as the master, gate 3, by the user on 2026-12-12**, P-B10). Tested in Studio under P-B7 (P-B8) as Image `76660760485218`; in the game it's used as **2×2 tiles** (P-B9, [[Assets Index]]).
 
 ## Source
 - Type: Image (an upscale of [[Ref - FRONTIER Gemini Background Draft 1]])

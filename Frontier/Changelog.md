@@ -6,6 +6,18 @@ Newest entries at the top. One entry per work session.
 
 ---
 
+## 2026-12-12 (session 24: master approved, real background built into the loading screen)
+### Added
+- ✅ **Gate 3 passed:** the 2× candidate is the approved master (the user), compromises accepted.
+- [[Loading Screen Plan]] **P-B10**: tree and painted clouds stay in the background; drifting **cloud wisps** and **mist** made locally (`Assets/LoadingScreen/Motion layers/`, waiting for upload).
+- **`ReplicatedFirst.LoadingScreen` (Studio):** the four background tiles replace the drawn scenery stand-ins; LS-D39 ultrawide trim (20% from the top); cloud and mist layers wired in, left out until their images exist. Loading and safety logic unchanged.
+### Tested
+- Play at 16:9 (HD 1080), 21:9 (2560 × 1080) and 4:3 (iPad 9th gen); regression **72/72**. Screenshots in `Assets/LoadingScreen/Stage B screenshots/`.
+### Changed
+- [[Loading Screen]] build status and to-do; [[Bugs]] L13 partly fixed; [[Assets Index]]; [[00 Start Here]].
+### Not changed
+- No server script. Nothing published.
+
 ## 2026-12-12 (session 23: 2×2 tiled background prototype)
 ### Added
 - [[Loading Screen Plan]] **P-B9**: the 2×2 tile test. Four 1344 × 756 tiles (uploaded by the user, Restricted, FRONTIER granted) are each stored at **1024 × 576**, so the tiled background holds 2048 × 1152. It's **clearly sharper on desktop, seamless, and frames the same** as the single image at 16:9, 21:9 and 4:3.

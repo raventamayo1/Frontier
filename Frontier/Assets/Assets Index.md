@@ -10,4 +10,5 @@ One note per 3D model or other art asset made for Frontier.
 | Asset | Type | Status | File | Note |
 |-------|------|--------|------|------|
 | Iron Sword | Weapon (sword) | 🧪 Test asset, saved, not exported | `Assets/Weapons/IronSword.blend` | [[Iron Sword]] |
-| Loading Screen background tiles (2×2) | UI image, 4 tiles of 1344 × 756, cut from the 2× candidate | ✅ Uploaded by the user (Restricted, FRONTIER granted). Images: TL `90642274921971` · TR `117052355236463` · BL `111541809199173` · BR `97585554741312`. Candidate art, not the approved master | `Assets/LoadingScreen/Tiles 2x2/` (with `Test screenshots/`) | [[Loading Screen Plan]] P-B9 |
+| Loading Screen background tiles (2×2) | UI image, 4 tiles of 1344 × 756, cut from the 2× candidate | ✅ Uploaded by the user (Restricted, FRONTIER granted). Images: TL `90642274921971` · TR `117052355236463` · BL `111541809199173` · BR `97585554741312`. **The approved master** (gate 3, 2026-12-12); used by the live loading screen | `Assets/LoadingScreen/Tiles 2x2/` (with `Test screenshots/`) | [[Loading Screen Plan]] P-B9 |
+| Loading Screen motion layers | UI images: cloud wisps and mist, 1024 × 256 each, white with soft transparency, tile left to right | ⏳ Made locally 2026-12-12; **waiting for the user's upload** | `Assets/LoadingScreen/Motion layers/` | [[Loading Screen Plan]] P-B10 |

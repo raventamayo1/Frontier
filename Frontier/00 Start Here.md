@@ -63,7 +63,8 @@
   - The **P-B7 technical test is done (P-B8):** ✅ **Roblox stores the image at 1024 × 576**, so desktop screens show it noticeably softer than the source. The 21:9 spire and 4:3 castle-margin issues are confirmed.
   - **2×2 tile prototype done (P-B9, 2026-12-12):** each tile is stored at 1024 × 576 (2048 × 1152 together), **clearly sharper on desktop, seamless**, same framing.
   - ✅ **2×2 tiles adopted for the background plate** (the user, 2026-12-12). The sharpness question is settled.
-  - **Gate 3 (master image) is NOT passed.** Next: the next LS Stage B build step.
+  - ✅ **Master approved (gate 3)** and **the real tiled background is built into the loading screen** (P-B10): tested at 16:9, 21:9 and 4:3, regression 72/72. Tree and painted clouds stay in the background; locally made cloud wisps and mist give the motion.
+  - **Next:** the user uploads the two motion layers (`Assets/LoadingScreen/Motion layers/`) and sends their Image IDs; then the rune and the logo.
 
   The steps (from [[Loading Screen Plan]] §7):
   1. a master image, which the user approves;
@@ -105,7 +106,7 @@
   - the architecture review is approved (TD19, TD20);
   - Component 1's code **exists in Studio but is not accepted** (see What's next);
   - the screens are being designed one at a time ([[Player Experience]] §9).
-- **Current focus: the [[Loading Screen]].** Stage A was accepted on 11 December 2026. **Stage B (artwork) is in progress:** the candidate background was tested in Studio (P-B8: stored at 1024 × 576), and a 2×2 tiled version proved clearly sharper and seamless (P-B9). **2×2 tiles adopted** (the user, 2026-12-12). **Next: the next LS Stage B build step**, with the master image (gate 3) still to approve. Until the Main Menu exists, the game uses the temporary development hand-off ([[Bugs]] L12): the scenery fades away to reveal the game.
+- **Current focus: the [[Loading Screen]].** Stage A was accepted on 11 December 2026. **Stage B (artwork) is in progress:** the candidate background was tested in Studio (P-B8: stored at 1024 × 576), and a 2×2 tiled version proved clearly sharper and seamless (P-B9). **2×2 tiles adopted** and the master approved (the user, 2026-12-12); **the real background is now in the loading screen** (P-B10). **Next: the cloud-wisp and mist uploads, then the rune and logo.** Until the Main Menu exists, the game uses the temporary development hand-off ([[Bugs]] L12): the scenery fades away to reveal the game.
 - **FRONTIER is private while it's being built** (set 2026-12-11, [[Decisions]] TD21; it had been Public). Only the owner can play: no collaborators, Playtesters off. The dashboard showed 2 visits in total at that point. Production `PlayerData` held 2 keys (267 bytes; counts only, contents not opened). Studio work only goes live when the place is published, so still don't publish unfinished Phase 2 work.
 - **Test experience:** "Frontier L5 Test" (place 129105025370920, universe 10783826229) is a separate private copy used only for the two-server test. Since 2026-12-11 it has no collaborators and Playtesters is off, so only the owner can play it. It still holds the L5 evidence (test scripts, the `L5TestLog` store, test saves). Never confuse it with FRONTIER (place 118778212853006).
 

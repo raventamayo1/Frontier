@@ -274,6 +274,7 @@ Covers the screen while FRONTIER gets ready (the game loading on the player's de
 | Component | What was built | Tests | Place version |
 |---|---|---|---|
 | **Stage A** (2026-12-11): code with drawn stand-ins | `ReplicatedFirst.LoadingScreen` (new LocalScript): screen first, Roblox's screen removed, Roblox's UI hidden, temporary sky gradient with a clean veil fade, 7 stand-in layers in one 16:9 cover frame, stand-in logo and rune, cloud, mist and tree motion, rune pulse, Reduced Motion, the four completion conditions, `LoadingComplete` hand-over attribute, temporary development hand-off (L12). `DataController` removed (R-D2). `Client.Main` comment updated. **No server script changed.** | [[Tests - Loading Screen Stage A]]. ✅ **Accepted by the user on 11 December 2026.** | Not published (Studio only) |
+| **LS Stage B, part 1** (2026-12-12): real background | The approved master as **2×2 tiles** replaces the drawn sky, landscape, valley, ground and tree. LS-D39 ultrawide trim (20% from the top). Cloud-wisp and mist layers wired in, waiting for their uploads. Logo and rune still stand-ins. Loading and safety logic unchanged. | Play at 16:9, 21:9, 4:3; regression 72/72 ([[Loading Screen Plan]] P-B10) | Not published (Studio only) |
 
 ## To do
 - [x] All design questions LS-Q1 to LS-Q13 answered (2026-12-11). Production details still open: see the next line.
@@ -286,7 +287,7 @@ Covers the screen while FRONTIER gets ready (the game loading on the player's de
 - [x] Architecture review approved by the user, with R-D1 to R-D4 (2026-12-11).
 - [x] Implementation plan approved in [[Loading Screen Plan]] (2026-12-11), with P-Q1 = B (no server changes at all).
 - [x] Stage A (code with drawn stand-ins) built, tested and **accepted on 11 December 2026**.
-- [ ] LS Stage B (artwork): **in progress since 2026-12-12.** Design decisions LS-D35 to LS-D49 recorded; candidate background chosen ([[Ref - FRONTIER Background 2x Upscale Candidate]]) and tested (P-B8: Roblox stores it at 1024 × 576, [[Bugs]] L15). ✅ **The background uses 2×2 tiles** to get around that limit (P-B9, decided by the user 2026-12-12). Still to do: the master image (gate 3) and the other pieces. Open follow-ups are listed in [[Loading Screen Plan]].
+- [ ] LS Stage B (artwork): **in progress since 2026-12-12.** Design decisions LS-D35 to LS-D49 recorded; candidate background chosen ([[Ref - FRONTIER Background 2x Upscale Candidate]]) and tested (P-B8: Roblox stores it at 1024 × 576, [[Bugs]] L15). ✅ **The background uses 2×2 tiles** to get around that limit (P-B9, decided by the user 2026-12-12). ✅ **Master approved (gate 3) and the real background built into the screen** (P-B10). Still to do: upload the cloud-wisp and mist layers, then the logo and the rune. Open follow-ups are listed in [[Loading Screen Plan]].
 - [ ] When the logo is generated: show it over the background at desktop and phone sizes (LS-D33).
 - [ ] After playtesting: check whether players leave during slow loads (LS-D16 revisit point).
 - [ ] Architecture review (step 3), then an implementation plan for approval (step 4).

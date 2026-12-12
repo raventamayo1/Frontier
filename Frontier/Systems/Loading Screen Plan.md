@@ -236,7 +236,7 @@ The game is visible and playable for testing.
 >   - **3× added no real detail** over 2× (the same 4× model output sized down) and needs more than twice the memory, so it **isn't used**.
 > - **Known trade-off, accepted by the user:** the upscaler **flattened some painted brushwork** on the castle walls, leaves and snow.
 > - **Status:**
->   - **a candidate only.** It is **not the approved master image** (gate 3 isn't passed);
+>   - **a candidate only.** It is **not the approved master image** (gate 3 isn't passed); ✏️ *later on 2026-12-12: approved as the master (P-B10);*
 >   - **the gate-4 test image hasn't started**; ✏️ *later on 2026-12-12: the limited P-B7 technical test ran (results in P-B8), but **gate 4 is still not passed**;*
 >   - **the final resolution is still set by the test image** (P-B3).
 > - **Still open from the first review:**
@@ -350,6 +350,26 @@ The game is visible and playable for testing.
 > - **Recommendation (Claude):** use 2×2 tiles for the **background plate**, so the 1024 limit (L15) is solved by tiling, not by accepting softness.
 >
 > ✅ **Decision (the user, 2026-12-12): P-B9 accepted. The background plate is built from 2×2 tiles.** This settles P-B3 for the background: **four 1344 × 756 tiles** cut from the 2688 × 1512 image (each stored at 1024 × 576), placed as four quarters of the existing 16:9 cover frame. The tiles above are cut from the **candidate**: if the approved master (gate 3) differs from it, the master is re-cut and re-uploaded the same way. The other pieces (clouds, mist, tree, logo, rune) are smaller and are sized when they're made.
+
+**P-B10, master approved and first real build** (2026-12-12)
+> - ✅ **Gate 3 passed (the user, 2026-12-12):** the 2× candidate **is the approved master**, with the documented compromises accepted (busy lower-left, clouds tangled with the spires, tight 4:3 margin and arches cut). So the P-B9 tiles are **final**.
+> - **Scenery pieces (P-B4), decided while building (Claude; within P-B4's own fallbacks):**
+>   - **Tree: stays painted into the background and doesn't sway.** It's against the bright sun-lit sky with no clean edge, and swaying it would need the sky behind it repainted. This is P-B4's stated fallback.
+>   - **Clouds: the painted clouds stay in the background**, because they overlap the spires and can't be lifted out cleanly. The **drifting movement (LS-D32)** comes from a **separate layer of soft cloud wisps**, made locally (no credits) and drifting slowly over the painted sky.
+>   - **Mist: made locally as P-B4 planned:** a soft haze band that tiles seamlessly left to right, drifting the other way across the valley and slowly thickening and thinning.
+>   - Both are pure white with soft transparency (no dark halos), 1024 × 256 each, in `Assets/LoadingScreen/Motion layers/` with a preview over the master. ⏳ **They need uploading by the user** (Restricted, FRONTIER granted); then their Image IDs go in `ASSETS.Clouds` and `ASSETS.Mist`. Until then those layers are simply left out.
+> - ✅ **Built in `ReplicatedFirst.LoadingScreen` (gate 7 for the background, approved by the user 2026-12-12):**
+>   - the **four tiles** replace the drawn sky, far landscape, valley, ground and tree stand-ins;
+>   - **LS-D39:** on screens wider than 16:9 only **20%** of the trim comes off the top (`TOP_TRIM_SHARE`, tuned value still open);
+>   - cloud and mist layers are left out while they have no image (no ugly stand-ins over real art);
+>   - the scenery now needs no fade of its own: the veil covers it until every image has loaded; the logo and rune (above the veil) still fade in;
+>   - **unchanged:** the four completion conditions, the read-only `DataStatus` check, `LoadingComplete`, the temporary hand-off (L12), Reduced Motion, and the logo and rune stand-ins (still `shortcut:`).
+> - ✅ **Tested in Play (2026-12-12):**
+>   - **16:9 (HD 1080):** full scene, crisp, no seams. **21:9 (2560 × 1080):** the whole spire visible with sky above it (LS-D39 works); the rune now sits over the lighter valley instead of dark ground (as P-B6 predicted; check its readability when the real rune is made). **4:3 (iPad 9th gen):** whole castle visible, tight right margin, arches cut (accepted).
+>   - Loading completes after 2.5 s (the minimum time); no errors from FRONTIER's scripts. A warning about asset `203785492` comes from outside FRONTIER's scripts (not ours).
+>   - **Regression: 72/72 passed.**
+>   - Screenshots: `Assets/LoadingScreen/Stage B screenshots/`. The Device Simulator was reset to no device and the temporary 21:9 device removed.
+> - **Not yet tested:** slow, failed and locked loads with the new art (the loading logic didn't change); a real phone (LT10).
 
 **1. Scenery**
 - **Step 1, master image** (gate 2: generation authorised):
